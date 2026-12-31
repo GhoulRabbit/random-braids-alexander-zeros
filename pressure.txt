@@ -1,0 +1,3 @@
+r in [999/1000, 1], step 1/10000, 256 words per interval
+Minimum diagonal excess over the absolute off-diagonal
+Lower bounds in millionths: 121190 127795 134416 141029 147650 154281 160908 167539 174178 180818

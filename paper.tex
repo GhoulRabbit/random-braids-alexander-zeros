@@ -54,40 +54,36 @@
 Alexander zeros of random braids\\on any number of strands\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 31 December 2026
+\vspace{3pt}Version 2.0, 31 December 2026
 \end{center}
-
 
 \noindent\textbf{Abstract.}
 We prove the weak convergence and right-arc assertions of
-Dunfield and Tiozzo's Conjecture 1.6 on Alexander zeros of random
-positive three-braids and disprove the predicted mass on the
-left arc. The limiting mass of the unit circle is strictly larger
-than \((5-\sqrt5)/4\). We detect the excess by constructing
-localized crossings with the opposite sign to the net rotation.
-Near \(-1\) the mass in a disk of radius \(s\) has order
-\(((\sqrt5-1)/2)^{2\pi/s}\), with a nonconstant periodic
-factor in \(2\pi/s\). We determine this factor and the
-Poisson limit governing the closest roots.
-For every fixed number of strands at least three we obtain
+Dunfield and Tiozzo's Conjecture 1.6 on random positive
+three-braids and disprove both predicted masses.
+The limiting mass of the unit circle strictly exceeds
+\((5-\sqrt5)/4\). At either end of the left arc its one-sided
+density is \(\coth(\pi/\sqrt3)/(8\pi)\). We obtain the same
+density by counting roots exactly on the arc, and compute
+the contributions of the two crossing signs. Near each endpoint
+the two Lyapunov equality curves carry positive continuous
+arclength densities. Adjacent sectors have positive mass
+giving zero weight to every set of \(\sigma\)-finite length,
+and satisfy a planar local law down to every algebraic scale.
+On every subarc sufficiently near \(-1\), the left-arc measure
+has no \(L^{12}\) density. At the triangle group parameters
+we identify the exact local dimension as a two-sided Green
+function exponent and find its full asymptotic expansion as
+the parameter tends to \(-1\). We obtain a periodic small-disk law and
+the Poisson law of the closest roots.
+For every fixed number of strands at least three, we prove
 almost sure weak convergence for every generating step law of
-finite first moment, allowing both signs of crossing.
-The limiting potential is the sum of the positive Lyapunov
-exponents of the reduced Burau product. On the unitary arc
-we compute the exact density and a microscopic spacing law.
-For nonzero exponent drift and finite second moment, spatial
-averages in regular angular windows converge in probability to
-the Haar unitary local law exactly when the window length times
-the square root of the step count tends to infinity.
-On three strands we
-characterize compactness of the support. At the critical exponent
-drift the tail is asymptotic to a positive constant times \(1/R\).
-For the original walk the support has interior along the open
-left arc away from \(-1\) and meets \((-1,0)\) at a single
-point between \(-0.78139\) and \(-0.78138\).
-The main estimate compares a random
-determinant with the largest norm of an exterior power, even
-when several terms have equal exponential growth.
+finite first moment, allowing both signs of crossing. The
+limiting potential is the sum of the positive Burau Lyapunov
+exponents. We identify a microscopic spacing law and the sharp
+scale for spatial averaging on the unitary arc. For three
+strands we characterize compactness of the support and find a
+\(1/R\) tail at the critical drift.
 
 \section{The limiting measure}
 
@@ -122,8 +118,7 @@ functions detects the lowest and highest powers of the determinant.
 Let \(\bn\) be the braid group on \(n\ge3\) strands and put
 \(d=n-1\). Let \(X_1,X_2,\ldots\) be independent with a common
 finitely supported probability law \(\mu\) on \(\bn\). Assume
-that its support generates \(\bn\) as a group. In the final
-section we relax finite support to a first moment assumption
+that its support generates \(\bn\) as a group. In Section~\ref{sec:moment} we relax finite support to a first moment assumption
 and explain the difference on two strands. Write
 \[
  W_N=X_1\cdots X_N,\qquad e_N=e(W_N),\qquad
@@ -325,9 +320,11 @@ this by tracking a localized solution of the transfer equation
 at a sequence of increasing lengths. Its maximum identifies
 the location of the original finite word to bounded error.
 This gives linearly many distinct crossings and a strictly
-positive excess almost surely. The precise mass, the absolute
-continuity question in (C2) and the arclength question (C3)
-remain open.
+positive excess almost surely. The exact mass and the
+absolute continuity of the measure on the entire left arc
+remain open. We give a local answer to the arclength question
+(C3) on the equality curves and show that positive mass escapes
+every countable union of finite-length curves.
 
 The mass on the left arc is particularly small near its
 midpoint. There is a sharp asymptotic both for the limiting
@@ -364,6 +361,76 @@ products whose runs are shorter than the critical length.
 Theorem~\ref{th:poisson} gives the fluctuations on the scale
 of a bounded change in \(2\pi/d_N\). The offsets are sums of
 two continued fractions determined by the runs on either side.
+
+\subsection{The two ends of the left arc}
+
+The distribution near a primitive cube root is quite different
+from that near \(-1\). Let \(I_\ell\) be the segment of \(A_L\)
+of arclength \(\ell\) starting at this endpoint. For the original
+uniform positive three-braid walk we obtain
+\[
+ \nu(I_\ell)=\frac{\coth(\pi/\sqrt3)}{8\pi}\ell+o(\ell).
+\]
+The same coefficient occurs almost surely for the lower and
+upper limits of \(N^{-1}\) times the number of actual roots
+on \(I_\ell\), with separate formulas for the two signs
+(Theorem~\ref{th:trueline}). The distinction matters. Under a
+planar weak limit a pair of roots approaching the circle from
+opposite sides can contribute twice to the line measure even
+if both miss the circle at every finite step.
+
+We compute the line part of a rescaled planar limit and then
+recover it from actual crossings. For the latter calculation we
+normalize the squared amplitudes of each closed trajectory to
+sum to one. This allows all possible centers to be counted.
+After passage to a matrix diffusion, the two sides of a
+trajectory give independent exponential functionals. A time
+change yields the characteristic function
+\((\xi/\sinh\xi)^2\) for the random part of the weighted
+crossing formula.
+
+There is also mass of a different kind. Near either endpoint
+the Lyapunov equality set proposed in \cite[Section 1.17]{DT}
+consists of two regular arcs off the circle, each carrying a
+positive continuous arclength density
+(Theorem~\ref{th:cubic}). Between these curves and the left
+arc there is positive mass vanishing on every set of
+\(\sigma\)-finite length. Theorem~\ref{th:planar} determines
+the mass of shrinking disks in these sectors down to every
+fixed power of their distance to the endpoint. These results
+concern the local equality curves and nearby sectors.
+Regularity on the entire equality locus is still open.
+
+At the opposite end of each half of \(A_L\), close to \(-1\),
+even though the total mass decays exponentially in the reciprocal
+radius, every subarc contains a dense set of points with upper
+local dimension strictly below \(11/12\). Thus there is no
+\(L^{12}\) density on any such subarc
+(Theorem~\ref{th:pressure}). We obtain these points by matching
+a reduced word with its transpose. The same family of matches
+gives a quantitative obstruction to bounded density on a
+longer interval.
+
+At \(t=-\exp(\pm2\pi\ii/m)\), \(m\ge7\), the specialized
+projective representation is a hyperbolic triangle group.
+Here the planar measure, its restriction to the circle
+and the proportions of simple roots on the circle have the
+same local exponent (Theorem~\ref{th:triangle}).
+For the upper bound, we compare the Riesz measure of a
+Lyapunov exponent with a collision probability for two
+stationary directions (Proposition~\ref{pr:green}). For the
+lower bound, we realize paths to inverse group elements
+and control their matrices on a complex disk. The two
+bounds meet because both involve products of the forward
+and reverse Green functions. Their common exponent has an
+asymptotic expansion in even powers of \(1/m\), with leading
+term strictly between \(1/2\) and \(11/12\)
+(Theorem~\ref{th:degenerate}). We distinguish returns created
+by the triangle relation from those contributed by the two
+sides of a retraced path. In a regular tiling by \(m\)-gons,
+all but an \(O(1/m)\) proportion of the turns on a simple
+cycle have the same sign. This gives an exponentially small
+error in passing from group elements to labeled products.
 
 \section{Burau matrices and algebraic escape}\label{sec:burau}
 
@@ -2643,7 +2710,7 @@ weak convergence to the closed arc and circle. The arc
 endpoints have zero limiting mass by Theorem~\ref{th:main}.
 \end{proof}
 
-\section{The first zero near the midpoint of the left arc}
+\section{The first zero near the midpoint of the left arc}\label{sec:midpoint}
 \label{sec:nearest}
 
 We prove Theorem~\ref{th:nearest}. Use the local complex
@@ -3421,7 +3488,7 @@ absence of extra roots there. The last formula is the
 probability of no point above \(x\), by \eqref{eq:profile}.
 \end{proof}
 
-\section{Walks with finite first moment}
+\section{Walks with finite first moment}\label{sec:moment}
 
 Let \(|g|\) be the shortest word length in the signed standard
 generators. The degree, limit, arc and critical-tail theorems
@@ -3621,6 +3688,2392 @@ sites would be at least \((N+1)p\). Recurrence and the strong
 Markov property give the assertion. On one strand the closure
 is always the unknot and there are no zeros to count.
 
+\section{The Lyapunov equality curves at the cubic roots}\label{sec:cubic}
+
+We return to the two positive generators on three strands with equal
+probabilities. Two different mechanisms meet at a primitive cube root. In the
+undisplaced product the matrices coalesce to a rotation. Perturbing the
+parameter moves their invariant lines, and the normalization of the
+determinant competes with the resulting growth. We compute these two effects
+at the same scale.
+
+The remaining sections concern this walk only. We use \(\delta\) locally for
+a slope in the parameter plane, since the exponent drift is now fixed at one.
+Put \(s=\log|t|\), let \(\lambda_*\) denote the top Lyapunov exponent per
+original step of the determinant-one normalization, and set
+\(h=\lambda_*-|s|/2\). Off the closed right arc the equality set of
+\cite[Section 1.17]{DT} \(F\) is \(h=0\). We write \(U_+=\{h>0\}\) and have
+\[
+  \nu=(2\pi)^{-1}\Delta\chi,\qquad \chi=\max(0,s)+h^+ .
+\]
+Indeed the span rate is one in this case. The left open arc on the unit circle lies in \(U_+\).
+
+Use
+\[
+ t=-e^{2i\psi},\qquad \psi(0)=\pi/6,\qquad
+ r^2=-(1+t+t^{-1}),\qquad r=u+iv,\quad u>0.
+\]
+These are local coordinates about \(t_0=e^{-2\pi i/3}\), with \(r^2\) a
+conformal coordinate, and the cut \(u=0\) corresponding to the right arc. The
+other endpoint is obtained by conjugation. Put \(\delta=|v|/u\) and define
+\[
+ L(\delta)=\frac18\left(1-\delta^2+
+ \frac{2\delta}{\sqrt3}\coth\left(\frac2{\sqrt3}\arctan\frac1\delta\right)\right),
+ \qquad D(\delta)=L(\delta)-\delta/\sqrt3 .
+\]
+
+\begin{theorem}\label{th:cubic} The function \(D\) has one simple positive zero \(\delta_*\). In a neighborhood of either primitive cubic root the off-circle equality locus consists of exactly two \(C^{1+\alpha}\) arcs up to the endpoint, one inside and one outside the circle. They are of the form
+\[
+     v=\pm u(\delta_*+O(u^2)),\qquad u>0.
+\]
+Each carries the measure \(|\nabla_t h|\,d\mathcal H^1/(2\pi)\), with positive
+continuous density tending to \(\sqrt3\,|D'(\delta_*)|/(4\pi)\) at the
+endpoint, with error \(O(|t-t_0|)\). Here \(\mathcal H^1\) is ordinary
+arclength. Every prescribed \(0<\alpha<1\) works after a suitable reduction of
+the neighborhood.
+
+On every fixed closed subsector \(0<\delta_1\le\delta\le\delta_2<\delta_*\) of
+a sufficiently small neighborhood, \(\nu\) assigns zero mass to every set of
+\(\sigma\)-finite \(\mathcal H^1\)-measure. In fact its support contains the
+entire sector and locally \(\nu(B(t,a))=O_t(a^{1+\alpha})\), where any fixed
+\(0<\alpha<1\) is allowed upon shrinking the neighborhood. \end{theorem}
+
+In particular there is positive mass off the circle which vanishes on every
+countable union of rectifiable curves. Interior of the support alone leaves
+this possibility open, since a countable union of curves can be dense. Even if
+an image has infinite length, every finite measure on it of the form
+\(f\,d\mathcal H^1\) is carried by the countable union of the finite-length
+sets \(\{f\ge1/k\}\). Thus densities with respect to arclength on arbitrary
+countably many curve images cannot account for all the mass. A null-set
+implication for a non-\(\sigma\)-finite reference measure would be a different
+assertion.
+
+Perturbation theory at real rotation anomalies uses a finite
+block and a limiting differential operator on the real projective
+line \cite[Sections 2--4]{SB}. Dorsch and Schulz-Baldes
+\cite[Theorem 1]{DSB} study perturbations preserving a disk
+and the resulting radial distribution. The present off-circle
+calculation uses both hemispheres of the complex projective line.
+We need control of the derivative in the perturbation parameters,
+since the density on a level curve comes from the normal
+derivative of the potential.
+
+\subsection{A six-step expansion}
+
+In the real form of Section~\ref{sec:excess} the two positive letters are
+\[
+  A_\sigma=cI-\tfrac12J+\sigma\tfrac r2 K,\quad
+  c=\sqrt{3+r^2}/2,\quad
+  J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+  \quad K=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Their determinants are one. For \(r\ne0\) near zero, their simultaneous
+conjugacy to the normalized Burau matrices follows by the three traces as in
+Section~\ref{sec:excess}. These matrices depend holomorphically on \(r\). We
+work with \(v=\delta u>0\); replacing \(r\) by \(\bar r\) conjugates both
+matrices and leaves the exponent unchanged.
+
+Write \(R=(\sqrt3 I-J)/2\), \(H=R^{\mathsf T}K\). Thus \(H\) is real symmetric
+with \(H^2=I\), \(JH=-HJ\), and
+\[
+  A_\sigma=R\left(I+\sigma\frac r2 H+\frac{r^2}{4\sqrt3}R^{\mathsf T}
+      +O(|r|^4)\right).
+\]
+For a unit representative \(w\in\mathbb C^2\) of a projective point \(x\) put
+\[
+  z=w^* iJw,\quad a=w^*Hw,\quad b=w^*(-JH)w.
+\]
+These are real coordinates with \(z^2+a^2+b^2=1\). The matrix \(R\) fixes
+\(z\) and rotates the horizontal pair by an angle of magnitude \(\pi/3\). Thus
+along the six unperturbed iterates, the averages of \(a^2,b^2\) are
+\((1-z^2)/2\) and that of \(ab\) is zero.
+
+Put \(c_\delta=\delta/(2\sqrt3)\). Direct multiplication gives, uniformly for
+\(\delta\) in a compact subinterval of \((0,\infty)\),
+\[
+ \begin{split}
+ Q_\sigma=\|A_\sigma w\|^2
+  &=1+\sigma u a+u^2(1/2+c_\delta z)+O(u^3),\\
+ Q_\sigma z(A_\sigma x)
+  &=z+\sigma u\delta b+u^2(-\delta^2 z/2+c_\delta)+O(u^3).
+ \end{split}
+\]
+For example the two cross terms in the second line use \(HJ=-JH\). The
+spherical derivative of the projective map is \(Q_\sigma^{-1}\) since the
+determinant is one.
+
+Let \(P\) be the Markov operator for six independent steps. Let \(T\) denote
+the same operator weighted by the spherical derivative of the six-step map,
+and let \(G(x)\) denote mean log norm growth on the vector over six steps,
+divided by six. For any smooth test \(f=f(z)\), writing
+\[
+ A(z)=(1-z^2)(\delta^2+z^2)/4,\quad B(z)=c_\delta(1-z^2),
+\]
+we get
+\begin{equation}\label{eq:end1}
+ \begin{split}
+ Pf &=f+6u^2\,\mathcal L f+O(u^4),\quad
+ \mathcal L f=A f''+\left(B-\tfrac12 z(\delta^2+z^2)\right) f',\\
+ Tf &=f+6u^2\,\mathcal T f+O(u^4),\quad
+ \mathcal T f=(A f')'+B f'+(B'/2-z^2/2)f,\\
+ G &=u^2 g(z)+O(u^4),\quad g(z)=(1+z^2)/8+c_\delta z/2 .
+ \end{split}
+\end{equation}
+Here the unperturbed rotation acts trivially on \(f(z)\). Independence and
+centering remove all mixed first variations between steps. To check the two
+generators, the first variation of height is \(\sigma u(\delta b-za)\), and
+the mean second variation divided by \(u^2\), before averaging over rotations,
+is \(B-z(1+\delta^2)/2+za^2-\delta ab\). Weighting by \(Q_\sigma^{-1}\) adds
+\(za^2-\delta ab\) to the drift and \(a^2-1/2-c_\delta z\) to the zero-order
+term. For \(G\) expand \(\tfrac12\log Q_\sigma\). The remainders are
+\(O(u^4)\) in every fixed smooth norm for smooth tests, by invariance in law
+under \(u\mapsto -u\) at fixed \(\delta\).
+
+\subsection{The weighted contraction}
+
+Take
+\[
+ f_\delta(z)=\exp[-\arctan(z/\delta)/\sqrt3].
+\]
+Since \(f_\delta'/f_\delta=-B/(2A)\), the derivative terms simplify to
+\[
+   \mathcal T f_\delta
+       =-\left(\frac{z^2}2+\frac{\delta^2(1-z^2)}
+                   {12(\delta^2+z^2)}\right)f_\delta .
+\]
+The coefficient has a positive minimum on compact positive \(\delta\)-ranges,
+uniformly in \(z\in[-1,1]\). The identity extends to \(z=\pm1\) by continuity.
+Write \(T_p\) for the operator weighted by the \(p\)-th power of the spherical
+derivative, so \(T_1=T\). For \(p=2\) this is the adjoint of the Markov
+operator of the inverse products for spherical area, by the change of
+variables formula. The inverse letters are \(cI+J/2-\sigma rK/2\). Their
+expansion on height tests replaces \(B\) by \(-B\) in \(\mathcal L\). Also the
+order-two coefficient of \(T_2\) on height tests depends only on height, by
+the same six-rotation averaging as in \eqref{eq:end1}. Thus that coefficient
+is six times the formal adjoint of the modified generator for \(dz\), since
+spherical area projects to normalized Lebesgue measure in height. Its
+zero-flux stationary density is proportional to
+\[
+        f_2(z)=\frac{\exp[-2\arctan(z/\delta)/\sqrt3]}{\delta^2+z^2}.
+\]
+Consequently \(T_2 f_2=(1+O(u^4))f_2\) uniformly. Put \(f_1=f_\delta\), and
+for \(1\le p<2\) write \(f_p=f_1^{2-p}f_2^{p-1}\). Hölder's inequality gives
+\begin{equation}\label{eq:end2}
+   T_p f_p\le(T_1 f_1)^{2-p}(T_2 f_2)^{p-1}
+      \le (1-c_0u^2) f_p .
+\end{equation}
+Here \(p<2\) is fixed, \(c_0>0\) depends on \(p\) and the compact range, and
+\(u\) is sufficiently small. This is where the proof uses \(\delta>0\).
+
+\subsection{Linear response and a corrector}
+
+We include a short justification of the regularity required here. The metric
+with length element \(f_\delta\,d\ell_{\rm sph}\) is uniformly equivalent to
+the spherical one. By \eqref{eq:end2} with \(p=1\), the expected length of the
+image of every smooth path under a six-step product is at most \(1-c_0u^2\)
+times the original length. Consequently \(P\) contracts Lipschitz seminorms in
+this metric by the same factor. It has a unique stationary probability
+\(\pi\), also stationary for the one-step law, since the one-step operator
+commutes with \(P\). The exponent is \(\pi(G)\). For instance average the
+initial unit vector over the complex sphere, where its expected log growth
+along any fixed product is within a constant of the log norm by projection on
+a top singular direction. Add the increments and use contraction.
+
+For a smooth parameter-dependent test \(F\) and either parameter \(y=u,\delta\), one has
+\begin{equation}\label{eq:end3}
+ \partial_y \pi(F)=\pi(\partial_y F)
+       +\sum_{j\ge0}\pi\big((\partial_y P)P^j F\big).
+\end{equation}
+Indeed the resolvent series \(\sum_{j\ge0}P^j(F-\pi(F))\) converges in \(C^1\)
+by contraction. Integrating its equation against the stationary measure at the
+perturbed parameter gives \eqref{eq:end3} by difference quotients. Continuity
+of the stationary laws follows from uniqueness and compactness. In particular
+the response terms in \eqref{eq:end3} are bounded in sum by \(C
+u^{-2}\operatorname{Lip}(F)\) for \(y=u\), and \(C
+u^{-1}\operatorname{Lip}(F)\) for \(y=\delta\), since each map has respective
+parameter derivatives \(O(1)\) and \(O(u)\).
+
+The invariant density of the limiting height diffusion is
+\[
+ \varrho_\delta(z)=\frac{1}{Z_\delta}
+       \frac{\phi_\delta(z)}{\delta^2+z^2},\qquad
+ \phi_\delta(z)=\exp\left(\frac2{\sqrt3}\arctan(z/\delta)\right).
+\]
+Indeed \((A\varrho_\delta)'=(B-z(\delta^2+z^2)/2)\varrho_\delta\) with zero
+boundary flux, and \(Z_\delta\) normalizes the integral over \([-1,1]\). Since
+\[
+    8g(z)\frac{\phi_\delta(z)}{\delta^2+z^2}
+       =(1-\delta^2)\frac{\phi_\delta(z)}{\delta^2+z^2}
+         +(z\phi_\delta(z))',
+\]
+we have \(\int g\varrho_\delta=L(\delta)\).
+
+Choose a solution \(W\) of \(\mathcal L W=g-L(\delta)\) by integrating
+\[
+ W'(z)=\frac{\int_{-1}^z (g(x)-L(\delta))\varrho_\delta(x)\,dx}
+                     {A(z)\varrho_\delta(z)} .
+\]
+The numerator vanishes at both endpoints, so \(W\) extends smoothly there and
+depends smoothly on \(\delta\) on compact positive ranges. Using
+\eqref{eq:end1}, the corrected test satisfies
+\[
+       G-\tfrac16(P-I)W=u^2 L(\delta)+u^4 E(u,\delta,x)
+\]
+with \(E\) smooth and bounded together with each fixed number of derivatives.
+We next prove the following uniform form of the expansion. Fix any
+\(0<\alpha<1\) and a compact positive interval of slopes. On \(u=u_0 y,\
+1/2\le y\le 2\), for all sufficiently small \(u_0\) we have
+\begin{equation}\label{eq:end4}
+ \left\|\lambda_*(u_0 y,\delta)-u_0^2 y^2 L(\delta)\right\|_{C^{1,\alpha}(y,\delta)}
+                   \le C u_0^4 .
+\end{equation}
+
+\subsection{Uniform response on rescaled annuli}
+
+Take \(j_0=\lceil K_0/u_0^2\rceil\) six-letter products as a block and let
+\(Q=P^{j_0}\). For a sufficiently large fixed \(K_0\), iterating
+\eqref{eq:end2} gives
+\[
+      \sup_x\E\|Dg(x)\|^p\le 1/8,\qquad p=1,1+\alpha ,
+\]
+for the resulting random projective map \(g\), uniformly in the parameters.
+Every fixed moment of any fixed number of derivatives of \(g\) in the state
+and in the rescaled parameters is bounded uniformly. Indeed, write \(r=u_0 Z\)
+on a bounded complex disk. At each step the two first variations about the
+unitary matrix \(R\) cancel in expectation. For every \(m\ge2\), the
+conditional \(m\)-th moment of the length of a column is at most \(1+C_m
+u_0^2\) times the \(m\)-th power of the initial length. Iterate through the
+block and use Cauchy's formula on a slightly larger disk to get the bounds for
+the matrix and its derivatives. The inverse has the same norm by the
+determinant condition, so all projective derivatives are bounded by
+polynomials in these quantities.
+
+We give the details of the uniform response estimate, as a pointwise
+differentiability statement would leave the endpoint tangent uncontrolled.
+Regard the sphere as embedded in Euclidean space. Extend differentials to
+ambient vectors by tangent projection. For points at geodesic distance \(d\)
+the distance ratio of their images under \(g\) is at most
+\(\|Dg(x)\|+C_g d\) by integration along the geodesic, where \(C_g\) has
+bounded moments of every fixed order. Thus the coefficient of \([Df]_\alpha\)
+in the two-point estimate for \(D Q f\) is at most
+\[
+  \E\left[\|Dg(x)\|(\|Dg(x)\|+C_g d)^\alpha\right]\le 1/8+C d^\alpha.
+\]
+Changes of the differential and tangent projections cost at most
+\(Cd\|Df\|_\infty\) in expectation. For pairs a fixed distance apart only the
+supremum norm is needed. This gives
+\[
+ [D Q f]_\alpha\le\tfrac12 [Df]_\alpha+C\|Df\|_\infty .
+\]
+Together with contraction on Lipschitz functions, it implies
+\[
+ \|Q^j f\|_{C^{1,\alpha}/\R}\le C q^j\|f\|_{C^{1,\alpha}/\R},
+                    \qquad 0<q<1 ,
+\]
+where we quotient out constants. The same estimate holds in \(C^1/\R\).
+
+For two rescaled parameter vectors \(a,b\), the chain rule and the moment bounds give
+\[
+ \|(Q_a-Q_b)f\|_{C^1}
+       \le C|a-b|^\alpha\|f\|_{C^{1,\alpha}/\R}.
+\]
+Telescoping \(Q_a^j-Q_b^j\) gives the same estimate modulo constants with the
+extra factor \(j q^{j-1}\). For a smooth test of bounded derivatives, the
+summands inside the stationary integral in \eqref{eq:end3}, with \(Q\)
+replacing \(P\), have \(C^\alpha\) norm \(O(q^j)\) in the state and parameter
+Hölder constants \(O((j+1)q^{j-1})\), by the same chain rule. The stationary
+laws vary Lipschitz continuously on Lipschitz tests by the resolvent identity
+for \(Q\). They therefore vary with exponent \(\alpha\) on \(C^\alpha\) tests,
+for example by approximating such a test at scale \(|a-b|\) by smooth
+functions. This proves the uniform \(C^{1,\alpha}\) bound for the stationary
+average of \(E(u_0y,\delta,\cdot)\). Since \(P\) and \(Q\) have the same
+stationary law, integrating the corrected test proves \eqref{eq:end4}.
+
+\subsection{The two branches and their density}
+
+We have \(\log(t/t_0)=-ir^2/\sqrt3+O(r^4)\), with pure imaginary coefficients
+as a function of \(r^2\). Thus \(s=(2uv/\sqrt3)(1+O(|r|^2))\), also for
+\(v/u\) very large or very small. On a compact positive \(\delta\)-range,
+\eqref{eq:end4} holds for \(h\) with \(D\) in place of \(L\).
+
+There are no missing branches in the remaining directions. For
+\(0\le\delta\ll1\) the last line of \eqref{eq:end1} gives \(G\ge u^2/16\) for
+small \(u\), uniformly in the initial line, hence \(h>0\). For \(\delta\)
+large use Jensen's inequality for one step. Its mean squared norm for a unit
+vector is
+\[
+  \tfrac14\big(|3+r^2|+1+|r|^2\big)+(\Im c) z .
+\]
+The first term is \(1+O(u^2)\) uniformly near the origin, by evenness in \(u\)
+and its value at \(u=0\). The second is bounded by
+\(|uv|(1+O(|r|^2))/(2\sqrt3)\). The resulting upper bound for \(\lambda_*\) is
+\(C u^2+|uv|(1+O(|r|^2))/(4\sqrt3)\), smaller than \(|s|/2\) for \(\delta\)
+sufficiently large.
+
+The ratio \(L(\delta)/\delta\) is strictly decreasing from infinity to zero. Its derivative is
+\[
+ -\tfrac18(1+\delta^{-2})+
+ \frac{1}{6(1+\delta^2)\sinh^2((2/\sqrt3)\arctan(1/\delta))}<0,
+\]
+by \(\arctan(1/\delta)>\delta/(1+\delta^2)\) and \(\sinh x>x\). The limits
+follow by expansion or from the diffusion average. Thus \(D\) has the single
+simple zero claimed. By \eqref{eq:end4}, \(h=0\) on one graph
+\(\delta=\delta(u)=\delta_*+O(u^2)\) near this direction, with
+\(\delta'(u)=O(u)\), and on its reflected graph. More precisely
+\(\|\delta(u_0y)-\delta_*\|_{C^{1,\alpha}(y)}=O(u_0^2)\) by the implicit
+equation, since the derivative of \(D\) is bounded away from zero near its
+simple root. In the conformal coordinate \(w=r^2\), parameterize by
+\(s_0=u^2\). The derivative of \(w=s_0(1\pm i\delta(\sqrt{s_0}))^2\) differs
+from its limiting value by \(O(s_0)\). On a dyadic interval \(s_0\asymp
+u_0^2\) the Hölder seminorm of that derivative is \(O(u_0^{2-2\alpha})\) by
+the rescaled estimate. Adjacent dyadic intervals obey the same bound on their
+union, and for noncomparable points the \(O(s_0)\) bound suffices. This proves
+the asserted regularity through the endpoint.
+
+Near any interior point of these branches \(h\) is \(C^1\), subharmonic, and
+has nonzero gradient. The restriction of \(\Delta h^+\) to the branch is
+precisely \(|\nabla h|\mathcal H^1\). To see this, smooth the positive part by
+smooth convex functions vanishing on the negative half-line with derivative
+one above \(\varepsilon\). The chain rule follows by first mollifying \(h\) in
+\(C^1\) with weak convergence of its Laplacians. The term with the first
+derivative tends to \({\bf1}_{h>0}\Delta h\) by dominated convergence. The
+term with the second derivative tends by coarea in \(C^1\) level charts to
+\(|\nabla h|\mathcal H^1\) on the zero level.
+
+In the \((u,v)\)-plane at a point of these graphs,
+\[
+            |\nabla_r h|=u\sqrt{1+\delta_*^2}|D'(\delta_*)|+O(u^3).
+\]
+Since \(|dt/dr|=2u\sqrt{1+\delta_*^2}/\sqrt3+O(u^3)\), the limiting density is
+the one asserted. The right-arc endpoints themselves have no atom since the
+potential is continuous.
+
+\subsection{Off-circle mass and arclength}
+
+On any fixed compact positive range below \(\delta_*\), equation
+\eqref{eq:end4} puts us on the positive side for small \(u\). A
+\(C^{1+\alpha}\) subharmonic function has local Laplacian mass
+\(O(a^{1+\alpha})\) on radius-\(a\) disks. Test against a smooth cutoff at
+scale \(a\) after subtracting the affine Taylor polynomial. Thus each compact
+subset of the sector charges no sets of finite \(\mathcal H^1\) measure.
+Exhaustion by such compact sets suffices even if the Hölder exponent varies
+with the point.
+
+For positivity of the mass on every open subset of the sector we use
+Theorem~\ref{th:support}, in particular Deroin and Dujardin's support theorem.
+Here the projective representation is indiscrete. In fact put \(P=XY\), where
+\(X=A_+\), \(Y=A_-^{-1}\), and \(Q=XPX^{-1}\). Both tend to \(I\). In the
+basis diagonalizing \(P\), one can arrange a uniformly bounded change of
+coordinates, since \((P-I)/r\) tends to a real symmetric matrix with
+eigenvalues \(1,-1\). Both off-diagonal entries of \(Q\) are nonzero for small
+nonzero \(r\), by conjugation of that limiting matrix by \(R\), a rotation
+through \(-\pi/6\). Starting from \(Q\), repeatedly take commutators with
+\(P\). Their distances to \(I\) decrease geometrically by \(\|[P,M]-I\|\le
+C\|P-I\|\|M-I\|\) near \(I\). They are never the identity. Indeed, if
+\(P=\operatorname{diag}(d,d^{-1})\), then the upper right entry of
+\(PMP^{-1}M^{-1}\) is \((d^2-1)M_{11}M_{12}\), with \(M_{11}\) near one. This
+proves indiscreteness and hence full support in the sector.
+
+\section{A planar local law at algebraically small scales}\label{sec:planar}
+
+The leading expansion \eqref{eq:end4} suffices at a fixed angular resolution.
+To reach disks whose radius is an arbitrary power of the distance to a cubic
+endpoint, we calculate successive terms by solving Poisson equations on the
+sphere. The limiting operator degenerates along the real equator. Rotational
+symmetry reduces the calculation at each order to finitely many elliptic
+problems.
+
+Fix a compact interval of slopes \(\delta\) in \((0,\infty)\) and write
+\(r=u(1+i\delta)\), with \(w=r^2\). The opposite sector follows by
+conjugation. Use the notation of Section~\ref{sec:cubic} and write \(d\omega\)
+for normalized spherical area.
+
+\begin{theorem}\label{th:planar}
+For every \(m\ge1\) there are smooth functions \(L_j(\delta)\), with \(L_1=L\)
+as in Section~\ref{sec:cubic}, such that
+\begin{equation}\label{eq:extraA}
+ \lambda_*(u,\delta)=\sum_{j=1}^m u^{2j}L_j(\delta)+O_m(u^{2m+2}).
+\end{equation}
+The constants are uniform for \(\delta\) in the fixed compact interval. For
+\(0<u\le u_0\) sufficiently small, \(\lambda_*\) is locally \(C^{1,\alpha}\)
+for \(\alpha=1-C_m u_0^{2m}\). The neighborhood and the constants can depend
+on \(m\).
+
+Let \(\nu^\sharp\) denote the pushforward to the chart \(w=-(1+t+t^{-1})\) of
+the limiting measure restricted to a neighborhood of a single endpoint. For
+every fixed \(B>1\), uniformly on compact angular subsectors of
+\(0<\delta<\delta_*\), as \(R=|w_0|\to0,\ R^B\le a=o(R)\),
+\begin{equation}\label{eq:extraB}
+ \nu^\sharp(B(w_0,a))\sim
+ \frac{a^2}{R}\,
+ \frac{L(\delta)}{3(1+\delta^2)}
+ \operatorname{csch}^2\!\left(\frac2{\sqrt3}\arctan(1/\delta)\right),
+ \qquad \delta=\frac{|\Im\sqrt{w_0}|}{\Re\sqrt{w_0}} .
+\end{equation}
+\end{theorem}
+
+This asymptotic concerns disks with algebraically small radii as their centers
+approach the endpoint. At a fixed center the question of planar absolute
+continuity remains open.
+
+\subsection{The full diffusion and a finite Fourier argument}
+
+Let \(P_-\) average the inverse six-step maps. It satisfies
+\(T_2=P_-^\dagger\), the adjoint relative to \(d\omega\), by change of
+variables. Multiplying the six-step product by \(-I\) leaves projective action
+and norms invariant and makes its value at zero the identity. Its local matrix
+logarithm is a smooth traceless matrix. At any fixed finite order, the
+expansions of \(P,P_-,T_2\) in \(u\) are differential operators on smooth
+tests, with remainders bounded in any prescribed smooth norm by bounds on
+finitely many test derivatives. Odd coefficients vanish by symmetry exchanging
+the two signs.
+
+For a traceless matrix \(A\), let \(V_A\) act on functions by differentiation
+along \([v]\mapsto[e^{tA}v]\) with real \(t\). Set \(\zeta=1+i\delta,\
+H_1=\operatorname{diag}(1,-1),\ H_2=K\). In the notation of
+Section~\ref{sec:cubic} the one-step matrix is
+\[
+ A_\sigma=R_0\exp\!\left(\sigma r H/2+r^2 J/(8\sqrt3)+O(r^3)\right),
+ \qquad R_0=(\sqrt3 I-J)/2 .
+\]
+The six conjugates of \(H\) by powers of \(R_0\) are equally spaced in the
+plane spanned by \(H_1,H_2\). Their signed first variation has covariance
+\(3I/4\) in that plane before multiplication by \(\zeta\). Mixed quadratic
+terms have mean zero. Inversion reverses the sign of the logarithm. Thus
+\(P_\pm=I+6u^2\mathscr L_\pm+O(u^4)\), where \(P_+=P\) and
+\begin{equation}\label{eq:extraC}
+ \mathscr L_\pm=\frac1{16}(V_{\zeta H_1}^2+V_{\zeta H_2}^2)
+                  \ \pm\ \frac1{8\sqrt3}V_{\zeta^2 J}.
+\end{equation}
+
+Let \(\Omega\) generate the rotation induced by \(\exp(\theta J/2)\), of
+period \(2\pi\). The operators \eqref{eq:extraC} commute with \(\Omega\). On
+functions of height \(z=\langle iJ\rangle\) their diffusion coefficient is
+\(A=(1-z^2)(\delta^2+z^2)/4\) and their respective drifts are \(\pm
+\delta(1-z^2)/(2\sqrt3)-z(\delta^2+z^2)/2\). The positive smooth invariant
+densities with respect to \(d\omega\) are
+\[
+ \rho_\pm(z)=c_\pm\,
+ \frac{\exp(\pm(2/\sqrt3)\arctan(z/\delta))}{\delta^2+z^2},
+ \quad \int\rho_\pm\,d\omega=1 .
+\]
+Indeed this follows first for height tests by the zero-flux identity, then for
+all tests by rotation averaging.
+
+Each Taylor coefficient sends smooth tests with finitely many angular Fourier
+modes to tests of the same kind, allowing the number of modes to increase. The
+local matrix logarithm expresses the coefficient as a finite sum of products
+of vector fields \(V_A\). Under rotations these fields span a
+finite-dimensional representation by conjugation, hence have a finite
+decomposition into weights after complexification. Applying a field of weight
+\(j\) to a mode of weight \(k\) gives a mode of weight \(j+k\). Adjoints have
+the same finiteness property by rotation invariance of area. The Taylor
+coefficients of \(G\) also have finite angular spectra, since the norm squared
+is a scalar plus a linear function of sphere coordinates, equal to one at
+\(u=0\).
+
+We solve the Poisson equation on finite angular sums by ordinary elliptic
+theory. Put \(\mathscr L=\mathscr L_\pm\). The operator \(E=\mathscr
+L+\Omega^2\) is elliptic on the entire sphere. At \(|z|<1\) the positive
+height coefficient \(A\) supplies a transverse direction to \(\Omega\). At
+either pole the two noise fields are independent. More generally they have
+rank two whenever \(z\ne0\). Indeed \(V_{H_1},V_{H_2}\) are proportional to
+the spherical gradients of the two horizontal coordinate functions, whose
+projections span the tangent plane when \(z\ne0\). Multiplying both matrices
+by \(\zeta\) applies the invertible real-linear map \(1+\delta\mathcal J\) on
+that plane, where \(\mathcal J\) is its complex structure.
+
+The map \(I-E:H^{s+2}\to H^s\) is invertible for \(s\ge0\), by ellipticity,
+index zero by deformation to the spherical Laplacian, and the maximum
+principle. Its inverse is compact on \(H^s\) and commutes with rotations.
+Restricted to mode \(k\) this gives
+\[
+ \mathscr L(I-E)^{-1}=(1+k^2)(I-E)^{-1}-I ,
+\]
+so \(\mathscr L\) has index zero on each mode. All solutions with smooth right
+side are smooth by elliptic regularity on that mode. For \(\mathscr L f=0\),
+integrating \(\mathscr L|f|^2\) against \(\rho_\pm\) shows \(V_{\zeta
+H_i}f=0\) for both \(i\). Rank two on the dense open set \(z\ne0\) forces
+\(f\) to be constant. Hence within finite mode sums the following solvability
+conditions hold.
+
+\begin{itemize}
+\item \(\mathscr L_\pm f=F\) has a solution precisely when \(\int F\rho_\pm\,d\omega=0\).
+\item \(\mathscr L_\pm^\dagger f=F\) has a solution precisely when \(\int F\,d\omega=0\).
+
+\end{itemize}
+
+After imposing the corresponding zero-mean normalization these solutions
+depend smoothly on \(\delta\). On any fixed finite set of modes, add a
+rank-one operator sending the kernel isomorphically to the one-dimensional
+cokernel if mode zero is present. The resulting inverses depend smoothly in
+the Sobolev operator topology by local inversion. Compactness of the
+\(\delta\)-interval and Sobolev embedding give all required uniform estimates.
+
+\subsection{Recursive corrections}
+
+To obtain \eqref{eq:extraA}, start from \(G\). Suppose corrections through
+order \(2j-2\) have made every coefficient independent of the state up to that
+order, and the coefficient of order \(2j\) is \(h_j(\delta,\cdot)\). Set
+\[
+ L_j(\delta)=\int h_j\rho_+\,d\omega,\qquad
+ \mathscr L_+ W_j=h_j-L_j.
+\]
+Subtract \(u^{2j-2}(P-I)W_j/6\). This changes the coefficient of order \(2j\)
+to \(L_j\), preserving lower orders and the integral against the actual
+stationary law at \((u,\delta)\). The finite Fourier argument applies at each
+fixed order, and all remainders are uniform. The first step gives \(L_1\) as
+in Section~\ref{sec:cubic}. Iterating through order \(2m\) and integrating
+proves \eqref{eq:extraA}. The residual divided by \(u^{2m+2}\) is smooth with
+every fixed number of derivatives bounded on a compact parameter range.
+
+For the exponent bound start with \(f_0=\rho_-\), satisfying \(T_2
+f_0=f_0+O(u^4)\). Suppose \(F_u=f_0+\sum_{i=1}^{j-1}u^{2i}f_i\), with defect
+\((T_2-I)F_u=u^{2j+2}K_j+O(u^{2j+4})\). By change of variables every such
+defect integrates to zero against \(\omega\), so \(\int K_j\,d\omega=0\).
+Solve \(6\mathscr L_-^\dagger f_j=-K_j\). Adding \(u^{2j}f_j\) makes the
+defect \(O(u^{2j+4})\). The correction through \(j=m-1\) thus gives a function
+\(F_u\) bounded above and below by positive constants, with \(T_2F_u\le(1+C'_m
+u^{2m+2})F_u\) for small \(u\).
+
+Let \(f=\exp(-\arctan(z/\delta)/\sqrt3)\), for which \(T_1 f\le (1-cu^2)f\).
+At \(1<p<2\) use the weight \(f^{2-p}F_u^{p-1}\). Hölder on the six-step law
+gives a contraction factor at most
+\[
+ (1-cu^2)^{2-p}(1+C'_m u^{2m+2})^{p-1}.
+\]
+With \(2-p=C_m u_0^{2m}\), \(C_m>C'_m/c\), this is strictly below one on
+\(0<u\le u_0\). The uniform local Hölder argument in Section~\ref{sec:cubic}
+now gives \(\alpha=p-1\). This last assertion is local at each fixed \(u>0\). Strict contraction persists on a neighborhood even at \(u=u_0\), and the local constants may depend on the point.
+
+\subsection{Disk asymptotics}
+
+On a compact interior subsector, \(\chi-s/2=\lambda_*\) and the chart is
+conformal. In \eqref{eq:extraA}, \(u^{2j} L_j(\delta)\) is smooth away from
+the vertex and homogeneous of degree \(j\) in \(w\). Its Laplacian is
+\(O(R^{j-2})\) near \(w_0\). For \(j=1\),
+\[
+ \begin{aligned}
+ \frac1{2\pi}\Delta_w(u^2L(\delta))&
+ =\frac{2L-2\delta L'+(1+\delta^2)L''}{8\pi |w|}
+ \\ & =\frac{L(\delta)}{3\pi |w|(1+\delta^2)}
+   \operatorname{csch}^2\!\left(\frac2{\sqrt3}\arctan(1/\delta)\right)>0 .
+\end{aligned}
+\]
+For the second equality differentiate \(c(\delta)=\coth((2/\sqrt3)\arctan(1/\delta))\) using
+\(c'=2(c^2-1)/(\sqrt3(1+\delta^2))\). Thus its density throughout the disk is
+\(1+o(1)\) times its value at the center. All other explicit terms have
+combined density \(O_m(1)\).
+
+Choose \(m>2B-2\). Place smooth test functions below and above the indicator
+of the disk by changing the radius relatively by \(\gamma\), with \(L^1\)
+norms of their Laplacians bounded by \(C\gamma^{-2}\). The remainder in
+\eqref{eq:extraA} contributes \(O_m(\gamma^{-2}R^{m+1})\). As \(a\ge R^B\),
+this is \(o(a^2/R)\) by taking \(\gamma\to0\) sufficiently slowly. Positivity
+of \(\nu^\sharp\) then gives the two-sided asymptotic \eqref{eq:extraB}.
+
+\section{Actual roots at the two cubic endpoints}\label{sec:actual}
+
+We work with the original independent equiprobable positive three-braid
+generators. Let \(t_0=\exp(-2\pi i/3)\), \(w=-(1+t+t^{-1})=r^2\), the local
+coordinate of Section~\ref{sec:cubic}. Positive real \(w\) is the open left
+arc. Denote by \(I_\ell\) the initial subarc of that arc starting from \(t_0\)
+with arclength \(\ell\), and by \(n_N(I)\) the number of Alexander roots
+exactly on \(I\), with multiplicity.
+
+\begin{theorem}\label{th:trueline} Almost surely,
+\begin{equation}\label{eq:real1}
+ \begin{aligned}
+ \lim_{\ell\downarrow0}\frac{\nu(I_\ell)}{\ell}
+ &=\lim_{\ell\downarrow0}\frac1\ell
+                       \liminf_{N\to\infty}\frac{n_N(I_\ell)}N\\
+ &=\lim_{\ell\downarrow0}\frac1\ell
+                       \limsup_{N\to\infty}\frac{n_N(I_\ell)}N
+   =\frac{\coth(\pi/\sqrt3)}{8\pi}.
+ \end{aligned}
+\end{equation}
+The formula holds also at the conjugate endpoint. For \(w=\varepsilon^2 x^2\),
+\(0<a<x<b<\infty\), the same limits after division by \(\varepsilon^2\) are
+\begin{equation}\label{eq:real2}
+             (b^2-a^2)\,\frac{\coth(\pi/\sqrt3)}{8\sqrt3\,\pi}.
+\end{equation}
+Endpoints of arcs can be included or excluded. Let \(n_N^\pm(I)\) count the
+simple crossings with jump \(\pm1\) defined in Section~\ref{sec:excess},
+oriented from the cubic endpoint toward \(-1\) on either half. For these
+sample counts the two iterated limits in \eqref{eq:real1} are respectively
+\[
+     \frac{\coth(\pi/\sqrt3)\pm 1}{16\pi}.
+\]
+In particular the remaining roots have zero contribution on this scale.
+\end{theorem}
+
+\subsection{The upper bound from the planar tangent measure}
+
+Write \(W=w/\varepsilon^2=(U+iV)^2\), \(U\ge0\), \(\delta=|V|/U\), and
+\[
+           \Phi(W)=\max\{U^2 L(\delta), U|V|/\sqrt3\},
+\]
+using the continuous limiting values on the cut and at \(V=0\). By
+\eqref{eq:end4}, \(\varepsilon^{-2}(\chi-s/2)\), evaluated at the local
+inverse image of \(\varepsilon^2 W\), tends to \(\Phi\) almost everywhere. The
+one-step Jensen bound there gives a locally uniform upper bound \(C|W|\), and
+the expression is nonnegative. Dominated convergence followed by
+distributional Laplacians yields the following unique limit in the stated
+normalization
+\[
+         \varepsilon^{-2}(w/\varepsilon^2)_*\nu
+                     \ \longrightarrow\ (2\pi)^{-1}\Delta_W\Phi
+\]
+vaguely on finite \(W\)-disks, where only the chart near \(t_0\) is used.
+
+Along the positive real axis the line density is
+\(L'(0+)/(2\pi)=\coth(\pi/\sqrt3)/(8\sqrt3\pi)\). Indeed at \(W>0\) the normal
+derivative from above is \(L'(0+)/2\). Along the negative axis it is
+\(1/(2\sqrt3\pi)\). On each ray \(\delta=\delta_*\) it is
+\(|D'(\delta_*)|/(4\pi)\), by the derivative jump. There is no point mass at
+the origin. The formula off these rays is zero in the passive region and
+\[
+  (2\pi)^{-1}\Delta_W\Phi
+   =\frac{2L-2\delta L'+(1+\delta^2)L''}{8\pi |W|}\,dA(W)
+                  \quad(0<\delta<\delta_*).
+\]
+These formulas follow by the conformal change from \(U+iV\). In particular the
+weak closed-set upper bound gives the upper estimate in \eqref{eq:real2},
+first for finite samples by the original global weak convergence and then for
+\(\nu\) by this tangent measure. The point of the remaining proof is to
+recover the line density from true roots. Weak convergence alone allows
+off-axis roots to approach the axis.
+
+\subsection{Fixed-time matrix limits}
+
+Transfer matrix diffusions also arise for critical random
+Schrödinger operators \cite[Theorem 2]{KVV}. In the present
+family the parameter multiplies the driving noise. To count
+both orientations we will differentiate in this parameter
+before rotating the Brownian motions into the moving frame.
+
+Put \(\Delta=\varepsilon^2\) from now on, using this symbol for a time step in
+the rest of this section. We use the real determinant-one matrices
+\(A_\sigma(\varepsilon x)\) of Section~\ref{sec:cubic}, so the actual
+Alexander root equation is
+\[
+      \operatorname{tr}(A_{\sigma_N}\cdots A_{\sigma_1})
+                         =2\cos(N\psi(\varepsilon x)).
+\]
+This is the same trace in either word order, including multiplicity, as proved
+in Section~\ref{sec:excess}. We will use real \(x\in[a,b]\), with holomorphic
+extensions to a small fixed complex neighborhood.
+
+Start a matrix product at \(I\). Removing the deterministic rotations at each
+step gives an interaction representation. Equivalently replace the product of
+each six letters by its negative, since \(R^6=-I\). With linear interpolation
+at times \(6j\Delta\), the process on \(0\le t\le T\) converges in law to the
+holomorphic matrix process satisfying the Itô equation
+\begin{equation}\label{eq:real3}
+ dG=x b_0(H_1\,dB_1+H_2\,dB_2)G
+                    + x^2(b_0^2 I+qJ)G\,dt,\qquad
+ b_0=1/\sqrt8,\quad q=1/(8\sqrt3),
+\end{equation}
+where \(H_1=\operatorname{diag}(1,-1)\), \(H_2=K\), and \(B_1,B_2\) are
+independent real Brownian motions. For the inverse product grown from the
+right endpoint use independent Brownian motions and \(-q\) instead.
+Convergence is uniform on compact parameter disks and on bounded time
+intervals, in distribution, also for parameter derivatives on smaller disks.
+Intermediate positions within a six-letter block, after removing deterministic
+rotations, differ by \(O(\varepsilon)\) times the starting norm. At real
+parameters the rotations preserve length.
+
+Here are details of the approximation. For one six-step block the linear part
+in \(\varepsilon\) is \(x/2\) times the sum of the six independently signed
+rotated copies of \(H\). Their directions in the plane of symmetric traceless
+matrices are equally spaced by \(\pi/3\). Thus its two real coefficients
+before the factor \(x\) have covariance \(3I/4\). The mean quadratic increment
+is \(6x^2(I/8+J/(8\sqrt3))\Delta\) by the expansion in Section~\ref{sec:cubic}
+and centering. Inverting a block replaces the mean quadratic term by the mean
+square of the linear term minus this quadratic term, changing \(q\) to \(-q\).
+Higher remainders are uniformly \(O(\varepsilon^3)\) on a bounded parameter
+disk. These increment identities apply jointly to any finite list of real or
+complex parameters, with the same two driving noises.
+
+For clarity, for each \(p\ge2\) the conditional \(p\)-th moment of the norm of
+any propagated column is at most \(1+C_p\Delta\) times its current \(p\)-th
+power, by centering. The same estimate holds for inverse or transposed
+letters. Stopping the resulting nonnegative supermartingale at a first passage
+and using a higher moment gives bounded moments of the maximum over a fixed
+time interval, uniformly in \(\varepsilon\). On any smaller parameter disk the
+suprema and each fixed number of derivatives satisfy the same bounds by
+Cauchy's formula on a larger circle. For finitely many parameters the centered
+increments form a martingale and have conditional second and fourth moments
+\(O(\Delta)\), \(O(\Delta^2)\) times the corresponding powers of the current
+norm. On bounded time intervals the fourth moment of the sum over \(k\) steps
+is \(O_T((k\Delta)^2)\) by the martingale moment inequality, with the drift
+satisfying the same bound. These estimates and interpolation give tightness in
+time, and the analytic estimates give tightness on compact parameter disks.
+Taylor expansion against smooth compactly supported tests gives in every limit
+the martingale problem of \eqref{eq:real3} by the computed first two moments.
+Its linear coefficients have a unique solution in law. This proves the
+convergence and gives a version holomorphic in the parameter. The determinant
+is one, by continuity or the Itô equation.
+
+\subsection{Uniform estimates over longer times}
+
+For \(x_0>0\) put \(\lambda=x_0^2/8\) and fix \(\eta>0\) sufficiently small
+relative to \(\lambda\). On a sufficiently small closed complex disk \(D\)
+about \(x_0\), an independent block \(H\) of length \(m\), time \(t=m\Delta\),
+satisfies the following estimates for all sufficiently large \(t\) and
+sufficiently small \(\varepsilon\), with failure probability at most \(C
+e^{-ct}\):
+\begin{equation}\label{eq:real4}
+ \sup_{x\in D}\max_{H'\ {\rm contiguous\ subblock}}\|H'(x)\|
+    \le e^{(\lambda+\eta)t},\quad
+ \|H(x)v\|,\ \|H(x)^{\mathsf T}v'\|\ge e^{(\lambda-\eta)t}.
+\end{equation}
+The last bounds are for each prescribed real \(x\in D\) and prescribed real
+unit vectors. All statements include the inverse law. Products formed from
+blocks of six suffice for the extension, and bounded remainders are harmless.
+
+For the lower bound, at a real unit vector the mean log norm increment of a
+six-step block is \(6x^2\Delta/8+O(\Delta^2)\), uniformly in the initial line,
+by \(z=0\) in \eqref{eq:end1}. For transposes and inverses the linear
+coefficients may change signs and rotate but have the same covariance, and the
+skew part of the quadratic drift does not enter the log norm. The centered
+increments are bounded by \(C\varepsilon\), so Azuma's inequality proves the
+claim. The same argument bounds the expected log norm at \(x_0\) in time \(B\)
+by \((\lambda+O(\Delta))B+O(\sqrt B+1)\), by using the two real basis vectors.
+
+Choose a fixed large time \(B\) and a block duration \(B_\varepsilon\)
+differing from \(B\) by at most \(6\Delta\), using whole six-letter blocks.
+Shrink \(D\) so the expected log supremum norm on \(D\) of this block is below
+\((\lambda+\eta/4)B_\varepsilon\), using the fixed-time derivative moment
+bound and \(\|H\|\ge1\). These log suprema have uniformly bounded exponential
+moments for fixed \(B\). Split into independent blocks of this duration. The
+sum over all complete blocks is at most \((\lambda+\eta/2)t\) with
+exponentially high probability by the exponential moment bound. Since the
+terms are nonnegative this controls any consecutive subsum. The partial blocks
+at the ends of any subinterval are controlled by the fixed-time moment bound
+on the maximum of all partial products and their inverses. A union bound over
+\(O(1+t)\) such blocks makes the probability of a cost exceeding \(\eta t/2\)
+exponentially small. This proves \eqref{eq:real4}. The same bounds are valid
+with arbitrarily small fixed slack in the exponent for the limiting processes,
+by convergence or the same estimates.
+
+We require a variant of the extension in Proposition~\ref{prop:local}. We give
+details to specify its uniformity as \(\varepsilon\) decreases.
+
+\subsection{Extension with a normalized center weight}
+
+Take a compact real interval \(J_0\) in the concentric quarter of \(D\). At a
+site of a long word, take \(n\) letters on each side with \(n\) a multiple of
+six and \(T_\varepsilon=n\Delta\to T\) for a large fixed \(T\). Independently
+at every site choose two independent uniform real boundary lines. Let
+\(L_1,L_2\) denote the transfer toward the center from the left and inverse
+transfer toward it from the right, and \(v_1,v_2\) the corresponding unit
+vectors. At any equality of central lines the matching function
+\[
+       f=\arg(L_1 v_1)-\arg(L_2 v_2)\pmod\pi
+\]
+vanishes. Normalize the corresponding trajectory \(y_j\) to length one at the
+central site. Define
+\[
+              I_{\varepsilon,T}=\Delta\sum_{j=-n}^n \|y_j\|^2.
+\]
+Fix \(0<\kappa<1\). A good match \(x_*\) lies in the interior of \(J_0\), has
+\(|f'(x_*)|>\kappa\), \(I_{\varepsilon,T}>\kappa\), and satisfies
+\begin{equation}\label{eq:real5}
+ \sup_D\max_{\text{contiguous subproducts of arm }i}\|H\|
+                  < e^{(\lambda+\eta)T_\varepsilon},\qquad
+       \|L_i(x_*)v_i\|>e^{(\lambda-2\eta)T_\varepsilon}
+\end{equation}
+for \(i=1,2\). Let \(Y_{\varepsilon,T,\kappa}\) be the sum of
+\(1/I_{\varepsilon,T}\) over the good matches. For an open interval \(J_1\)
+compactly contained in \(D\cap\mathbb R\) and containing \(J_0\), write
+\(I(\varepsilon,J_1)\) for the arc corresponding to \(w=\varepsilon^2 x^2,\
+x\in J_1\). We claim
+\begin{equation}\label{eq:real6}
+ \liminf_N\frac{n_N(I(\varepsilon,J_1))}{N\Delta}
+        \ge (1-C_\kappa e^{-cT})\, \mathbb E Y_{\varepsilon,T,\kappa}
+                   \quad \text{almost surely}.
+\end{equation}
+Here \(T\) is sufficiently large depending on \(\kappa,J_0,J_1\).
+
+\begin{proof}[Proof of \eqref{eq:real6}] Use Proposition~\ref{prop:local} with identity central word, a good match in place of the initial buffer configuration, and all lengths measured in time units \(\Delta\). We record precisely why its deterministic estimates apply. Set \(\eta<\lambda/10^5\), \(\tau<10^{-4}\). The arm lengths grow by a factor \(1+\tau\) rounded up to a multiple of six. At each stage write \(t\) for arm time, \(G=\lambda t\). The new blocks \(H_i\) on the outside have time \(q\) between \(\tau t\) and \(2\tau t\). Apply \eqref{eq:real4} at the old match, with the transpose tested on a top right singular vector of \(L_i\). Thus
+\[
+            \|L_i H_i\|\ge\|L_i\|e^{(\lambda-\eta)q}
+\]
+at that parameter, except with probability \(Ce^{-cq}\). Choose new real unit
+boundary vectors maximizing the new norm there. Each root has its own
+deterministic choice given the interior and the new blocks. The full upper arm
+bound in \eqref{eq:real5} persists by multiplication. Every transfer from the
+center to an old site and its first derivative on the half disk have norm at
+most \(e^{G+4\eta t}\), by \eqref{eq:real4}, \eqref{eq:real5} and Cauchy's
+estimate, charging each partial block its full time. In particular no estimate
+of order \(\exp(C\varepsilon n)\) is needed.
+
+On either side take the old and proposed vectors \(p=L_i v_i\) and
+\(\widetilde p=L_i H_i\widetilde v_i\) and divide each by its own length at
+the old root. They have supremum on \(D\) at most \(e^{6\eta t}\). Their
+determinant after these divisions has modulus at most \(e^{-2G+15\eta t}\),
+since the undivided determinant is \(\det(v_i,H_i\widetilde v_i)\). On the
+disk of radius \(e^{-40\eta t}\) around the old root these normalized vectors
+vary by \(O(e^{-34\eta t})\). After aligning signs, in orthonormal frames
+starting with the old directions, the analytic slopes differ by the
+determinant divided by the product of the first coordinates, which stay away
+from zero. Taking local arctangents and using Cauchy's estimate gives on the
+half of this shrinking disk
+\[
+ |\widetilde f-f|\le e^{-2G+20\eta t},\quad
+ |\widetilde f'-f'|\le e^{-2G+65\eta t},\quad
+ |f''|\le e^{90\eta t}.
+\]
+Thus there is a real match within \(e^{-2G+30\eta t}\) with slope change at
+most \(e^{-2G+130\eta t}\). The initial slope stays bounded away from zero by
+summation. These estimates show also that two good initial matches are
+separated by at least \(e^{-100\eta T_\varepsilon}\) for large \(T\). Within
+that interval the initial derivative has fixed nonzero sign in a single lifted
+chart. Consequently the number of good matches at each site is bounded for
+fixed \(T,\kappa\), and different matches at the same center give different
+final roots. The new lengths at the new root retain half their values,
+absorbed by the slack \(e^{\eta q}\) in the lower bound.
+
+The central unit vector changes by at most \(e^{-2G+60\eta t}\) with signs
+aligned. Thus every old vector changes by at most \(e^{-\lambda t/2}\) by the
+partial transfer bound. The new sites have lengths at most \(e^{-\lambda
+t/2}\), since their new endpoint has length at most
+\(e^{-(\lambda-2\eta)(t+q)}\) and the partial transfer back costs
+\(e^{(\lambda+\eta)q}\). In the scaled norm \((\Delta\sum\|y_j\|^2)^{1/2}\),
+extending the old vector by zeros outside its old interval, the change is
+\(O(\sqrt t\,e^{-\lambda t/2})\).
+
+For the final \(N\) take the largest arm length leaving a bridge of time
+\(Q\ge\tau t\), so \(Q\le5\tau t\) eventually. Starting at the center the
+cyclic matrix is \(L_1 H L_2^{-1}\). The closing argument of
+Proposition~\ref{prop:local} applies verbatim with \(C=I\). More explicitly,
+at the match use real orthonormal frames \(R_i\) starting with \(v_i\), and
+write
+\[
+       L_i R_i=Q_i\begin{pmatrix}d_i&d_i u_i\\0&d_i^{-1}\end{pmatrix}
+          =Q_i U_i,\quad Q_i\in{\rm SO}(2),\ d_i>0 .
+\]
+The factors extend holomorphically to radius \(e^{-40\eta t}\) by normalizing
+\(L_i v_i\) with the square root of its complex bilinear square. The \(d_i\)
+vary by a factor \(1+O(e^{-34\eta t})\), the \(Q_i\) have norm at most two,
+and \(|u_i|\le4e^{3\eta t}\). Set
+\[
+    A=U_1 R_1^{\mathsf T} H R_2 U_2^{-1},\qquad D_0=Q_2^{\mathsf T}Q_1.
+\]
+The cyclic matrix in the \(Q_1\) frame is \(AD_0\). The large entry is
+\[
+ A_{12}=d_1d_2 (1,u_1)R_1^{\mathsf T}H R_2(-u_2,1)^{\mathsf T}.
+\]
+On the two prescribed unit directions at the old root the scalar entry of
+\(H\) is at least \(\tfrac12 e^{(\lambda-3\eta)Q}\) in modulus except with
+probability \(Ce^{-cQ}\). Indeed \eqref{eq:real4} makes its first row and
+column at least \(L=e^{(\lambda-\eta)Q}\) in norm in those bases, and the full
+norm at most \(U=e^{(\lambda+\eta)Q}\). An entry smaller than \(L^2/(2U)\)
+would give an off-diagonal product of modulus at least \(3L^2/4\),
+contradicting determinant one. By Cauchy on the smaller disk of radius
+\(e^{-60\eta t}\),
+\[
+  |A_{12}|\ge e^{2G+\lambda Q-6\eta t},\qquad
+  \max_{(i,j)\ne(1,2)}|A_{ij}|\le e^{\lambda Q+8\eta t}.
+\]
+Here the scalar factor after \(d_1 d_2\) has supremum at most \(e^{\lambda
+Q+9\eta t}\) on the original disk. The phase \(N\psi(\varepsilon x)\) has
+derivative \(O(N\Delta)=O(t)\), since \(\psi\) is analytic in \(\varepsilon^2
+x^2\) near the interval. Thus the cosine is bounded on the shrinking disk.
+Dividing the trace equation by \(A_{12}\) yields \((D_0)_{21}+O(e^{-2G+20\eta
+t})=0\). Here \((D_0)_{21}\) is the sine of the old matching angle up to sign.
+Cauchy's derivative bounds on the half disk give a unique nearby simple real
+root within \(e^{-2G+25\eta t}\).
+
+At this root the upper right entry of \(AD_0\), divided by \(A_{12}\), is
+bounded away from zero, and the first column divided by \(A_{12}\) is
+\(O(e^{-2G+21\eta t})\). The eigenvector for \(e^{iN\psi(\varepsilon x)}\) in
+this frame is \((1,\zeta)^{\mathsf T}\) with \(|\zeta|\le e^{-2G+23\eta t}\).
+Its complex line is unique, even at a repeated eigenvalue. The jump at the
+resulting root has sign \(\operatorname{sgn} f'(x_*)\). Indeed write
+\(b=(D_0)_{11}=\pm1\) at the last match. At closure \(b_T/A_{12}=-b+o(1)\),
+and the derivative in \(x\) of the trace difference divided by \(A_{12}\) is
+\(b f'_{\rm last}+o(1)\) by the same estimates. The slopes keep their signs,
+\(x\) increases with \(r\), and \eqref{eq:orientation} applies. The central
+vector, normalized to length one, changes by at most \(e^{-2G+68\eta t}\). All
+old sites change in norm by at most \(e^{-G+73\eta t}\), by the partial
+transfer bound. Starting from either endpoint and using \eqref{eq:real4} on
+the bridge makes every new length at most \(e^{-\lambda t/2}\). The eigenvalue
+has modulus one, so site norms are consistent around the circle.
+
+The geometric sum of the scaled norm errors is \(O(e^{-cT})\). For any
+resulting root, define its weight at the given center by the ratio of the
+squared norm at that site to the sum of squared norms around the whole cyclic
+word. Removing one duplicate endpoint if necessary, this weight is at least
+\[
+        (1-C_\kappa e^{-cT})\,\frac{\Delta}{I_{\varepsilon,T}} .
+\]
+The weights for the same root over all centers sum to one. This observation
+permits all centers to be used, without dividing by the length of a window.
+
+Extend the sample and the independent pairs of flags to a two-sided stationary
+sequence. At each site retain every good initial root that succeeds at every
+stage of indefinite extension, without closure. Given the initial window, each
+such root is retained with probability at least \(1-Ce^{-cT}\). Its initial
+weight depends only on the initial data. Take the stationary sum of the
+retained weights \(1/I_{\varepsilon,T}\) at each site. By the ergodic theorem
+its mean is attained along almost every sample. For fixed \(0<\beta<1/4\),
+sites \(\beta N\le i\le(1-\beta)N\) agree with their infinite extensions up to
+arm lengths at least \(\beta N/2\). After this, extend around the cyclic word.
+Each new block is independent of the finite interior. The union over sites,
+the bounded number of good roots per site for fixed \(T,\varepsilon,\kappa\),
+and all subsequent stages including the bridge, of the events of finite
+success followed by failure is summable in \(N\) by \eqref{eq:real4}, since
+all remaining times tested are at least \(c_\beta N\Delta\). Thus eventually
+every retained root in this range closes successfully. We condition only on
+the finite interior, never on future infinite success. Sum the lower bounds on
+weights, let \(N\) tend to infinity and then \(\beta\downarrow0\). This gives
+\eqref{eq:real6}. The auxiliary flags can be removed by Fubini since the left
+side is independent of them.
+\end{proof}
+
+\subsection{A coarea calculation for the two Brownian arms}
+
+Let \(Y^{\rm B}_{T,\kappa}\) be the analogous sum for the two independent
+limiting processes of \eqref{eq:real3} with signs \(+q,-q\), with \(I_T\) the
+integral of the squared normalized lengths over the two arms. Use a slightly
+larger disk in the fixed-time convergence. Every good match is simple, and the
+strict conditions in \eqref{eq:real5}, the slope, and the integrals persist
+under uniform path convergence on this larger disk. Contiguous products are
+recovered as ratios of the process at two times, with the harmless end
+rotations removed. The discrete sums converge by Riemann approximation. Taking
+any finite collection of good matches and applying Fatou's lemma via the
+Skorokhod representation on the separable space of continuous paths gives
+\[
+       \liminf_{\varepsilon\downarrow0}\mathbb E Y_{\varepsilon,T,\kappa}
+                                  \ \ge\ \mathbb E Y^{\rm B}_{T,\kappa}.
+\]
+
+For fixed real \(x>0\) write \(\ell_\pm(t),\theta_\pm(t)\) for the log length
+and argument in the two forward-to-center transfers, starting with independent
+uniform unit directions. Put \(D_\pm(t)=\partial_x\theta_\pm(t)\), with the
+initial directions fixed. Then
+\begin{equation}\label{eq:real7}
+ \mathbb E Y^{\rm B}_{T,\kappa}
+    =\frac1\pi\int_{J_0}
+       \mathbb E_{\rm eq}\left[
+          \frac{|D_+(T)-D_-(T)|}{I_T}\,{\bf1}_{\rm good}
+                          \right]dx .
+\end{equation}
+Here the subscript denotes matching central directions modulo \(\pi\). To
+justify the formula, fix the matrix paths and the first input angle. The
+required second input angle is smooth in \(x\) by the projective
+diffeomorphism property. Its absolute derivative is \(|D_+(T)-D_-(T)|\)
+divided by the angular derivative of the second arm in its input angle. Apply
+the one-dimensional area formula with weights and integrate over the first
+input angle. Changing variables to the common output angle gives the product
+of the two conditional angular densities given the matrices. Each
+unconditional angle is uniform, and the integral of the product of their two
+unconditional densities is \(1/\pi\). This defines the conditioning used in
+\eqref{eq:real7}.
+
+The conditioning leaves the joint law of the separately rotation-invariant
+data of the arms unchanged. In either arm rotate the input by \(S\in{\rm
+SO}(2)\) and conjugate the entire matrix field by \(S\). The law is unchanged
+by \eqref{eq:real3} and orthogonal invariance of the driving noises. This
+shifts the terminal angle and fixes the growth tests, normalized lengths and
+angular derivatives. In particular these invariants are independent of the
+terminal angle. Equivalently integrate out the separate rotation variables in
+the area formula. The probability of failure of the growth tests in
+\eqref{eq:real5} under the matching law is therefore \(O(e^{-cT})\), by
+\eqref{eq:real4} with a little slack.
+
+In each arm use
+\[
+ dW_1=(\cos2\theta,\sin2\theta)\cdot dB,\qquad
+ dW_2=(-\sin2\theta,\cos2\theta)\cdot dB.
+\]
+These are independent Brownian motions in the filtration including the initial
+direction. Itô's formula gives
+\[
+ d\ell=xb_0\,dW_1+b_0^2 x^2\,dt,\qquad
+ d\theta=xb_0\,dW_2\pm qx^2\,dt.
+\]
+When differentiating the angle, hold the original \(B\) fixed. The derivative
+of the second moving row is minus twice the first, so
+\[
+ dD=b_0\,dW_2\pm 2qx\,dt-2xb_0D\,dW_1,\qquad D(0)=0.
+\]
+This differentiation is legitimate by analytic dependence and localization of
+the linear Itô system and its derivatives on bounded times. The homogeneous
+exponential is \(e^{-2\ell}\). Put
+\[
+ R_\pm(s)=\exp[-2(\ell_\pm(T)-\ell_\pm(T-s))],\qquad
+ I_T=\int_0^T(R_++R_-)\,ds,\quad J_T=\int_0^T(R_+^2+R_-^2)\,ds .
+\]
+Variation of constants and independence of \(W_2\) from \(W_1\) show that,
+conditionally on the two radial paths, the difference of derivatives has the
+law
+\[
+       D_+(T)-D_-(T)= 2qx I_T+b_0\sqrt{J_T}\,Z
+\]
+with \(Z\) standard normal independent of the radial paths.
+
+By reversing the Brownian increments at time \(T\), the joint laws of the
+profiles on \([0,T]\) are realized for all \(T\) by restricting two
+independent processes \(X_i(b_0^2 x^2 s)\) with \(X_i(t)=\exp(2W_i^*(t)-2t)\),
+\(W_i^*\) independent standard Brownian motions. Both integrals tend to
+strictly positive finite limits almost surely. In \eqref{eq:real7} first cap
+the ratio by an arbitrary positive constant. The growth tests cost \(o(1)\) as
+\(T\to\infty\). Apply Fatou's lemma on this realization with the strict slope
+and integral tests and then let the cap increase and \(\kappa\downarrow0\). It
+follows that
+\begin{equation}\label{eq:real8}
+ \liminf_{\kappa\downarrow0}\liminf_{T\to\infty}
+           \mathbb E Y^{\rm B}_{T,\kappa}
+ \ \ge\ \frac{b_0^2}{\pi}\int_{J_0} x\,\mathbb E|a_0+Z_*|\,dx,
+\end{equation}
+where
+\[
+  a_0=2q/b_0^2=2/\sqrt3,\quad
+  Z_*=\frac{\sqrt{J_1+J_2}}{I_1+I_2}Z,\qquad
+  I_i=\int_0^\infty X_i(t)\,dt,\quad J_i=\int_0^\infty X_i(t)^2\,dt .
+\]
+In this last display the subscripts \(1,2\) refer to the two copies, not to
+the time horizon. A zero derivative contributes zero to the expectation.
+
+\subsection{Two independent exponential functionals}
+
+For one copy omit the subscript and use \(t=\int_0^\tau X\) as a clock. The
+process \(Y_t=X(\tau)\) solves \(dY=2\sqrt{Y}\,dB\), starts at one and is
+absorbed at zero at \(t=I\), with \(J=\int_0^I Y_t\,dt\). Indeed
+\(dX=2X\,dW^*\), and the time change gives quadratic variation \(4Y_t\,dt\).
+For \(\nu>0\), Itô's formula with \(v'=\nu^2/2-2v^2\) and \(v(0)=M>0\) yields
+\[
+ \mathbb E\exp[-M Y_t-(\nu^2/2)\int_0^tY_s\,ds]=\exp[-v(t)].
+\]
+The martingale stopped at any earlier time \(s\) has coefficient \(v(t-s)\) on
+\(Y_s\) and is bounded by one. Letting \(M\to\infty\) gives
+\[
+  \mathbb E[e^{-\nu^2J/2}\,{\bf1}_{I\le t}]
+             =\exp[-\nu\coth(\nu t)/2].
+\]
+Its density in \(t\) is \(f_\nu(t)=\tfrac12\nu^2\operatorname{csch}^2(\nu
+t)\exp[-\nu\coth(\nu t)/2]\).
+Disintegrating at \(I\) first for rational \(\nu\) and then using continuity
+yields, for \(\xi\ne0\),
+\[
+ \mathbb E e^{i\xi Z_*}
+     =\int_{(0,\infty)^2} f_\nu(t_1)f_\nu(t_2)\,dt_1dt_2,\qquad
+                    \nu=\frac{|\xi|}{t_1+t_2}.
+\]
+Set \(r=t_1+t_2,\ y=t_1/r,\ A=|\xi|[\coth(|\xi|y)+\coth(|\xi|(1-y))]/2\).
+Integration in \(r\) uses \(\int_0^\infty r^{-3}e^{-A/r}\,dr=A^{-2}\). The
+identity
+\(\coth u+\coth v=\sinh(u+v)/(\sinh u\,\sinh v)\)
+cancels all \(y\)-dependence. Consequently
+\[
+                 \mathbb E e^{i\xi Z_*}=(\xi/\sinh\xi)^2 .
+\]
+
+For \(a>0\), the Fourier integral for the absolute value and Tonelli's theorem give
+\[
+ \begin{aligned}
+ \mathbb E|a+Z_*|
+ &=\frac2\pi\int_0^\infty
+         \left(\xi^{-2}-\cos(a\xi)\operatorname{csch}^2\xi\right)d\xi\\
+ &=\frac2\pi\left(1+2\sum_{m\ge1}\frac{a^2}{4m^2+a^2}\right)
+   = a\coth(\pi a/2).
+ \end{aligned}
+\]
+The integral of \(\xi^{-2}-\operatorname{csch}^2\xi\) is one by its primitive
+\(\coth\xi-1/\xi\). In the remaining nonnegative term expand
+\(\operatorname{csch}^2\xi=4\sum_{m\ge1}m e^{-2m\xi}\). The last equality is
+the elementary partial fraction identity for \(\coth\), also obtained by
+evaluating the cosine series of \(\cosh(ax/2)\) on \([0,\pi]\) at \(x=\pi\).
+
+Combining \eqref{eq:real6}--\eqref{eq:real8} and the computed expectation
+gives the lower density \(\frac{x}{4\sqrt3\pi}\coth(\pi/\sqrt3)\) in
+\(x\). Cover \([a,b]\) by finitely many disks as in \eqref{eq:real4},
+partition the real interval into small intervals \(J_1\) with disjoint
+interiors in their concentric quarters, and let the closed \(J_0\)'s exhaust
+the open interiors. The integral equals \eqref{eq:real2}. All almost sure
+statements here can be taken on a single event by using rational \(a,b\),
+integer \(T\), reciprocal integer \(\kappa\), a countable exhaustion, and
+\(\varepsilon=1/j\). For arbitrary \(\varepsilon\) bracket between adjacent
+reciprocal integers, using rationally enlarged and contracted intervals in
+\(x\). Their scale ratios tend to one. The same closed-set upper estimate
+holds starting at \(a=0\), as the tangent measure has no atom there. The lower
+estimate follows by sending \(a\downarrow0\). Finally
+\(w=\sqrt3\,\ell+O(\ell^2)\) along the initial arc, which proves
+\eqref{eq:real1}. The conjugate arc follows by real coefficients.
+
+For the signed statement retain only one sign in \eqref{eq:real6} and in
+\eqref{eq:real7}. In \eqref{eq:real8} the absolute value is then replaced by
+the positive or negative part, with expectations
+\[
+ \frac{a_0}{2}\bigl(\coth(\pi a_0/2)\pm1\bigr)
+\]
+by symmetry and integrability. These two lower bounds sum to the full upper
+bound, so both are equalities and the normalized upper contribution of all
+other roots tends to zero. This proves Theorem~\ref{th:trueline}.
+
+\section{Large concentration near rational angles}\label{sec:pressure}
+
+The small mass near \(-1\) in Theorem~\ref{th:nearest} hides substantial
+variation on shorter intervals. For rational \(\psi/\pi\) we can align a word
+and its transpose at the center of a longer word. The two long parts cancel in
+the derivative of the matching condition. Their norms determine the size of
+the interval in which this match survives. Summing over the possible words
+gives an obstruction to regularity in the absolute continuity question (C2).
+
+Let \(\mu_L=\nu|_{A_L}\) and use the matrices \(X,Y\) of
+Section~\ref{sec:excess}. Write \(p=(\sqrt5-1)/2\), \(q=1-p\) and set
+\[
+ \mathcal R_s(r)=\lim_{k\to\infty}
+ \left(\sum_{W\in\{X,Y\}^k}\|W(r)\|^{2s}\right)^{1/k},
+        \qquad s\ge0 .
+\]
+Words are counted with their labels even when their values agree at an
+individual parameter. The limit exists by submultiplicativity. For a point on
+either open half of \(A_L\) put \(t_*=-e^{\pm2\ii\psi_*}\), \(0<\psi_*<\pi/6\)
+and \(r_*=\sqrt{1-4\sin^2\psi_*}\). Denote by \(I_h(t_*)\) the open subarc of
+angular radius \(h\) about \(t_*\).
+
+\begin{theorem}\label{th:pressure}
+Suppose \(\psi_*/\pi\) is rational and \(p q\,\mathcal R_s(r_*)>1\). There
+exist \(s'<s\) and \(h_*>0\) such that almost surely, for all \(0<h<h_*\),
+\begin{equation}\label{eq:concentrate}
+  \mu_L(I_h(t_*))\ \ge\ \liminf_{N\to\infty}
+  \frac{n_N^\pm(I_h(t_*))}{N}\ \ge\ h^{s'} .
+\end{equation}
+The estimate holds for each sign of simple crossings separately. In particular
+the upper local dimension
+\(\limsup_{h\downarrow0}\log\mu_L(I_h(t_*))/\log h\)
+is strictly below \(s\).
+
+Write
+\[
+ K(r)=\operatorname{arsinh}(r/2),\qquad
+ R(r)=\frac{3+2r^2+\sqrt{1+12r^2+4r^4}}2 .
+\]
+For every such rational angle with \(r_*^2>(3\sqrt5-5)/2\), the upper local
+dimension is at most
+\begin{equation}\label{eq:cusp}
+                 1-\frac{\log(pq R(r_*))}{2K(r_*)}<1 .
+\end{equation}
+For \(r_*\ge 999/1000\), it is strictly below \(11/12\). Consequently on every
+nondegenerate subarc of
+\[
+  \left\{t\in A_L:0<|1+t|<\sqrt{1-(999/1000)^2}\right\}
+\]
+the measure admits no \(L^{12}\) density with respect to arclength.
+\end{theorem}
+
+The points used in the proof are dense in the indicated subarcs and countable.
+An integrable unbounded density is consistent with these conclusions.
+
+\subsection{Transverse matches for all words}
+
+Write \(\psi_*=\pi j/m\) and let \(Z=X\) or \(Y\). In transfer order use the
+central word with matrix
+\[
+       C(r)=(-J)Z(r)^m,\qquad
+       -J=XY^{-1}X=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+This is realized up to sign by a fixed positive word, since \(-Y=(XY^{-1})^2
+X\). As the trace of \(Z\) is \(2\cos\psi\),
+\[
+ Z^m=\cos(m\psi)I+\frac{\sin(m\psi)}{\sin\psi}(Z-cI).
+\]
+In particular \(C(r_*)=\pm J\). The logarithmic derivative is
+\[
+ (C^{-1}C')(r_*)=
+       \frac{m\psi'(r_*)}{\sin\psi_*}(Z(r_*)-c(r_*)I),
+   \qquad \psi'(r_*)=-\frac{r_*}{4c(r_*)\sin\psi_*}.
+\]
+
+For every real unit vector \(v=(v_1,v_2)^{\mathsf T}\) the determinant
+\(\det(v,(X-cI)v)\) is \(-b v_1^2-a v_2^2<0\), where \(a=(1+r_*)/2,\
+b=(1-r_*)/2\). For \(Y\) it is \(a v_1^2+b v_2^2>0\).
+
+Choose any word \(W\) in \(X,Y\). Use \(W\) as the incoming transfer and
+\(W^{\mathsf T}\) as the outgoing transfer. For a real unit vector \(v\)
+maximizing \(\|W(r_*)v\|\), take the boundary lines \(v,Jv\) fixed in the
+parameter. Since \(W^{-\mathsf T}J=JW\), the matching angle is
+\[
+         f(r)=\arg(C(r)W(r)v)-\arg(JW(r)v).
+\]
+At \(r_*\) it vanishes modulo \(\pi\). In the derivative all terms involving
+\(W'\) cancel, leaving
+\[
+ f'(r_*)=\det(u,C^{-1}C' u),\qquad
+ u=W(r_*)v/\|W(r_*)v\|.
+\]
+Its modulus is bounded below independently of \(W,v\), and its sign is
+positive for \(X\) and negative for \(Y\).
+
+\subsection{Selecting many words at each scale}
+
+Let \(K=K(r_*)\). The Euclidean operator norms of \(X,Y\) at \(r_*\) are both
+\(e^K\), so \(\log\mathcal R_s(r_*)\) is \(2K\)-Lipschitz in \(s\). Given the
+strict inequality in Theorem~\ref{th:pressure}, decrease \(s\) slightly while
+retaining it. In the following argument use \(s\) for this smaller number.
+Since \(2pq<1\), we have \(s>0\). Put
+\[
+       Z_n(s)=\sum_{|W|=n}\|W(r_*)\|^{2s},\qquad
+       R=\mathcal R_s(r_*)=\inf_{n\ge1} Z_n(s)^{1/n}>2 .
+\]
+
+For every \(\zeta>0\) a fixed near-minimizing block in the definition of
+\(R\), followed by shrinking a complex disk \(D\) around \(r_*\), gives
+\[
+ \sum_{|W|=n}\sup_D\|W\|^{2s}\le C_\zeta R^n e^{\zeta n}.
+\]
+Use submultiplicativity and absorb a bounded remainder. Fix \(L>2s/\log(R/2)\)
+and \(N=\lceil LT\rceil\). Among length \(N\) words stop at the first prefix
+\(W\) with \(\|W(r_*)\|\ge e^T\). Necessarily \(T/K\le n=|W|\le N\) and
+\(\|W(r_*)\|\le e^{T+K}\). The contribution of words with no such prefix to
+\(Z_N(s)\) is at most \(2^N e^{2sT}=o(R^N)\). Summing the contribution of each
+stopped prefix over its suffixes and using \(Z_N(s)\ge R^N\) gives
+\[
+ \sum_{W\ {\rm stopped}}R^{-n}\ge c_\zeta e^{-2sT-\zeta N}.
+\]
+For any fixed \(\eta>0\) discard all stops with \(\sup_D\|W\|>e^{(1+\eta)T}\).
+Their total weight is at most \(C_\zeta N e^{-2s(1+\eta)T+\zeta N}\),
+negligible if \(2\zeta L<2s\eta\). On the remaining words,
+\[
+ \sum_W(pq)^n\ \ge\ c_\zeta e^{-2sT-\zeta N}(pqR)^{T/K}.
+\]
+Choose \(\zeta\) sufficiently small in terms of \(s,\eta,L\) and the strict
+pressure gap. Even after any fixed power of \(T\) is lost, the right side is
+at least \(e^{-2sT}\) for large \(T\). One may thus select a common word
+length by pigeonholing.
+
+\subsection{Returning to the original positive walk}
+
+The argument in Section~\ref{sec:midpoint} for realizing \(X^n\) by a positive
+word extends to each prescribed length-\(n\) sequence \(W\) of \(X,Y\), with
+\(P_\infty(W)=p^{n_X}q^{n_Y}\). The first \(n\) permanent signs agree with
+\(W\) with this probability. Just before the last departure from level \(n\)
+all these signs are present. The probability that any time \(j\ge Cn\) has
+level at most \(n\) is at most \(C'2^n e^{-c Cn}\), which is \(o(q^n)\) for
+large fixed \(C\). Choosing a time and a pair of end factors, then removing
+these bounded end factors by bounded positive words, gives, also in transfer
+order by reversal of the independent input, a deterministic length
+\(h_W=O(n)\) and probability at least \(cP_\infty(W)/n\) for the positive-word
+transfer to equal \(\pm W\) identically in the parameter. The same argument
+applies to \(W^{\mathsf T}\). The product of the two permanent probabilities
+is exactly \((pq)^n\), since transposition reverses the order and interchanges
+the letters. Among the selected pairs choose a common pair of original lengths
+maximizing the total probability, at a cost of at most \(O(T^2)\) in the lower
+bound. Distinct prescribed \(W\) of that fixed reduced length are disjoint
+events in the modular group, by the free-product normal form. This whole
+construction costs only a fixed power of \(T\) relative to the paired
+reduced-word probabilities. Both choices of central positive word have
+probabilities bounded below by a positive constant depending on the fixed
+resonance.
+
+Use the extension of Proposition~\ref{prop:local} with artificial initial
+length \(t_0=T\), increasing to \(t_{j+1}=t_j+\lceil\tau t_j\rceil\), always
+adding the same number of letters to the outside of each arm. The actual
+original-word lengths can differ. Up to additive constants depending only on
+the initial word, both actual lengths and the artificial length increase
+identically. Write \(G(t)=T+\lambda(t-T)\), with \(\lambda>0\) the exponent of
+the extending law at the fixed resonance. The bounds in the two-arm induction
+of Section~\ref{sec:excess} begin with upper bound \(e^{T+\eta T}\), lower
+bound \(e^T\) at the match, and the fixed uniform nonzero slope proved above.
+Choose \(\eta,\tau\) as small as necessary and shrink the complex disk before
+selecting the words. The extensions and final bridge are independent letters
+in the original law. Choose the largest prescribed \(t\) leaving at least
+\(\tau t\) letters for the closing word, as in the original proof. The
+available length is \(N-h_W-h_{W^{\mathsf T}}-|C|-2(t-T)\). For fixed \(T\)
+this leaves between \(\tau t\) and \(5\tau t\) letters for all sufficiently
+large \(N\). All displacement, derivative and closing bounds of
+Section~\ref{sec:excess} apply because \(G(t)\ge\min(1,\lambda)t\). In
+particular the total displacement is at most \(e^{-2T+C\eta T}\), and
+conditional success probability tends to one.
+
+For the multiplicity bound track only sites outside the original initial word.
+Each new site is estimated from the nearest endpoint and later changes are
+bounded using a full original arm and subsequent extensions. No upper bound on
+the interior partial products of a particular positive realization is
+required. Every successful closed eigenvector trajectory has a site of maximum
+norm in the initial word, since the central norm is one and all outer sites
+have norm below \(1/2\). The associated eigenline is unique by the large
+off-diagonal entry. Thus the same root is charged by at most \(O(T)\) sites.
+The ergodic lower bound and closure argument of Section~\ref{sec:excess} now
+give, for each sign separately and every large integer \(T\),
+\[
+ \liminf_{N\to\infty}N^{-1} n_N^\pm\{|r-r_*|<e^{-2T+C\eta T}\}
+   \ge e^{-2sT}.
+\]
+
+Here the braces designate the subarc in this coordinate. For the same choice
+of \(T\) the estimate holds simultaneously for both signs. Each fixed \(T\)
+uses only finitely many possible initial words, and the conditional failure
+bounds are uniform over them. The same set of sites is tested by subtracting
+prefix counts, since both arm lengths have been fixed.
+
+The map \(r\mapsto t\) is locally bi-Lipschitz at the chosen parameter. The
+radii for adjacent integer values of \(T\) have a fixed ratio. Hence the lower
+bound in \eqref{eq:concentrate} follows for any exponent strictly larger than
+\(2s/(2-C\eta)\). Here the absolute constant \(C\) may be taken to be \(40\)
+by the displacement estimates in Section~\ref{sec:excess}, with \(\eta\)
+sufficiently small. We may therefore take this exponent strictly smaller than
+the original \(s\) of the theorem. The upper bound on sample counts follows by
+weak convergence on the closed arc since the endpoints have no atoms. Indeed
+the potential is continuous there. The rational angles, scale choices and
+exponents can be taken in countable sets and the other radii and exponents
+obtained by inclusion. This proves \eqref{eq:concentrate}.
+
+\subsection{Explicit exponents}
+
+At any \(0<r\le 1\), the map \(M\mapsto XMX^{\mathsf T}+YMY^{\mathsf T}\) on
+the span of \(I,\begin{pmatrix}0&1\\1&0\end{pmatrix}\) has matrix
+\[
+              \begin{pmatrix} 2+r^2& 2cr\\2cr & 1+r^2\end{pmatrix}.
+\]
+Iterating from \(I\) and taking the trace gives the sum of squared Frobenius
+norms, within a factor two of the corresponding sum of squared operator norms.
+The larger eigenvalue is \(R(r)=\mathcal R_1(r)\). Since \(R+2/R=3+2r^2\) and
+\(pq=\sqrt5-2\), one has \(pq R>1\) precisely when \(r^2>(3\sqrt5-5)/2\).
+Finally \(\mathcal R_s\ge R\exp(-2K(1-s))\) for \(0\le s\le1\), giving
+\eqref{eq:cusp}.
+
+An eight-letter calculation improves the elementary bound at \(r\) close to
+one. Set \(H=\begin{pmatrix}50&39\\39&50\end{pmatrix}\),
+\(d_0=2360679/10^7<pq\), and consider
+\[
+       \mathcal B(M)=d_0^8\sum_{|W|=8} h_W W M W^{\mathsf T},
+       \qquad 0<h_W\le\|W\|_F^{-1/6}.
+\]
+For every \(999/1000\le r\le 1\) the weights specified below give \(\mathcal
+B(H)-H\ge(1/10)I\) in the positive semidefinite order. Thus \(\mathcal
+B^k(H)\ge(1+1/890)^k H\). For a concatenation \(M=W_k\cdots W_1\) the
+inequality
+\[
+                 \prod_i h_{W_i}\le\|M\|^{-1/6}
+\]
+follows by submultiplicativity. Take traces, using \(\tr(MHM^{\mathsf T})\le
+\|M\|^2\tr H\). This proves \(pq\,\mathcal R_{11/12}\ge(1+1/890)^{1/8}>1\).
+
+Here are details of the finite verification, reproduced by
+\texttt{pressure.py}. Divide the \(r\)-interval into ten equal parts. On each
+part enclose \(a,b\) by their endpoint values and \(c\) by rounding its
+endpoint values outwards to multiples of \(10^{-8}\). Use closed interval
+operations, multiplying each new letter on the left. For each of the 256 words
+let \(S\) be the sum of the upper bounds on the squares of its four entries.
+Use
+\[
+   h_W=10^{-6}\max\{j\in\Z_{\ge0}: j^{12}S\le 10^{72}\}.
+\]
+The resulting \(S\) bounds \(\|W\|_F^2\), as required. Compute the intervals
+for the two diagonal entries and for the upper off-diagonal entry of
+\(\mathcal B(H)-H\). On each of the ten parts both lower diagonal bounds
+exceed the upper bound on the absolute off-diagonal entry by at least the
+following respective amounts in millionths, listed in increasing order of
+\(r\),
+\[
+\begin{array}{rrrrr}
+121190&127795&134416&141029&147650\\
+154281&160908&167539&174178&180818 .
+\end{array}
+\]
+These are integer computations throughout and give the claimed matrix inequality.
+
+Finally \(|1+t|^2=1-r^2\). Every nondegenerate subarc in the statement
+contains a rational angle as above in its interior. Hölder's inequality would
+bound the mass on intervals of radius \(h\) by \(O(h^{11/12})\) for a density
+in \(L^{12}\), contradicting \eqref{eq:concentrate}. This proves
+Theorem~\ref{th:pressure}.
+
+\section{A determinant bound from collisions of stationary lines}
+
+The lower bounds in Theorem~\ref{th:pressure} concern concentrations at
+particular angles. To find matching upper bounds we compare the mass in a
+parameter disk with the probability that two stationary directions nearly
+coincide. We need a converse estimate sensitive to both directions. The next
+argument applies to general holomorphic families.
+
+All
+distributions of directions in the proof are taken at a single real
+parameter, even when we perturb the matrix entries into the complex plane.
+
+Let \(A_i(z)\) be independent matrices with a common finite law on
+holomorphic determinant-one families near zero, real at zero. Write
+\(M_n(z)=A_n(z)\cdots A_1(z)\), \(M_n=M_n(0)\), and let \(\Lambda(z)\)
+denote the top Lyapunov exponent. Let \(\pi_+,\pi_-\) be stationary
+probabilities on the real projective line for the law at zero and its
+inverse law, respectively. Use the distance \(d([x],[y])=|\det(x,y)|\)
+for unit representatives. Suppose that both probabilities satisfy a
+bound \(Ch^\alpha\) on balls of radius \(h\) for some \(\alpha>0\), and
+that for some \(0<\gamma\le\alpha\)
+\begin{equation}\label{eq:negative}
+ \sup_{\|v\|=1,\ v\in\R^2}\E\|M_n v\|^{-\gamma}\le Ce^{-cn}.
+\end{equation}
+Take unit representatives \(x,y\) of independent lines of laws
+\(\pi_+,\pi_-\), independent of all letters, and put
+\begin{equation}\label{eq:pair}
+ C_0(h)=\Pr\{|\det(x,y)|\le h\}.
+\end{equation}
+
+\begin{proposition}\label{pr:green}
+Under these hypotheses, suppose \(C_0(h)=O(h^\beta)\) for some
+\(\beta>0\). For every \(0<s<\beta\),
+\[
+ \left(\frac1{2\pi}\Delta\Lambda\right)(B(0,h))=O_s(h^s).
+\]
+\end{proposition}
+
+\begin{proof}
+Set \(F_n(z)=\det(M_n(z)x,y)\). Uniformly in \(n,z\) we have
+\[
+ 0\le \E\log\|M_n(z)\|-\E\log|F_n(z)|\le C .
+\]
+Indeed, for a fixed product the logarithmic loss from applying it to
+\(x\) is at most minus the logarithm of the modulus of the projection on
+a top right singular line. A complex linear functional of norm one,
+restricted to real vectors, has real or imaginary part of norm at least
+\(1/\sqrt2\). Thus the loss has bounded expectation by the ball bound
+for \(\pi_+\). The same argument with \(\pi_-\) applies to the determinant
+pairing after normalization. In particular \(F_n(0)\ne0\) almost surely.
+
+Consider vectors \(u_0\in\C x,\ u_n\in\C y\) and \(u_i\in\C^2\) for
+\(0<i<n\). The map
+\[
+ \mathcal D(z)u=(u_i-A_i(z)u_{i-1})_{1\le i\le n}
+\]
+between spaces of dimension \(2n\) has determinant \(\pm F_n(z)\) in
+unit endpoint bases, by elimination of the internal variables. Put
+\(G=\mathcal D(0)^{-1}\), \(V(z)=\mathcal D(z)-\mathcal D(0)\). Then
+\[
+ F_n(z)/F_n(0)=\det(I+GV(z)),\qquad \|V(z)\|\le C|z|.
+\]
+The last constant is independent of \(n\), since each row block of the
+perturbation uses a different input site.
+
+Set \(P_0=x,\ P_i=A_i(0)P_{i-1}\) and
+\(Q_n=y,\ Q_{i-1}=A_i(0)^{-1}Q_i\). The determinant
+\(\omega=\det(P_i,Q_i)=F_n(0)\) is independent of \(i\). A source \(f\)
+at site \(j\) gives the solution \(u_i=aP_i\) for \(i<j\) and
+\(u_i=bQ_i\) for \(i\ge j\), where \(bQ_j-aP_j=f\). The \((i,j)\) block
+of \(G\) therefore has rank one and norm
+\[
+ \frac{\|P_{\min(i,j)}\|\|Q_{\max(i,j)}\|}{|\omega|}.
+\]
+With \(k=|i-j|\), this has the law of
+\[
+ H_k=|\det(M_k x,y)|^{-1},\qquad M_0=I.
+\]
+Indeed the outer products determine independent stationary lines and
+the intervening product is independent of both.
+
+We claim that for every \(0<h<1\)
+\begin{equation}\label{eq:greentails}
+ \Pr\{H_k\ge h^{-1}\}\le C C_0(Ch),\qquad
+ \Pr\{H_k\ge h^{-1}\}\le C h^\gamma e^{-ck}.
+\end{equation}
+To prove the first estimate write \(M=M_k\). If \(\|Mx\|\ge1/2\) or
+\(\|M^{-1}y\|\ge1/2\), the determinant test forces a distance at most
+\(2h\) between the lines at the corresponding endpoint. There the two
+directions are independent and stationary. If both norms are smaller than
+\(1/2\), resolving \(Mx\) in an orthonormal basis starting with \(y\) and
+applying \(M^{-1}\) gives
+\[
+ 1\le\|Mx\|\|M^{-1}y\|+\|M\|\,|\det(Mx,y)|.
+\]
+Consequently \(\|M\|\ge3/(4h)\). Take a fresh unit representative
+\(x'\) of law \(\pi_+\), independent of everything else. With conditional
+probability at least \(1/2\) we have \(\|Mx'\|\ge c_1\|M\|\) by the ball
+bound around the most contracted line. On this event
+\[
+ d([Mx'],[y])=\frac{|\det(x',M^{-1}y)|}{\|Mx'\|}\le C h.
+\]
+The unconditioned lines \([Mx'],[y]\) are again independent and
+stationary. This proves the first estimate. For the second, condition
+on \(M,x\). The ball bound for \(y\) gives an upper bound
+\(C(h/\|Mx\|)^\gamma\), so \eqref{eq:negative} proves the claim.
+This second bound holds also for \(h\ge1\).
+
+For \(0<s<\beta\) we deduce
+\[
+              \E H_k^s\le C_s e^{-c_s k}.
+\]
+Indeed for thresholds \(t\ge1\) interpolate the two tail bounds at
+\(h=1/t\), taking a sufficiently small positive power of the second to
+retain a decay exponent in \(t\) strictly greater than \(s\). For
+\(0<t<1\) the second bound may first be raised to a small positive power
+so that its exponent in \(t\) is less than \(s\), since probabilities
+are at most one. Integrate against \(s t^{s-1}\,dt\).
+
+Write \(\|B\|_{S_s}^s\) for the sum of the \(s\)-th powers of the singular
+values. We have
+\[
+                    \E\|G\|_{S_s}^s\le C_s n .
+\]
+For \(s\ge1\) split \(G\) into block diagonals \(G^{(l)}\) indexed by
+\(l=i-j\). The blocks on one diagonal have disjoint input and output
+sites, so \(\E\|G^{(l)}\|_{S_s}^s\le C_s n e^{-c_s|l|}\).
+Minkowski's inequality in \(L^s(S_s)\) gives the assertion. For
+\(0<s<1\), concavity applied to the diagonal of \(GG^*\) in an
+orthonormal basis gives
+\[
+ \|G\|_{S_s}^s\le\sum_a\left(\sum_b|G_{ab}|^2\right)^{s/2}
+                    \le\sum_{a,b}|G_{ab}|^s,
+\]
+where \(a,b\) now index individual entries. Sum the same block bounds.
+
+Finally, for any complex \(\xi\),
+\[
+ \log|1+\xi|\le
+ \Real\sum_{j=1}^{\lfloor s\rfloor}\frac{(-1)^{j-1}}j\,\xi^j
+       +C_s|\xi|^s ,
+\]
+by Taylor expansion near zero and a direct bound elsewhere. Apply this
+to the eigenvalues of \(B=GV(z)\). Their absolute \(s\)-th powers sum to
+at most \(\|B\|_{S_s}^s\) by Weyl's majorization inequality. To see this
+directly, products of the \(j\) largest eigenvalue moduli are bounded by
+products of the \(j\) largest singular values, by exterior powers.
+Dividing by \(t^j\), taking logs and maximizing over \(j\) including zero
+compares the sums of \(\log^+(\cdot/t)\). Integration against
+\(s^2 t^{s-1}\,dt\) yields the desired inequality.
+The sums of the polynomial terms are real parts of traces of powers
+of \(GV(z)\), holomorphic before taking real parts and vanishing at
+zero. Their averages on \(|z|=h\) vanish for each realization. Averaging
+first on the circle, then taking expectation, we get
+\[
+ \E\int_0^{2\pi}\log\left|\frac{F_n(he^{i\theta})}{F_n(0)}\right|
+                \frac{d\theta}{2\pi}
+ \le C_s h^s \E\|G\|_{S_s}^s\le C_s n h^s .
+\]
+Here we used \(\|GV\|_{S_s}\le\|V\|\|G\|_{S_s}\) and the integrability
+of the boundary logarithms established at the start.
+
+Divide by \(n\) and let \(n\) tend to infinity. Normalized expected
+logarithms converge pointwise to \(\Lambda\) and are uniformly bounded
+on compact parameter disks by the first estimate and finite support.
+Thus the mean of \(\Lambda\) on the circle exceeds its central value by
+at most \(C_s h^s\). The exponent is subharmonic, also directly from
+the decreasing dyadic subsequence of normalized expected log norms,
+which are subharmonic and nonnegative. Jensen's formula at radius
+\(2h\) proves the proposition.
+\end{proof}
+
+\subsection{A linear disk bound for square-integrable stationary densities}
+
+At the exponent one, integrating the individual negative moments loses
+the endpoint. We obtain a linear estimate by keeping the logarithm of
+the determinant and using the unitary action on square roots of densities.
+
+\begin{proposition}\label{pr:critical}
+In the setting of Proposition~\ref{pr:green}, suppose that the matrices
+at zero have no common invariant projective probability and that
+\(\pi_+=f\,dm,\ \pi_-=g\,dm\), where \(m=d\theta/\pi\) is normalized
+angular measure on the projective line and \(f,g\in L^2(m)\). Then
+\[
+ \left(\frac1{2\pi}\Delta\Lambda\right)(B(0,h))=O(h).
+\]
+The assumptions on the stationary densities are pointwise in the
+parameter. The negative moment assumption \eqref{eq:negative} may be
+omitted here.
+\end{proposition}
+
+\begin{proof}
+For \(A\in\SL(2,\R)\) and a unit representative \(v\), let
+\[
+  U_A f([v])=\|A^{-1}v\|^{-1}f([A^{-1}v]),\qquad
+  P=\E U_{A_1(0)} .
+\]
+The angular Jacobian of \(v\mapsto[A^{-1}v]\) is
+\(\|A^{-1}v\|^{-2}\). Hence \(U\) is a unitary representation and
+\(|U_A u|^2\,dm=A_*(|u|^2\,dm)\). We claim that
+\(\|P^k\|_{2\to2}\le Ce^{-ck}\). Otherwise the contraction \(P\)
+has spectral radius one. For some \(|\xi|=1\) in its spectrum there
+are unit vectors \(u_j\) with \((P-\xi I)u_j\to0\). Indeed, approach
+\(\xi\) radially from outside the closed disk and normalize images of
+near-maximizers for the resolvent, whose norm tends to infinity.
+Consequently
+\[
+ \E\|U_{A_1(0)}u_j-\xi u_j\|_2^2
+     =2-2\Real\langle Pu_j,\xi u_j\rangle\longrightarrow0.
+\]
+Each generator thus moves \(|u_j|^2\,dm\) by a quantity tending to zero
+in total variation, by Cauchy--Schwarz. Any weak limit along a
+subsequence would be a common invariant probability. This proves the
+claim by the spectral radius formula.
+
+Let \(\mathcal M\) denote the centered Hardy--Littlewood maximal
+operator on the projective circle, including the whole circle among
+the averaging sets. For fixed \(M=M_k\) and \(x\), the probability
+over \(y\) of \(|\det(Mx,y)|\le h\) is bounded by
+\[
+  C h\,\|Mx\|^{-1}\mathcal M g([Mx]).
+\]
+This holds for every \(h>0\). Changing variables to \([v]=[Mx]\)
+and using \(\|Mx\|^{-1}=\|M^{-1}v\|\) gives
+\[
+ \Pr\{H_k\ge h^{-1}\}
+   \le C h\int (P^k f)\,\mathcal M g\,dm
+   \le C' h e^{-ck}\|f\|_2\|g\|_2
+\]
+by the \(L^2\) maximal inequality.
+
+Use \(F_n,G,V\) from the proof of Proposition~\ref{pr:green}. The ball
+bounds there follow from Cauchy--Schwarz with exponent \(1/2\). Write
+\(\langle\cdot\rangle_h\) for averaging on \(|z|=h\). Since \(V\)
+has mean zero and norm at most \(Ch\), concavity of \(\log\det\) on
+positive definite matrices gives
+\begin{align*}
+ 2\left\langle \log|F_n(z)/F_n(0)|\right\rangle_h
+ &\le \log\det\left\langle (I+GV)(I+GV)^*\right\rangle_h\\
+ &\le \log\det(I+C h^2 GG^*)\\
+ &\le 2\sum_{i=0}^n\sum_{j=1}^n
+             \log(1+C h^2\|G_{ij}\|^2).
+\end{align*}
+The first inequality follows also by adding a positive scalar times
+the identity and passing to the limit. For the last one use Hadamard's
+inequality and \(1+\sum b_j\le\prod(1+b_j)\) for \(b_j\ge0\), with at
+most two rows at each site. For \(k=|i-j|\), the tail estimate gives
+\[
+ \E\log(1+C h^2 H_k^2)
+ \le C' e^{-ck}\int_0^\infty
+              \frac{2C h^2 t}{1+C h^2 t^2}\,\frac{dt}{t}
+ \le C'' h e^{-ck}.
+\]
+Summation gives an expected log increment \(O(nh)\). Divide by \(n\)
+and apply Jensen's formula as in Proposition~\ref{pr:green}.
+\end{proof}
+
+Consequently the singular part of the restriction of the Riesz measure
+to a real parameter interval is carried by the set where at least one
+stationary law fails to have a square-integrable density, provided that
+the action has no common invariant probability throughout the interval.
+Indeed, the differentiation theorem for measures gives infinite upper
+linear density almost everywhere for that singular part. For the reduced
+law on \(X,Y\), conjugation by \(\operatorname{diag}(1,-1)\) sends each
+matrix to its inverse. Thus it suffices to test the forward law.
+
+\section{Exact local dimension at the triangle group parameters}\label{sec:triangle}
+
+Set \(\psi_*=\pi/m\) with \(m\ge7\) and use \(r_*,t_*\) as in
+Theorem~\ref{th:pressure}. At this angle we can sum over all ways to reach a
+given projective matrix, including different words which agree only at the
+chosen parameter. This is important in obtaining the same exponent in both
+directions.
+
+At \(r_*\) take the random walk on the group \(\Gamma_m\) of projective
+matrices generated by \(X,Y^{-1}\), with the two original probabilities
+\(1/2,1/2\). On the hyperbolic plane of curvature \(-1\) take the base point
+\(o\) fixed by \(\mathrm{PSO}(2)\). Write
+\[
+   l(g)=d_{\mathbb H}(o,go)=2\log\|g\|,\qquad
+   G(g)=\sum_{k\ge0}\Pr\{g_1\cdots g_k=g\},
+\]
+using either determinant-one lift for the norm. For a sufficiently large fixed width \(D\) put
+\[
+   S_T=\{g\in\Gamma_m:|l(g)-T|\le D\},\qquad
+   H_T=\sum_{g\in S_T}G(g)G(g^{-1}).
+\]
+This is a product of forward and reverse Green functions. Related uses of
+Green function growth in harmonic measure are developed by Tanaka
+\cite{Tanaka}. The metric here is the displacement in the hyperbolic plane,
+and the quantity to be estimated is a local mass in the complex parameter
+plane.
+
+\begin{theorem}\label{th:triangle}
+The limit \(\beta_m=\lim_{T\to\infty}-T^{-1}\log H_T\) exists in
+\((0,\infty)\), independently of the sufficiently large width. At both
+\(t_*=-e^{\pm2\ii\pi/m}\) one has
+\[
+       \nu(B(t_*,h))=h^{\beta_m+o(1)},\qquad
+       \mu_L(I_h(t_*))=h^{\beta_m+o(1)} .
+\]
+
+The same estimate holds almost surely for the lower and upper limits as
+\(N\to\infty\) of \(n_N(I_h(t_*))/N\), also for the simple crossing counts
+\(n_N^+\) and \(n_N^-\) separately. The collision probability of the two
+independent stationary directions of the forward and inverse laws at \(r_*\)
+is \(h^{\beta_m+o(1)}\).
+\end{theorem}
+
+\subsection{Orbit geometry and the exponent}
+
+The group \(\Gamma_m\) is the orientation-preserving hyperbolic triangle group
+of type \((2,3,m)\). We recall the trace argument to specify the embedding,
+since different embeddings of the same abstract group can have different orbit
+geometry. Compare also \cite[Section 3, especially Proposition 3.3]{FK}. The
+two elements \(-J=XY^{-1}X\) and \(XY^{-1}\) have traces zero and one. The
+inverse of the second times the first is \(X\) with trace \(2\cos(\pi/m)\).
+The products of reflections in consecutive sides at the first two vertices of
+the triangle with angles \(\pi/2,\pi/3,\pi/m\) have the same three traces
+after choosing the lifts and orientations. Indeed the common-side reflection
+cancels in the third product, a rotation at the last vertex. The traces
+determine the pair up to conjugacy by the eigenbasis argument of
+Section~\ref{sec:excess}. Both pairs are irreducible. For the triangle this
+follows from the distinct centers of the rotations. A complex intertwiner can
+be made real by scalar multiplication, since its conjugate is proportional to
+it. The classical hyperbolic triangle tessellation theorem now identifies the
+group and gives a compact fundamental polygon. The original positive
+generators generate the whole group as a semigroup.
+
+We use three elementary consequences. The orbit of \(o\) is a net with bounded
+covering radius \(D_0\), the number of group elements in an orbit disk of
+radius \(r\) is at most \(C e^r\), and points of the orbit a bounded distance
+apart have group labels differing on the right by an element of a fixed finite
+set. These follow from the compact polygon, properness and hyperbolic area
+growth. The finite stabilizer of \(o\) is included in the counts.
+
+By \eqref{eq:block}, a \(k\)-step product has displacement at least \(c k\)
+except with probability \(C e^{-c k}\), for some \(c>0\), for both walks. Thus
+\(G(1)<\infty\) and the hitting probability at \(g\) from the identity is
+\(G(g)/G(1)\). The Markov property gives
+\[
+ G(gh)\ge G(g)G(h)/G(1).
+\]
+Discretizing a geodesic by orbit points, each bounded step can be traversed
+with a fixed positive probability in bounded time. It follows that \(G(g)\ge
+e^{-C(1+l(g))}\), and a change by a left or right factor of displacement \(r\)
+changes \(G\) by a ratio between \(e^{-C(1+r)}\) and \(e^{C(1+r)}\). The same
+holds for the inverse walk, with Green function \(G(g^{-1})\).
+
+Use \(D>D_0+2\). Any bounded enlargement of the annulus changes \(H_T\) by at
+most a constant factor. Move each orbit point radially along its ray to
+distance \(T\), then to a nearest orbit point. The move has bounded length and
+bounded multiplicity. We claim that, for large integers \(T,U\),
+\[
+                  H_{T+U}\ge c H_T H_U .
+\]
+For each \(g\in S_T,\ h\in S_U\) choose \(b\in\{1,J\}\) so \(\|g b
+h\|\ge\|g\|\|h\|/\sqrt2\). Indeed one of two orthogonal images of a top output
+vector of \(h\) has projection of modulus at least \(1/\sqrt2\) onto a top
+input line of \(g\). Then \(g b h\) lies in a bounded enlargement of
+\(S_{T+U}\). The map to \(g b h\) has bounded multiplicity. The point \(go\)
+lies within bounded distance of the point at depth \(T\) on the geodesic to
+\(g b h o\), since the triangle inequality here has bounded excess.
+
+For example, apply the hyperbolic cosine rule to the triangle at \(o\) to
+obtain an angle \(O(e^{-T})\). There are only boundedly many such \(g\), and
+then \(b\) and the product determine \(h\). Applying the Green function
+inequalities in both orders proves the claim.
+
+Superadditivity up to a constant gives the limit defining \(\beta_m\), finite
+by the orbit count and the Green lower bound. Nonintegral radii and different
+fixed widths give the same limit by the radial comparison. In fact for \(1\le
+E\le T/2\) the sum over \(|l(g)-T|\le E\) is at most \(e^{C(1+E)}H_T\), by the
+same argument.
+
+\subsection{Collisions on the ideal boundary}
+
+Identify the ideal boundary with the real projective line. Up to the factor
+two between visual angle and angle of lines, visual distances at \(o\) are
+sine distances. Consider the right product \(U_k=g_1\cdots g_k\) acting on
+\(o\). Its successive positions are a bounded distance apart. The angle at
+\(o\) between successive positions of depth at least \(c k\) is \(O(e^{-ck})\)
+by the cosine rule. The growth estimate and summation show almost sure
+convergence to an ideal point with a stationary law. The direction of \(U_n
+o\) for \(n\ge L T\) differs from this limit by at most \(e^{-2T}\) except on
+an event of probability \(O(e^{-B T})\), where \(B\) is any prescribed
+constant and \(L\) is sufficiently large. On the same event of high
+probability all such depths exceed \(2T\).
+
+The analogous assertions hold for the inverse law. Both stationary measures
+have some positive Frostman exponent. Indeed \eqref{eq:block} and the
+deterministic bound on inverse norms imply \eqref{eq:negative} for both laws
+by choosing a small power. The projective angular derivative is \(\|g
+v\|^{-2}\) at a unit vector \(v\). Thus for some fixed block length and
+sufficiently small \(\alpha>0\) the mean \(\alpha\)-th powers of the
+derivatives of inverse blocks are uniformly below \(1/2\).
+
+For small angular intervals of radius \(h\), the mean \(\alpha\)-th power of
+the enclosing radius of their preimages is at most \(3h^\alpha/4\), by
+continuity and finite support. The block Markov operator therefore preserves
+an upper bound \(C h^\alpha\) on interval masses, taking \(C\) sufficiently
+large at the remaining radii. Start with uniform angle and average the
+iterates, including the finitely many residues modulo the block length. This
+gives a stationary probability with the asserted bound. Uniqueness follows
+directly from \eqref{eq:block}, by applying the same random product to two
+independent fixed input lines and using preservation of their determinant.
+Hence these are the boundary laws \(\pi_\pm\) just constructed.
+
+For \(g\in S_T\) write \(\theta_g\) for the ideal endpoint of the ray from
+\(o\) through \(go\). For all large \(T\), with a sufficiently large fixed
+\(d_0\),
+\begin{equation}\label{eq:shadow}
+  c G(g)\le\pi_+(B(\theta_g,d_0 e^{-T}))
+                      \le T^C G(g).
+\end{equation}
+The same bounds hold for \(\pi_-\) with \(G(g^{-1})\), and for any larger
+fixed aperture after adjusting constants. For the lower bound, first hit \(g\)
+and use independence of the future. The endpoint of the future before applying
+\(g\) stays away from the contracted input line with uniformly positive
+probability. Its image is then within \(O(\|g\|^{-2})\) of the most expanded
+output direction, which is \(\theta_g\) by the singular value decomposition.
+
+For the upper bound use an integer \(n=\lceil L T\rceil\) as above, with \(B\)
+larger than the constant in the exponential lower bound for \(G(g)\). If the
+limit belongs to the specified interval, except on the exceptional event above
+the geodesic \([o,U_n o]\) passes within bounded distance of \(go\) at depth
+\(T\). A geodesic side of a hyperbolic polygon with \(n+1\) sides is within
+\(O(\log(n+1))\) of the other sides, by bisecting the chain recursively and
+using uniform thinness of triangles.
+
+As the steps have bounded length, some \(U_i o\) is within \(O(\log T)\) of
+\(go\). There are polynomially many possible labels there and each has hitting
+probability at most \(T^C G(g)\). This proves \eqref{eq:shadow}.
+
+The angular intervals of radius \(d_0 e^{-T}\) about \(\theta_g\) cover the
+circle and have uniformly bounded multiplicity for sufficiently large \(d_0\).
+Indeed the orbit is a net, and centers within this angular distance and within
+bounded radial distance lie a bounded hyperbolic distance apart. For
+independent \(\xi_\pm\) of laws \(\pi_\pm\) let
+\(C_0(h)=\Pr\{d(\xi_+,\xi_-)\le h\}\).
+Apply \eqref{eq:shadow} to these intervals. Summing products over coincident
+intervals gives a lower bound up to multiplicity. Enlarging one interval by
+\(e^{-T}\) gives an upper bound. Thus
+\[
+          c H_T\le C_0(2d_0 e^{-T}),\qquad
+          C_0(e^{-T})\le T^C H_T .
+\]
+It follows that \(C_0(h)=h^{\beta_m+o(1)}\). In particular \(\beta_m>0\) by the Frostman bound.
+
+Apply Proposition~\ref{pr:green} to the original generator matrices
+\(X,Y^{-1}\) with complex parameter \(z=r-r_*\). By Section~\ref{sec:excess}
+and Theorem~\ref{th:support}, the potential in this chart differs from the
+normalized exponent only by a harmonic function. The chart is conformal.
+Consequently for all \(0<s<\beta_m\),
+\begin{equation}\label{eq:sharpupper}
+                       \nu(B(t_*,h))=O_s(h^s).
+\end{equation}
+
+\subsection{Realizations with a controlled complex neighborhood}
+
+A lower bound matching \eqref{eq:sharpupper} requires paths reaching each
+prescribed group element. Their derivatives with respect to the parameter
+could be large. We replace a path by short segments whose endpoints follow a
+geodesic and whose total probability differs from the Green function by a
+subexponential factor.
+
+Fix a small \(\eta>0\). For each \(g\in S_T\) we claim that at some
+deterministic length \(n_g=O_\eta(T)\), a product \(W\) of original positive
+generators satisfies, with probability at least \(T^{-C_\eta}G(g)\),
+\begin{equation}\label{eq:lift}
+       W(r_*)=g \ \text{projectively},\qquad
+       \sup_{|z|\le e^{-\eta T}}
+          \|W(r_*+z)\|\le e^{T/2+\eta T}.
+\end{equation}
+Take a large fixed integer \(k\) to be chosen in terms of \(\eta\). Divide
+\([o,go]\) into \(k\) equal parts. Restrict first to paths of length at most
+\(C_1T\) ending at \(g\). These account for at least \(G(g)/2\), since beyond
+that length the growth estimate makes the sum of probabilities less than
+\(G(g)/2\) for large \(C_1\).
+
+Such a path meets the \(k-1\) interior division points, in order, within
+distance \(O_k(\log T)\). For the first point apply the polygon estimate used
+for \eqref{eq:shadow}. From the resulting vertex repeat with the remaining
+path and its geodesic chord. Corresponding points at equal fractions along two
+geodesics sharing the final endpoint are at distance at most that of their
+initial endpoints by convexity of hyperbolic distance. This gives the
+assertion inductively, with only \(k-1\) errors of order \(\log T\). The
+selected vertices are distinct and correctly ordered for large \(T\).
+
+There are at most \(T^{C_k}\) possible lists of intermediate labels. For any
+fixed list \(a_0=1,a_1,\ldots,a_k=g\), write \(b_j=a_{j-1}^{-1}a_j\). The
+total Green weight of paths visiting this list in order is at most
+\(\prod_jG(b_j)\), by summing over the lengths of the segments. Some list
+therefore satisfies
+\[
+       \prod_jG(b_j)\ge T^{-C_k}G(g),\qquad
+       l(b_j)\le T/k+O_k(\log T).
+\]
+
+For each \(b_j\) independently select a length at most \(C_2 T/k\) giving
+probability at least \(G(b_j)/(C_3 T)\) to reach \(b_j\). The constants can be
+fixed independently of \(k\), taking \(T\) sufficiently large depending on
+\(k\), by the same growth bound and the Green lower bound. Concatenate these
+independently sampled segments. In transfer order take the reversed input
+order so the matrices multiply in the displayed order. On a fixed complex disk
+the matrix of every possible segment and its first derivative on a smaller
+disk have norm at most \(e^{C_4 T/k}\) by boundedness of the letters and
+Cauchy's estimate. Choose \(k>2C_4/\eta\). On the disk in \eqref{eq:lift}, any
+successful segment differs from its central value by at most \(e^{-\eta
+T/2}\). At the center its norm is \(\exp(l(b_j)/2)\). Multiplying over the
+fixed \(k\) proves \eqref{eq:lift}. This proof uses no assumption about
+differentiating a word identity at the chosen parameter.
+
+\subsection{Matching the two Green weights}
+
+For each \(g\in S_T\) we will sample positive words realizing \(g\) and
+\(g^{-1}\) independently. As their derivatives need not match, there is a
+potential difficulty in prescribing the sign of the crossing. To control the
+angular derivatives of both arms we follow a geodesic for a short part
+adjacent to the central word.
+
+Here is the modification of \eqref{eq:lift}. Write \(L=\epsilon T\) with
+\(\epsilon>0\) fixed and \(\eta<\epsilon/20\). For the incoming arm factor
+\(g=b h\), using a nearest orbit point \(bo\) at depth \(L\) along \([o,go]\).
+Thus \(l(b)=L+O(1)\) and \(l(h)=T-L+O(1)\). Use \eqref{eq:lift} for \(h\),
+with the smaller scale \(l(h)\) in place of \(T\) and, say, \(\eta/3\) in
+place of \(\eta\). We have \(G(h)\ge e^{-C(1+L)}G(g)\). Realize \(b\) by one
+deterministic path, choosing nearby orbit points on the geodesic at successive
+unit distances and joining them by positive words of bounded length. This
+prescription costs at most another exponential factor \(e^{-C(1+L)}\). Use the
+product convention in \eqref{eq:lift}, so the deterministic factors act last
+on a column.
+
+For the other arm do the same for \(g\) in the inverse law. Its Green weight
+is \(G(g^{-1})\). Reverse and invert this product to get an outgoing positive
+transfer with the required distribution. Write \(A\) and \(B\) for the
+incoming and outgoing transfers, respectively. Then \(A\) and \(B^{-1}\) both
+equal \(g\) projectively at \(r_*\). With a common fixed unit vector \(v\)
+maximizing \(\|g v\|\), we claim the two angular derivatives of \(A
+v,B^{-1}v\) are bounded independently of \(T,\epsilon,\eta,g\) for
+sufficiently large \(T\).
+
+To verify this, consider one inward product \(b h\). For the random factor
+representing \(h\), the derivative of its matrix is bounded by
+\(e^{l(h)/2+2\eta T}\) at \(r_*\) by Cauchy's estimate. The contribution of
+this derivative to the angle of \(b h v\) is bounded by
+\[
+ \frac{\|h v\|\,\|h'v\|}{\|g v\|^2}
+              \le C e^{-L+2\eta T},
+\]
+since \(b\) has determinant one. For a deterministic step after a prefix of
+depth \(j+O(1)\) in \(b\), the norm of the remaining product on the right,
+including \(h\), is at most \(C e^{(T-j)/2}\). This follows from the distance
+of that prefix to \(go\). The prefix drops out of the determinant for the
+angle derivative. Thus the step contributes at most \(C e^{-j}\), and there
+are boundedly many steps per unit depth. Summation proves the claim.
+
+The same modification preserves the complex estimate in \eqref{eq:lift}. Any
+segment of the prescribed path between depths \(j\) and \(k\) has central norm
+at most \(C e^{(k-j)/2}\), since both points are within bounded distance of
+the geodesic. For complex \(z\), expand the product by choosing at each
+position either the central letter or its difference of norm \(O(|z|)\).
+Bounding each remaining consecutive segment by the preceding estimate gives
+\[
+             \|b(r_*+z)\|\le C e^{L/2}(1+C|z|)^{C(1+L)} .
+\]
+Here the exponents for disjoint unperturbed segments sum to at most \(L/2\) up
+to a bounded cost per chosen difference. Combining this with the bound on
+\(h\) proves \eqref{eq:lift} for the full arm on the disk indicated there.
+Each arm thus has a realization at a fixed length \(O_{\epsilon,\eta}(T)\), at
+probability at least \(T^{-C_{\epsilon,\eta}} e^{-C L}\) times its Green
+weight. The coefficient of \(L\) in the exponential is independent of
+\(\epsilon,\eta\).
+
+For the central word use \(C=X^{km}\) or \(Y^{km}\), up to constant signs,
+with fixed positive realizations. Both act by the identity projectively at
+\(r_*\). The matching angle
+\[
+       f=\arg(C A v)-\arg(B^{-1}v)
+\]
+vanishes modulo \(\pi\) there. The contributions from \(C\) to its derivative
+have opposite signs and magnitudes at least \(c_m k\), by the computation in
+Section~\ref{sec:pressure}. Fix \(k\) large enough to dominate the two arm
+bounds by at least one. We therefore have a transverse match of either
+prescribed sign.
+
+For each sign group the events by the two arm lengths. There are
+\(O_{\epsilon,\eta}(T^2)\) groups. Within each group different \(g\)'s give
+disjoint events, so for a fixed pair of lengths we obtain a family of initial
+configurations of probability at least
+\[
+                  T^{-C_{\epsilon,\eta}}e^{-C\epsilon T}H_T.
+\]
+
+We give details of the extension since the complex disk in \eqref{eq:lift} now
+shrinks with \(T\). Use the same schedules and the original positive law as in
+Section~\ref{sec:pressure}, starting at artificial length \(T\) with growth
+function
+\[
+             \mathcal G(t)=T/2+\lambda(t-T).
+\]
+Take \(\eta,\tau\) small relative to \(\min(1/2,\lambda)\) and to the fixed
+letter bound as in Proposition~\ref{prop:local}. At \(r_*\) both inward
+vectors have length \(e^{T/2+O(1)}\). By \eqref{eq:lift} the bounds
+\eqref{eq:arms} start with \(\mathcal G(T)=T/2\) on the disk of radius
+\(e^{-\eta T}\). Every later independent block can still be tested on the
+fixed disk in \eqref{eq:block}. For the normalized vector comparisons at stage
+\(t\ge T\), we take the Cauchy estimate only on the initial disk. Its extra
+factor \(O(e^{\eta T})\) changes the variation on radius \(e^{-40\eta t}\) to
+\(O(e^{-33\eta t})\), since the normalized vectors have supremum \(e^{6\eta
+t}\). All comparisons of analytic slopes and of the closing equation on the
+smaller disks therefore retain the same bounds. As in
+Section~\ref{sec:pressure}, vector lengths need only be controlled outside the
+initial word. In \eqref{eq:partial} the possible extra derivative factor
+\(O(e^{\eta T})\) is harmless.
+
+All assertions are uniform over this family. In particular the sum of the
+displacements, including closure, is at most \(e^{-T+40\eta T}\) for large
+\(T\), so all tests take place in the inner half of the initial disk.
+Conditional failure probabilities sum to less than \(1/2\) for large \(T\),
+and the multiplicity of counting the same closed trajectory is \(O_\eta(T)\).
+Apply the ergodic argument of Proposition~\ref{prop:local} at every
+sufficiently large integer \(T\). For either sign, almost surely
+\[
+   \liminf_{N\to\infty}
+    \frac{n_N^\pm(I_{\exp(-T+41\eta T)}(t_*))}{N}
+                        \ge T^{-C_{\epsilon,\eta}} e^{-C\epsilon T} H_T .
+\]
+We used the extra \(e^{\eta T}\) to cover the fixed change of coordinates. The
+statement holds simultaneously for sequences \(\epsilon\downarrow0\),
+\(\eta=\epsilon/40\) and all integers \(m\ge7\). Adjacent integer \(T\)'s give
+comparable radii. Weak convergence and absence of atoms at the arc endpoints
+bound the upper limits of sample proportions by the limiting arc mass. The
+lower estimate just obtained and the upper bound \eqref{eq:sharpupper}, with a
+constant enlargement of disks if needed, prove all the claims of
+Theorem~\ref{th:triangle}.
+
+\section{Local dimensions approaching the center of the left arc}\label{sec:degenerate}
+
+At \(-1\) the measure decays faster than every power of the radius. We now
+determine the limiting local dimension along the triangle parameters
+approaching that point. The main issue is the difference between labeled words
+and group elements. They give distinct exponents, but the difference is
+exponentially small in the order of the elliptic generator.
+
+\begin{theorem}\label{th:degenerate}
+For \(r\) sufficiently close to \(1\) in \((0,1]\), let \(s_c(r)\) be the
+unique positive solution of
+\[
+                  pq\,\mathcal R_{s_c(r)}(r)=1 .
+\]
+Write \(s_0=s_c(1)\) and \(r_m=\sqrt{1-4\sin^2(\pi/m)}\). Then
+\[
+        \tfrac12<s_0<\tfrac{11}{12},\qquad
+        e^{-C m}\le s_c(r_m)-\beta_m\le e^{-c m}
+\]
+for some \(C>c>0\) and all sufficiently large \(m\). For each \(N\ge1\) there
+are constants \(B_1,\ldots,B_N\), with \(B_1>0\), such that
+\begin{equation}\label{eq:pressurejets}
+     \beta_m=s_0+\sum_{j=1}^N B_j m^{-2j}+O_N(m^{-2N-2}).
+\end{equation}
+\end{theorem}
+
+\subsection{Uniform estimates for the pressure}
+
+Use \(Z_n(s,r)=\sum_{|W|=n}\|W(r)\|^{2s}\). For \(r\) close to one, uniformly
+for \(1/2\le s\le1\),
+\begin{equation}\label{eq:quasi}
+       \mathcal R_s(r)^n\le Z_n(s,r)\le C\mathcal R_s(r)^n.
+\end{equation}
+At \(r=1\) the four matrices \(X^2,XY,YX,Y^2\) span all two-by-two real
+matrices. Indeed, at this point \(X,Y\) are the upper and lower shears with
+off-diagonal entry one, so this follows by subtraction. Thus for any real unit
+vectors \(u,v\) some two-letter word \(D\) has \(|u^{\mathsf T} Dv|\ge c>0\),
+uniformly near \(r=1\) by compactness. Taking singular vectors shows that for
+any two products \(U,V\) we can insert such a word with \(\|UDV\|\ge
+c\|U\|\|V\|\). Hence \(Z_{n+k+2}\ge c'Z_n Z_k\). Iteration and the defining
+limit give the upper bound of \eqref{eq:quasi}, and submultiplicativity gives
+the lower bound.
+
+It follows that \(\log\mathcal R_s(r)\) is continuous in both variables, as a
+uniform limit. It is convex and nondecreasing in \(s\), with Lipschitz
+constant at most \(2K(1)\). At \(s=1/2\) we have \(pq\,\mathcal
+R_s\le2pq\,e^{K(1)}<1\), and at \(s=11/12\) we have a strict inequality in the
+other direction by Section~\ref{sec:pressure}. This proves existence,
+uniqueness and continuity of \(s_c(r)\), as well as the claimed bounds on
+\(s_0\). In a neighborhood of the crossing the slopes of the secants in \(s\)
+are bounded below by a positive constant, uniformly as \(r\to1\).
+
+\subsection{Return weights for the reduced law}
+
+Write \(a=-J,\ y=XY^{-1}\) in the projective group, so that \(X=y^{-1}a,\
+Y=ya\). Use the reduced walk on the letters \(X,Y\) with probabilities
+\(p,q\), and let \(\widehat G\) be its Green function at \(r_m\). For each
+fixed \(m\),
+\begin{equation}\label{eq:greenequiv}
+                   \widehat G(g)\asymp_m G(g).
+\end{equation}
+Indeed, in the original walk first reduce in the abstract free product of
+cyclic groups of orders two and three. At a time when the reduced word has
+\(k\) order-three syllables its image in \(\Gamma_m\) is \(a^i W a^j\) for
+\(i,j\in\{0,1\}\), where \(W\) records the \(k\) signs as letters \(X,Y\).
+Conditionally on the past, the next step appends a syllable and never returns
+to level \(k\) with probability \(\rho\) for \(k>0\) and \(2\rho\) at zero, by
+Section 6. Such a departure occurs once per level, and at departure \(W\) is
+the length-\(k\) prefix of the permanent independent word. Consequently the
+expected number of visits with recorded word of value \(g\), summed over all
+levels, lies between \(\widehat G(g)/(2\rho)\) and \(\widehat G(g)/\rho\).
+Passing between recorded and actual values costs at most a sum over four left
+and right factors. Both walks generate \(\Gamma_m\) as a semigroup, since
+\(X^m=Y^m=1\) projectively. In particular the factors \(a\) can be inserted
+with bounded cost in either walk, proving \eqref{eq:greenequiv}.
+
+By Theorem~\ref{th:triangle}, grouping in bounded annuli shows that
+\(\beta_m\) is the abscissa of convergence, with convergence for
+\(s<\beta_m\), of
+\begin{equation}\label{eq:return}
+ \sum_{g\in\Gamma_m}\widehat G(g)\widehat G(g^{-1})\|g\|^{2s}
+   =\sum_{n\ge0}\ \sum_{UV=1,\ |U|+|V|=n}
+             \Pr(U)\Pr(V)\|U\|^s\|V\|^s .
+\end{equation}
+Here \(U,V\) are labeled words, the identity is projective and
+\(\|U^{-1}\|=\|U\|\). The split into two factors will be useful when
+rearranging the word.
+
+First we show strict divergence below the labeled pressure threshold. Since
+\(g^{-1}=a g^{\mathsf T}a\) projectively, we can replace the factor \(\widehat
+G(g^{-1})\) by \(\widehat G(g^{\mathsf T})\) up to constants depending on
+\(m\). Expand the first Green function as a sum over \(W\). The transpose word
+has reversed order and exchanged letters. Choose a most frequent letter in
+\(W^{\mathsf T}\). After each occurrence, independently choose whether to
+insert \(m\) copies of the other letter. For fixed \(W\) the resulting words
+are distinct, since the lengths of the gaps following the chosen letter
+recover the choices. They all represent \(g^{\mathsf T}\). Therefore the
+series is bounded below up to a positive factor by
+\[
+         \sum_{n\ge0}(pq)^n(1+q^m)^{n/2} Z_n(s,r_m).
+\]
+Using \eqref{eq:quasi} and the uniform Lipschitz bound for the log pressure,
+this diverges already at \(s=s_c(r_m)-c_1 q^m\) for some \(c_1>0\).
+
+\subsection{Closed paths in the trivalent tessellation}
+
+We prove the opposite estimate for \eqref{eq:return}. The triangle
+tessellation gives a regular tiling by \(m\)-gons, three meeting at a vertex.
+Choose the base vertex fixed by \(y\) and the incident edge with midpoint
+fixed by \(a\). With this oriented edge as reference, right multiplication by
+\(y^{\pm1}a\) chooses one of the other two edges and moves to its far end,
+with the reference edge now pointing back. Thus a word in \(X,Y\) describes a
+path without immediate reversals. The two letters are the two possible turns.
+A word with value one is a closed path.
+
+A simple cycle of length \(l\) bounds \(F\) faces. If it has \(j\) concave
+vertices, its interior angles are \(2\pi/3\) at \(l-j\) vertices and
+\(4\pi/3\) at the others. The area formula gives
+\[
+         l-2j=6+(m-6)F,\qquad l\le mF .
+\]
+In particular \(l\ge m\) and \(j\le 3l/m\). Thus most of the turns on a simple
+cycle have the same sign.
+
+For a nonempty closed path keep the given linear order of its edges. Delete
+the simple cycle ending at the first repeated vertex. If this creates an
+immediate reversal, cancel the largest pair of mutually reversed paths on
+either side of the deletion. What remains is again a closed path, with no
+immediate reversal in its linear order. Repeat to exhaustion. Let \(b\) be the
+number of cycles removed and \(L\) their total length, so \(mb\le L\).
+
+We record the resulting pieces in the \emph{original} order of the \(n\)
+letters. There is a partition into \(d\le C_0 b\) intervals, also cut at the
+split between \(U\) and \(V\), with the following properties.
+\begin{itemize}
+\item Some intervals, of total length \(L\), belong to the simple cycles.
+Within each of these intervals all letters agree with a chosen sign except for
+a total of at most \(3L/m+d\) exceptions over all such intervals.
+\item The other intervals are paired without crossings. The two intervals in
+each pair have equal lengths and trace mutually reversed paths. Omitting the
+first letter of each, their remaining words are transposes of one another.
+\end{itemize}
+Indeed, a deletion takes out at most three consecutive pieces in the current
+path. When a piece meets a gap from an earlier deletion, split it there. The
+total number of extra cuts is at most \(b\), since each deletion creates at
+most one new adjacency and an adjacency can be consumed only once. Make the
+cut between \(U,V\) and mirror all cuts on the paired paths. This still gives
+at most a constant times \(b\) pieces. A previously deleted pair lies in a gap
+between surviving edges or beyond the ends of the surviving path. Hence the
+pairing is noncrossing. Interior turns are unchanged on every interval.
+Reversal exchanges left and right and reverses their order, proving the
+transpose assertion. The first letter of a cycle interval accounts for its one
+possible additional exception.
+
+Use submultiplicativity separately in \(U,V\), so each interval pays its norm
+to power \(s\). Fix \(1/2\le s\le1\) and put
+\[
+                     \omega=\sqrt{pq\,\mathcal R_s(r_m)}.
+\]
+For a pair of intervals each of length \(k\), summing the product of their
+probabilities and norm costs gives at most
+\[
+             C (pq)^{k-1}Z_{k-1}(s,r_m)\le C'\omega^{2k}.
+\]
+Here the two initial letters cost a bounded factor. For the cycle intervals
+choose their signs. The number of choices of exceptions is at most \(\exp(C
+L\log m/m)\), by the binomial bound since \(d\le C_0L/m\). The probability of
+the specified cycle letters is at most \(p^L\). Their norm cost is at most
+\(\exp(C L\log m/m)\) as well. Indeed each power \(X^j,Y^j\) has norm at most
+\(1+Cj\) uniformly in \(m\), by the sine formula in
+Section~\ref{sec:pressure}. There are \(O(L/m)\) constant runs across these
+intervals, so the bound follows by concavity of \(\log(1+Cj)\).
+
+Since \(\omega\ge\sqrt{2pq}>p\), for large \(m\) the entire contribution of a
+fixed partition and prescribed pairing is bounded by
+\[
+                C^d \omega^n e^{-c L}
+                  \le C^d\omega^n e^{-c' m d}.
+\]
+There are at most \(\binom nd C^d\) choices of partition, types, signs and
+pairing, since a noncrossing matching is encoded by opening and closing
+parentheses. Thus, summing all splits, the term of length \(n\) in
+\eqref{eq:return} is at most
+\[
+              (n+1)\omega^n(1+C e^{-c'm})^n .
+\]
+The positive secant bound for the log pressure near the crossing now gives
+convergence at \(s=s_c(r_m)-e^{-c''m}\) for any sufficiently small fixed
+\(c''>0\). This proves both exponential estimates of
+Theorem~\ref{th:degenerate}.
+
+\subsection{The pressure crossing at the parabolic parameter}
+
+We now calculate the variation of the crossing to every algebraic order.
+Put \(R=(pq)^{-1}\). The issue in expanding the pressure is that the positive quadrant is
+invariant at \(r=1\), while for \(r<1\) a long power of a single letter
+can leave it. We show that the dual eigenprobability outside this quadrant
+is exponentially small, and solve the coefficient equations on the
+quadrant itself.
+
+For \(A=X(r),Y(r)\) and \(v_\theta=(\cos\theta,\sin\theta)^{\mathsf T}\)
+write \(w_A(\theta)=\|A v_\theta\|\) and
+\(\tau_A(\theta)=\arg(A v_\theta)\) modulo \(\pi\). Define
+\[
+  T_{r,s}f(\theta)=\sum_A w_A(\theta)^{2s}f(\tau_A(\theta)).
+\]
+Fix \((r,s)\) near \((1,s_0)\), with \(1/2<s<1\). On the projective
+circle take an eigenprobability \(\omega_{r,s}\) of \(T_{r,s}^*\),
+using the Schauder fixed point theorem on probabilities after dividing
+the image by its mass. Its eigenvalue is \(\mathcal R_s(r)\). Indeed,
+the measure has support on at least two points since there is no common invariant
+line. The integral of \(|\langle v,v_\theta\rangle|^{2s}\) against the
+measure has a positive minimum over unit \(v\). Thus integrating
+\(T_{r,s}^n1\) gives the sum of \(\|W\|^{2s}\) over words of length \(n\)
+up to fixed multiplicative constants, by projecting onto a most expanded
+input line for each \(W\).
+
+The homogeneous function
+\[
+ F_{r,s}(v)=\int|\langle v,v_\theta\rangle|^{2s}
+                         \,d\omega_{r,s}(\theta)
+\]
+restricted to unit vectors is a positive right eigenfunction with the
+same eigenvalue, since transposition exchanges the two letters. These
+functions are uniformly bounded above and away from zero near
+\((1,s_0)\). In fact every subsequential weak limit of the probabilities
+at the base point satisfies the dual equation there, with eigenvalue
+necessarily \(R\) by the same argument. No such limit is a point mass.
+
+Here \(a=(1+r)/2,\ b=(1-r)/2\) as in Section~\ref{sec:excess}. Let
+\(I=[0,\pi/2]\). For \(r<1\) close to one and \(s\) close to \(s_0\),
+we claim that
+\begin{equation}\label{eq:escapequadrant}
+ \omega_{r,s}(I^c)\le C\exp\big(-c/\sqrt{1-r}\big).
+\end{equation}
+Indeed the Markov operator
+\[
+ f\longmapsto
+ \frac{T_{r,s}(F_{r,s}f)}{\mathcal R_s(r) F_{r,s}}
+\]
+has stationary probability proportional to \(F_{r,s}\,\omega_{r,s}\),
+and its transition probabilities are uniformly bounded below. From every
+line there is a uniformly positive probability of entering a fixed compact
+subinterval \(I'\) of the interior of \(I\) within a bounded number of
+steps. At \(r=1\), powers of \(X\) send each individual line to the
+horizontal line in the limit, and \(Y\) sends that line into the interior.
+The assertion follows by continuity and a finite cover.
+
+Starting in \(I'\), every sequence of at most \(c_0/\sqrt{1-r}\) letters
+stays in \(I\), for some fixed \(c_0>0\). To see this use increasing
+angular lifts with \(\tau_X(\theta)<\theta<\tau_Y(\theta)\). The two
+extreme paths of length \(j\) use only \(X\) or only \(Y\). For
+\(j\psi\le\pi/4\) the formula
+\[
+ X^j=\begin{pmatrix}
+ \cos(j\psi)& a\sin(j\psi)/\sin\psi\\
+ -b\sin(j\psi)/\sin\psi&\cos(j\psi)
+ \end{pmatrix},\qquad Y^j=(X^j)^{\mathsf T}
+\]
+keeps both paths inside \(I\), since \(b/\sin\psi=O(\sqrt{1-r})\)
+and the starting coordinates are bounded below. Here
+\(\psi\asymp\sqrt{1-r}\). Under the stationary law, being outside
+\(I\) thus requires avoiding \(I'\) throughout the preceding
+\(\lfloor c_0/\sqrt{1-r}\rfloor\) steps. Iterating the uniform entrance
+bound proves \eqref{eq:escapequadrant}. At \(r=1\) the same argument,
+with \(I\) invariant, gives \(\omega_{1,s_0}(I)=1\).
+
+Set \(T=T_{1,s_0}\) on \(I\), \(F=F_{1,s_0}|_I\) and
+\(\omega=\omega_{1,s_0}\). We explain why \(F\) is smooth up to the
+endpoints and
+\[
+ (R-T)u=f,\qquad \int u\,d\omega=0
+\]
+has a unique smooth solution for every smooth \(f\) of zero
+\(\omega\)-mean. First \(F\in C^1(I)\) since \(2s_0>1\). The
+eigenspace at \(R\) on \(C^1(I)\) is one-dimensional. For a real
+eigenfunction \(u\), both the maximum and the minimum of \(u/F\)
+are preserved along all paths starting at respective extrema, by the
+Markov equation. Repeated application of \(X\) sends both to the
+horizontal line, so the extreme values agree.
+
+For \(u\in C^1(I)\), write \((Tu)'=D u'+E u\), where
+\[
+ Dv=\sum_A w_A^{2s_0-2}v\circ\tau_A,\qquad
+ Eu=\sum_A (w_A^{2s_0})'u\circ\tau_A .
+\]
+Here \(\tau'_A=w_A^{-2}\le1\) on \(I\), so
+\(\|D\|_{C^0\to C^0}\le2<R\). In the norm
+\(|u(0)|+\|u'\|_\infty\), the operator
+\(u\mapsto\int_0^\theta Du'(x)\,dx\) has norm at most two.
+Its difference from \(T\) is compact by the compact inclusion of
+\(C^1(I)\) in \(C^0(I)\) and the formula for \(E\). The Fredholm
+alternative therefore gives codimension one for the range of \(R-T\),
+which is exactly the hyperplane annihilated by \(\omega\).
+
+For every \(k\ge0\), \(R-D\) is invertible on \(C^k(I)\) by the
+Neumann series. In fact the leading term of the \(k\)-th derivative
+of \(Dv\) has sup norm at most \(2\|v^{(k)}\|_\infty\), and the rest
+is bounded by \(C_k\|v\|_{C^{k-1}}\) for \(k>0\). Induction gives
+\(\|D^n\|_{C^k\to C^k}\le C_k(1+n)^k2^n\).
+Thus \(u'=(R-D)^{-1}(Eu+f')\) gives smoothness by induction,
+including for \(u=F,\ f=0\).
+
+Put \(\delta=1-r\). For each \(N\) choose polynomials
+\[
+ s^{[N]}=s_0+\sum_{j=1}^N d_j\delta^j,\qquad
+ F^{[N]}=F+\sum_{j=1}^N u_j\delta^j
+\]
+with smooth coefficient functions on \(I\) so that
+\[
+  (T_{1-\delta,s^{[N]}}-R)F^{[N]}=O_N(\delta^{N+1})
+                     \quad\text{uniformly on }I .
+\]
+Here and below extend the coefficient functions off \(I\) to the circle
+with at least \(N+1\) continuous derivatives, for example by matching
+endpoint jets with cutoff polynomials. Only their derivatives on \(I\)
+enter the equations. At order \(j\) the expression to cancel is
+\[
+        (T-R)u_j+d_j(\partial_s T)F+f_j ,
+\]
+where \(f_j\) is smooth and already determined, and the partial
+derivatives are at \((1,s_0)\). The integral
+\(\int(\partial_s T)F\,d\omega\) is positive because on \(I\)
+both norms are at least one and at least one exceeds one.
+First set \(d_j\) to make the mean zero, then solve for \(u_j\) as
+above. At order one \(f_1=-(\partial_r T)F\), so
+\[
+        d_1=\frac{\int(\partial_r T)F\,d\omega}
+                    {\int(\partial_s T)F\,d\omega}>0 .
+\]
+For the numerator use the homogeneous formula for \(F_{1,s_0}\).
+Both letter derivatives at one have diagonal entries \(1/4\) and
+off-diagonal entries \(1/2\). They send every nonzero vector in the
+positive quadrant strictly into its interior. The derivative of
+\(\int|\langle A v,w\rangle|^{2s_0}\,d\omega(w)\) is then positive
+for unit \(v\) in the quadrant since \(\omega\) is not a point mass.
+
+Integrate the residual against \(\omega_{1-\delta,s^{[N]}}\).
+On \(I^c\) it is bounded, and \eqref{eq:escapequadrant} makes this
+contribution smaller than any power of \(\delta\). The mean of
+\(F^{[N]}\) stays bounded away from zero by positivity on \(I\).
+The dual eigenvalue equation yields
+\[
+ \mathcal R_{s^{[N]}}(1-\delta)=R+O_N(\delta^{N+1}) .
+\]
+Convexity of \(s\mapsto\log\mathcal R_s(r)\) and its value
+\(\log2<\log R\) at zero give a uniform positive lower bound for
+the secant slope between \(s^{[N]}\) and \(s_c(r)\) when distinct.
+The crossing is therefore \(s^{[N]}+O_N(\delta^{N+1})\).
+Finally \(1-r_m\) is analytic in \(m^{-2}\) at zero, with leading
+term \(2\pi^2m^{-2}\). Substitution proves \eqref{eq:pressurejets}
+with \(B_1=2\pi^2d_1\).
+
 \section*{Acknowledgment}
 I asked for research on problems of established interest, with
 the strongest previous results checked early and the scope
@@ -3628,7 +6081,11 @@ extended wherever a method allowed it. I also asked for parallel
 work on independent problems and checks.
 Astra, an AI assistant from OpenAI, selected the braid questions,
 developed the determinant comparison, the crossing construction
-and the extreme-value analysis, checked the arguments,
+and the extreme-value analysis, derived the endpoint expansions
+and the count of actual crossings, found the transpose pairing
+and derived the regularity obstruction, developed the Green
+function estimates and the expansion at the parabolic limit,
+checked the arguments,
 prepared the computational checks and drafted the manuscript.
 
 \begin{thebibliography}{99}
@@ -3655,6 +6112,11 @@ S. Doty and A. Giaquinto,
 Schur--Weyl duality for tensor powers of the Burau representation,
 \arxiv{2012.10439v3}, 2021.
 
+\bibitem{DSB}
+F. Dorsch and H. Schulz-Baldes,
+Random Möbius dynamics on the unit disc and perturbation theory
+for Lyapunov exponents, \arxiv{2008.02174v2}, 2021.
+
 \bibitem{ICERM}
 N. M. Dunfield,
 \href{https://app.icerm.brown.edu/assets/532/8961/8961_5139_Dunfield_051220250900_Slides.pdf}{Roots of Alexander polynomials of random positive 3-braids},
@@ -3672,6 +6134,10 @@ A. Elzenaar, J. Gong, G. J. Martin and J. Schillewaert,
 Bounding deformation spaces of Kleinian groups with two generators,
 \arxiv{2405.15970v3}, 2026.
 
+\bibitem{FK}
+L. Funar and T. Kohno,
+On Burau representations at roots of unity, \arxiv{0907.0568v4}, 2011.
+
 \bibitem{Furstenberg}
 H. Furstenberg, Noncommuting random products,
 \emph{Trans. Amer. Math. Soc.} \textbf{108} (1963), 377--428.
@@ -3685,6 +6151,11 @@ J. F. C. Kingman, The ergodic theory of subadditive stochastic
 processes, \emph{J. Roy. Statist. Soc. Ser. B} \textbf{30}
 (1968), 499--510.
 
+\bibitem{KVV}
+E. Kritchevski, B. Valkó and B. Virág,
+The scaling limit of the critical one-dimensional random
+Schrödinger operator, \arxiv{1107.3058}, 2011.
+
 \bibitem{MM}
 J. Mairesse and F. Mathéus,
 \href{https://doi.org/10.1214/105051606000000754}{Randomly growing braid on three strands and the manta ray},
@@ -3697,9 +6168,18 @@ H. R. Morton,
 \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{96} (1984),
 295--299.
 
+\bibitem{SB}
+H. Schulz-Baldes,
+Lyapunov exponents at anomalies of \(\SL(2,\R)\)-actions,
+\arxiv{math-ph/0607026}, 2006.
+
 \bibitem{Squier}
 C. C. Squier, The Burau representation is unitary,
 \emph{Proc. Amer. Math. Soc.} \textbf{90} (1984), 199--202.
+
+\bibitem{Tanaka}
+R. Tanaka,
+Hausdorff spectrum of harmonic measure, \arxiv{1411.2312v2}, 2015.
 
 \bibitem{Ven}
 T. N. Venkataramana,
