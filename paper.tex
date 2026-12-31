@@ -1,0 +1,3709 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace,etoolbox,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\hypersetup{pdftitle={Alexander zeros of random braids on any number of strands},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\AtBeginEnvironment{theorem}{\Needspace{5\baselineskip}}
+\AtBeginEnvironment{proposition}{\Needspace{5\baselineskip}}
+\AtBeginEnvironment{lemma}{\Needspace{5\baselineskip}}
+\AtBeginEnvironment{corollary}{\Needspace{5\baselineskip}}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Bif}{\operatorname{Bif}}
+\newcommand{\DF}{\operatorname{DF}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\Lap}{\mathcal L}
+\newcommand{\Proj}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Cstar}{\mathbb C^*}
+\newcommand{\bn}{\mathcal B_n}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries
+Alexander zeros of random braids\\on any number of strands\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 31 December 2026
+\end{center}
+
+
+\noindent\textbf{Abstract.}
+We prove the weak convergence and right-arc assertions of
+Dunfield and Tiozzo's Conjecture 1.6 on Alexander zeros of random
+positive three-braids and disprove the predicted mass on the
+left arc. The limiting mass of the unit circle is strictly larger
+than \((5-\sqrt5)/4\). We detect the excess by constructing
+localized crossings with the opposite sign to the net rotation.
+Near \(-1\) the mass in a disk of radius \(s\) has order
+\(((\sqrt5-1)/2)^{2\pi/s}\), with a nonconstant periodic
+factor in \(2\pi/s\). We determine this factor and the
+Poisson limit governing the closest roots.
+For every fixed number of strands at least three we obtain
+almost sure weak convergence for every generating step law of
+finite first moment, allowing both signs of crossing.
+The limiting potential is the sum of the positive Lyapunov
+exponents of the reduced Burau product. On the unitary arc
+we compute the exact density and a microscopic spacing law.
+For nonzero exponent drift and finite second moment, spatial
+averages in regular angular windows converge in probability to
+the Haar unitary local law exactly when the window length times
+the square root of the step count tends to infinity.
+On three strands we
+characterize compactness of the support. At the critical exponent
+drift the tail is asymptotic to a positive constant times \(1/R\).
+For the original walk the support has interior along the open
+left arc away from \(-1\) and meets \((-1,0)\) at a single
+point between \(-0.78139\) and \(-0.78138\).
+The main estimate compares a random
+determinant with the largest norm of an exterior power, even
+when several terms have equal exponential growth.
+
+\section{The limiting measure}
+
+Dunfield and Tiozzo \cite[Conjecture 1.6]{DT} ask whether the
+Alexander zeros of the closures of a random positive three-braid
+converge almost surely in distribution. They choose each of
+\(\sigma_1,\sigma_2\) independently with probability \(1/2\).
+Their Theorem 1.19 proves convergence on an open set. Extending
+their argument to the whole plane requires a condition on the
+area of a Lyapunov level set \cite[Conjecture 8.24 and Proposition
+8.25]{DT}. At the 2025 ICERM workshop \emph{Links in Dimensions
+3 and 4}, Dunfield also asked about more strands and braids with
+negative crossings \cite[slides 8, 13 and 14]{ICERM}.
+
+Here is the difficulty already in dimension two. If \(B\) is a
+reduced Burau matrix, then
+\[
+             \det(I-B)=1-\tr B+\det B .
+\]
+When the trace and the constant have the same exponential scale,
+knowing their growth rates leaves open an exponentially accurate
+cancellation. More strands introduce further ties. For signed
+crossings even the degree used to normalize the zero count needs
+to be determined. We treat all ties at once by testing a short
+random initial product against the rest of the word. An integer
+resultant converts a simultaneous small-value event into exact rank
+loss at one nearby parameter. The same test over a field of rational
+functions detects the lowest and highest powers of the determinant.
+
+\subsection{Random braids and exterior powers}
+
+Let \(\bn\) be the braid group on \(n\ge3\) strands and put
+\(d=n-1\). Let \(X_1,X_2,\ldots\) be independent with a common
+finitely supported probability law \(\mu\) on \(\bn\). Assume
+that its support generates \(\bn\) as a group. In the final
+section we relax finite support to a first moment assumption
+and explain the difference on two strands. Write
+\[
+ W_N=X_1\cdots X_N,\qquad e_N=e(W_N),\qquad
+ \delta=\E e(X_1),
+\]
+where the exponent homomorphism \(e\) sends each standard
+generator to \(1\). Let \(\Delta_N\) be the one-variable Alexander
+polynomial of the oriented closure of \(W_N\). For a nonzero
+Laurent polynomial we call the difference between the highest and
+lowest exponents its span. Write \(r_N\) for the span of \(\Delta_N\)
+and, when \(r_N>0\), set
+\[
+ \nu_N=\frac1{r_N}\sum_{\substack{z\in\Cstar\\\Delta_N(z)=0}}
+            \operatorname{mult}_z(\Delta_N)\,\delta_z ,
+\]
+where \(\delta_z\) is a unit point mass. This definition is
+invariant under multiplication by \(\pm t^a\). When the
+polynomial is identically zero or has span zero, set \(r_N=0\)
+and choose \(\nu_N=\delta_1\) by convention.
+
+Use the reduced Burau representation \(B_t\) from
+Section~\ref{sec:burau}. For a complex \(d\times d\) matrix \(T\),
+put
+\[
+ K(T)=\max_{0\le j\le d}\norm{\bigwedge\nolimits^j T}
+     =\prod_{i=1}^d\max(1,s_i(T)),
+\]
+where \(s_1\ge\cdots\ge s_d\) are its singular values, the norms
+are Euclidean operator norms and the zeroth exterior power is \(1\).
+For \(t\in\Cstar\) define
+\begin{equation}\label{eq:chi}
+\begin{aligned}
+ \chi(t)&=\lim_{N\to\infty}\frac1N\E\log K(B_t(W_N))
+        =\max_{0\le j\le d}\lambda_j(t),\\
+ \lambda_j(t)&=\lim_{N\to\infty}\frac1N
+      \E\log\norm{\bigwedge\nolimits^j B_t(W_N)} .
+\end{aligned}
+\end{equation}
+Kingman's theorem \cite{Kingman} gives the corresponding almost
+sure limits at each fixed parameter. The numbers \(\lambda_j\)
+are partial sums of the ordered Lyapunov exponents. Thus \(\chi\)
+is the sum of the positive ones. In particular
+\(\lambda_0=0\) and \(\lambda_d(t)=\delta\log|t|\).
+
+For \(v=0,\infty\) use the absolute value
+\(|f|_v=\exp(-\ord_v f)\) on \(\Q(t)\), with \(|0|_v=0\).
+The logarithms are minus the lowest exponent and the highest
+exponent, respectively, for nonzero Laurent polynomials. Use
+the maximum entry norm in the definition of \(K_v\) on matrices
+over this field. Set
+\begin{equation}\label{eq:kappa}
+ \gamma_v=\lim_{N\to\infty}\frac1N\E\log K_v(B_t(W_N)),
+ \qquad \kappa=\gamma_0+\gamma_\infty .
+\end{equation}
+These norms are submultiplicative, so the same limit theorem
+applies. Here and below \(\Lap\) denotes the distributional
+Laplacian in the plane, with \(\Lap\log|t|=2\pi\delta_0\).
+
+\begin{theorem}\label{th:main}
+We have \(\kappa>0\) and \(\gamma_\infty-\gamma_0=\delta\).
+Almost surely \(\Delta_N\) is eventually nonzero,
+\(r_N/N\to\kappa\), and
+\begin{equation}\label{eq:limit}
+ \nu_N\ \longrightarrow\ \nu=\frac{1}{2\pi\kappa}\Lap\chi
+ \qquad\text{weakly on }\Cstar .
+\end{equation}
+The function \(\chi\) is subharmonic there. The limit is an
+atomless probability invariant under \(t\mapsto1/t\).
+Convergence also holds on \(\C\) upon assigning zero mass to
+the origin. If the steps are positive braids, then
+\(\kappa=\delta>0\), \(r_N=e_N-d\) eventually almost surely,
+and \(\nu\) is supported in a compact annulus.
+\end{theorem}
+
+The drift and all exponents above are per random step. For the
+two equally likely positive generators in \(\mathcal B_3\) the
+formula reads
+\[
+  \nu=\frac1{2\pi}\Lap\max\{0,\lambda_1(t),\log|t|\},
+\]
+as proposed in \cite[Section 1.17]{DT}. The extension across
+the exceptional level set uses no area hypothesis.
+
+\begin{theorem}\label{th:arc}
+On the open arc \(A_n=\{e^{\ii\theta}:|\theta|<2\pi/n\}\) one has
+\[
+       \nu|_{A_n}=\frac{|\delta|}{2\pi\kappa}\,d\theta,
+       \qquad \nu(A_n)=\frac{2|\delta|}{n\kappa}.
+\]
+Almost surely \(\nu_N(I)\to\nu(I)\) for every subarc
+\(I\subset A_n\), including \(A_n\) itself.
+
+If \(\delta\ne0\), every compact subarc \(J\subset A_n\) has
+a deterministic open neighborhood in which almost surely all
+Alexander zeros lie on the unit circle for all sufficiently
+large \(N\). At the same time, for every subarc \(I\subset J\)
+of angular length \(L\),
+\[
+            \left|r_N\nu_N(I)-\frac{|e_N|L}{2\pi}\right|\le d.
+\]
+For finitely supported laws these two conclusions hold with
+failure probability at most \(Ce^{-cN}\) for each fixed \(J\).
+\end{theorem}
+
+For positive steps this gives mass \(2/n\). In particular it gives
+the right-arc assertion of \cite[Conjecture 1.6(C2)]{DT}. The
+convergence of counts \emph{on} the arc needs a separate argument,
+since weak convergence alone permits nearby zeros to move onto the
+arc in the limit. We use a martingale decomposition of the radial
+derivative to control the matrix product on a neighborhood of
+the arc, then count eigenvalue crossings with their signs.
+The same argument gives a microscopic limit. Locally the
+zeros lie on \(d\) asymptotically periodic sequences. After
+centering at the determinant phase their offsets at a regular
+point have the eigenangle law of a Haar special unitary matrix
+(Theorem~\ref{th:micro}).
+
+Averaging the observation point over an interval introduces a
+second scale. Let the interval vary within a compact interval
+of positive regular angles, and suppose the exponent drift is
+nonzero. At angular scale \(1/N\) the local roots seen by a
+uniform center have the limiting law of the periodically
+repeated eigenangles of a Haar unitary matrix, scaled by
+\(d/|\delta|\), precisely when the averaging interval is long
+compared to \(N^{-1/2}\) (Theorem~\ref{th:spatial}, convergence
+in probability for the law given the braid). This criterion
+comes from a quadratic spectral radius estimate at several
+parameters. The exponent two persists for all tensor orders.
+
+\subsection{The support on three strands}
+
+For \(n=3\) let \(Z=(\sigma_1\sigma_2)^3\). The quotient
+\(\mathcal B_3/\langle Z\rangle=\PSL_2(\Z)\) is the free product
+of the cyclic groups generated by the images
+\(a=\sigma_1\sigma_2\sigma_1\) of order two and
+\(y=\sigma_1\sigma_2\) of order three. Let \(R_N\) count the
+syllables \(y^{\pm1}\) in the reduced free product word of
+\(W_N\). The limit \(\rho=\lim R_N/N\) exists almost surely and
+in mean by subadditivity.
+
+\begin{theorem}\label{th:tails}
+For every such three-strand walk, \(\rho>0\) and
+\(\kappa=\max(\rho,|\delta|)\). The support of \(\nu\) lies
+in a compact annulus if and only if \(|\delta|\ne\rho\).
+When \(|\delta|=\rho\) there is a constant \(b>0\) such that
+\[
+   \nu\{|t|>R\}=\frac{b}{\pi\kappa R}+O(R^{-2}).
+\]
+In this critical case the support near zero in \(\Cstar\) is a
+punctured real-analytic arc through zero. The constant \(b\) is
+the almost sure limiting
+number per step of transitions from \(y a\) to \(y^{-1}a\) in
+the reduced word.
+\end{theorem}
+
+For example, take \(X=Z^J g\), where \(g\) is uniform on the
+four signed generators and \(J\) is an independent Bernoulli
+variable of parameter \(0\le p<1\). We find \(\rho=1/4\),
+\(\delta=6p\) and \(b=1/16\). The critical value is \(p=1/24\),
+with tail \(1/(4\pi R)+O(R^{-2})\).
+
+We also determine the support in terms of the discrete faithful
+locus when the steps project to semigroup generators of
+\(\PSL_2(\Z)\). This includes the original positive walk.
+The support then contains an open neighborhood of every
+\(t\) on the unit circle with \(\Real t<-1/2\) and \(t\ne-1\)
+(Theorem~\ref{th:support}). Thus a picture consisting of the
+unit circle and finitely many simple or rectifiable curves misses
+part of the support. The conjectured description by the unit
+circle and the Lyapunov equality set in \cite[Section 1.17]{DT}
+also fails. The negative real crossing inside the unit
+disk lies between \(-0.78139\) and \(-0.78138\) for the original
+walk (Corollary~\ref{cor:real}). The word “continuous” in
+\cite[Conjecture 1.6(C1)]{DT} allows space-filling curves.
+Our result distinguishes the regular-curve interpretation from
+that literal formulation.
+
+\begin{theorem}\label{th:excess}
+For the uniform positive walk on \(\sigma_1,\sigma_2\), let
+\(A_L=\{t\in S^1:\Real t<-1/2\}\). Almost surely
+\begin{align*}
+ \nu(A_L)&\ge\liminf_N\nu_N(A_L)>\frac{7-3\sqrt5}{12},\\
+ \nu(S^1)&\ge\liminf_N\nu_N(S^1)>\frac{5-\sqrt5}{4}.
+\end{align*}
+Every nondegenerate subarc \(I\) of \(A_L\) satisfies
+\(\liminf_N\nu_N(I)>0\) on the same event.
+\end{theorem}
+
+This disproves both numerical predictions for the left arc
+and the circle in \cite[Conjecture 1.6(C2)]{DT} and strictly
+improves the corresponding almost sure bounds of
+\cite[Corollary 1.16]{DT}. Those bounds come from a signature
+calculation. In Section~\ref{sec:excess} we recover the same
+numbers by counting signed crossings of a trace equation.
+A finite word produces a crossing of the opposite sign.
+The issue is to keep it under random extensions on both sides
+and under the final closing condition for the braid. We solve
+this by tracking a localized solution of the transfer equation
+at a sequence of increasing lengths. Its maximum identifies
+the location of the original finite word to bounded error.
+This gives linearly many distinct crossings and a strictly
+positive excess almost surely. The precise mass, the absolute
+continuity question in (C2) and the arclength question (C3)
+remain open.
+
+The mass on the left arc is particularly small near its
+midpoint. There is a sharp asymptotic both for the limiting
+measure in the plane and for the first zero in a sample.
+We use natural logarithms and Euclidean disks.
+
+\begin{theorem}\label{th:nearest}
+For the uniform positive three-braid walk put
+\(p=(\sqrt5-1)/2\) and \(b_0=|\log p|\).
+There is a continuous, positive, nonconstant function
+\(\mathcal P\) of period one, given by
+\eqref{eq:profile} below, such that as \(s\downarrow0\),
+\[
+ \nu(B(-1,s))=p^{2\pi/s}
+                \big(\mathcal P(2\pi/s)+o(1)\big).
+\]
+The same formula holds for \(\nu(A_L\cap B(-1,s))\).
+Almost surely, if \(d_N\) is the distance from \(-1\) to the
+nearest Alexander zero, then
+\[
+               \frac{2\pi}{d_N}=\frac{\log N}{b_0}
+                                     +O(\log\log N).
+\]
+The same conclusion holds when the minimum is restricted to
+zeros lying on the unit circle.
+
+\end{theorem}
+
+The constant is determined by a longest run in the reduced
+modular word. An uninterrupted run of length \(m\) can produce
+a zero at distance \((2\pi+o(1))/m\). To prove the opposite
+bound we control complex parameters simultaneously for all
+products whose runs are shorter than the critical length.
+Theorem~\ref{th:poisson} gives the fluctuations on the scale
+of a bounded change in \(2\pi/d_N\). The offsets are sums of
+two continued fractions determined by the runs on either side.
+
+\section{Burau matrices and algebraic escape}\label{sec:burau}
+
+Use the standard basis \(e_i\) of \(\C^d\) with dual basis
+\(e_i^*\), setting missing covectors at the ends equal to zero.
+Our reduced Burau matrices are
+\[
+ B_i=B_t(\sigma_i)
+   =I+e_i\bigl(t e_{i-1}^*-(1+t)e_i^*+e_{i+1}^*\bigr).
+\]
+They have determinant \(-t\). The classical closed braid formula
+\cite[Sections 3.1--3.4]{KT} gives
+\begin{equation}\label{eq:burau}
+ D_N(t)=\det(I-B_t(W_N))\doteq H_n(t)\Delta_N(t),\qquad
+ H_n(t)=1+t+\cdots+t^{n-1},
+\end{equation}
+where \(\doteq\) means equality up to \(\pm t^j\).
+The representation preserves a form in the sense of Squier
+\cite{Squier}. For clarity, if \(t\ne-1\), put
+\[
+ v_i=e_i^*-\frac{t e_{i-1}^*+e_{i+1}^*}{1+t},\quad
+ V(t)=(v_i)_{i=1}^d,\quad P_i=e_i v_i .
+\]
+Here \(v_i\) are rows. Then \(P_i^2=P_i\),
+\(B_i=I-(1+t)P_i\), and
+\[
+ (1+t)^d\det V(t)=H_n(t),\qquad
+ B_{1/t}(w)^{\mathsf T}V(t) B_t(w)=V(t).
+\]
+The first identity follows by the tridiagonal determinant
+recurrence. For the second use \(V(1/t)^{\mathsf T}=V(t)\)
+and \(P_i(1/t)^{\mathsf T}V(t)=V(t)P_i(t)\) on generators.
+For the difference-coordinate version of the closed braid
+formula one can use the transposed generators instead. Indeed
+the symmetric matrix
+\(S=\operatorname{diag}(1,t^{-1},\ldots,t^{1-d})V(t)\)
+satisfies \(SB_i=B_i^{\mathsf T}S\) over \(\Q(t)\).
+We use a Laurent representative of \(\Delta_N\) with integral
+exponents, removing any overall half power from a symmetric
+normalization. Taking determinants of \(I-B_t(w)\) over
+\(\Q(t)\) now yields
+\begin{equation}\label{eq:recip}
+ D_N(t)=(-1)^d(-t)^{e_N} D_N(1/t).
+\end{equation}
+On the unit circle \(V(t)\) is Hermitian. Conjugating by a
+diagonal unitary makes its off-diagonal entries equal to
+\(-1/|1+t|\). The sine basis then gives eigenvalues
+\[
+ 1-\frac{\cos(j\pi/n)}{\cos(\theta/2)},\qquad
+ 1\le j\le d,\quad t=e^{\ii\theta},\quad -\pi<\theta<\pi .
+\]
+In particular the form is positive definite on \(A_n\).
+
+\subsection{The normalized image}
+
+Choose \(u^d=-t\) and put \(G_t(w)=u^{-e(w)}B_t(w)\in\SL_d(\C)\).
+Write \(q=\ord(-t)\) for the multiplicative order, allowing
+\(q=\infty\). Denote by \(\mathcal R\) the set of \(t\in\Cstar\)
+satisfying
+\[
+  H_n(t)\ne0,\qquad q>2,\qquad (n-2)(q-2)>4 .
+\]
+It omits only finitely many points of \(\Cstar\). For parameters
+of infinite order the relevant density also follows from Doty
+and Giaquinto \cite[Theorem 5.2]{DG}. For stronger arithmetic
+statements at roots of unity in specific ranges, and the
+symplectic case at \(-1\), see Venkataramana \cite{Ven}.
+We include an elementary proof to identify the exceptional
+parameters used below.
+
+\begin{proposition}\label{pr:dense}
+For \(t\in\mathcal R\), \(G_t(\bn)\) is Zariski dense in
+\(\SL_d(\C)\). At \(t=-1\) with \(n\) odd it is Zariski dense
+in a symplectic group if \(u=1\). At each remaining point of
+\(\Cstar\) either \(H_n(t)=0\) or the unnormalized image is finite.
+\end{proposition}
+
+\begin{proof}
+Suppose \(H_n(t)\ne0\) and \(q>2\). The Lie algebra generated
+by the \(P_i\) is \(\mathfrak{gl}_d\). Indeed,
+\[
+ [P_i,[P_i,P_j]]
+   =P_iP_j+P_jP_i-2\tr(P_iP_j)P_i .
+\]
+Together with the first commutator this supplies both products,
+hence \(e_i v_j\) for adjacent \(i,j\). Continuing along the chain
+uses
+\[
+ [e_i v_j,e_j v_k]=e_i v_k-v_k(e_i)P_j .
+\]
+The \(v_i\) are a basis, as required. The same computation implies
+irreducibility of the group on \(\C^d\).
+
+The Lie algebra of the Zariski closure of \(G_t(\bn)\) is stable
+under \(\operatorname{Ad}(G_t(\sigma_i))\). On the splitting
+into the image and kernel of \(P_i\), this adjoint action has
+eigenvalues \(1,-t,(-t)^{-1}\), respectively on the diagonal
+and the two off-diagonal blocks. They are distinct. The operator
+\(\operatorname{ad}(P_i)\), with corresponding eigenvalues
+\(0,1,-1\), is a polynomial in that action. The Lie algebra of
+the closure is therefore an ideal of \(\mathfrak{sl}_d\).
+If the image is infinite, this ideal is nonzero, hence all of
+\(\mathfrak{sl}_d\), which gives the asserted density.
+
+For \(q=\infty\) already the eigenvalue ratio of one generator
+has infinite order. For finite \(q>2\), conjugate the cyclotomic
+field so that \(-t'=\exp(2\pi\ii/q)\). The scalar normalization
+has finite order, so finiteness would imply finiteness of the
+unnormalized image at \(t'\). When \((n-2)(q-2)>4\) one has
+\(|\Arg t'|=\pi-2\pi/q>2\pi/n\), and \(V(t')\) is indefinite.
+A finite group preserves a positive definite Hermitian form by
+averaging. Irreducibility forces any invariant Hermitian form to
+be a real multiple of it, a contradiction.
+
+If \(q\ge2\) and \((n-2)(q-2)<4\), all field conjugates have
+\(|\Arg t'|\le\pi-2\pi/q<2\pi/n\). Every conjugate image is
+bounded by unitarity in a fixed positive form. The matrix entries
+are algebraic integers in one cyclotomic field with all conjugates
+bounded. There are only finitely many possibilities, by bounding
+the coefficients of their minimal polynomials. Equality occurs
+only for \((n,q)=(3,6),(4,4),(6,3)\), each with \(H_n(t)=0\).
+
+It remains to treat \(t=-1\). For even \(n\) this is a root of
+\(H_n\). For odd \(n\), let \(\Omega\) have superdiagonal \(1\),
+subdiagonal \(-1\) and other entries zero. It is nonsingular since
+\(d\) is even. The matrices \(B_i=I+e_i e_i^{\mathsf T}\Omega\)
+preserve \(\Omega\). Their powers put the one-parameter unipotent
+subgroups in the closure, hence \(e_i e_i^{\mathsf T}\Omega\)
+in its Lie algebra. Brackets for adjacent indices give
+\((e_i e_j^{\mathsf T}+e_j e_i^{\mathsf T})\Omega\) up to sign.
+Bracketing such a term with \(e_{j+1}e_{j+1}^{\mathsf T}\Omega\)
+for \(i<j\) replaces \(j\) by \(j+1\), since
+\(\Omega_{i,j+1}=0\). This spans the symplectic Lie algebra,
+and \(\Sp(\Omega,\C)\) is connected.
+\end{proof}
+
+\subsection{Uniform estimates for algebraic sets}
+
+We will evaluate random products at parameters that vary with a
+family of possible prefixes. Uniformity in the parameter and in
+the defining equations is essential.
+
+\begin{lemma}\label{lem:escape}
+Let \(G=\SL_d(\C)\) for \(t\in\mathcal R\), or
+\(G=\Sp(\Omega,\C)\) at the odd-strand value \(t=-1\), with
+\(u=1\) there. Given a degree bound \(D\), there are
+\(C,c>0\), uniform in these parameters and in the choice of
+root \(u\) on \(\mathcal R\), such that for every proper closed
+algebraic subset \(Y\subset G\) of degree at most \(D\),
+\[
+         \Proj\{G_t(W_k)\in Y\}\le C e^{-ck}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(S\) be the normalized image of the step support and let
+\(p>0\) be the least step probability. By
+Proposition~\ref{pr:dense} and Becker and Breuillard
+\cite[Proposition 3.3]{BB}, the set \(S^m S^{-m}\) generates a
+Zariski-dense subgroup for some \(m\) bounded in terms of the
+dimension of \(G\). We may use a common \(m\), since these sets
+increase with \(m\). If \(S^m\) were contained in a coset of a
+proper algebraic subgroup, \(S^m S^{-m}\) would be contained in
+a proper conjugate subgroup. Hence every such coset misses an
+atom of the \(m\)-step law of mass at least \(p^m\). Theorem 1.3
+of \cite{BB} gives the estimate for independent blocks of \(m\)
+steps. Conditioning on fewer than \(m\) last steps translates
+\(Y\) by an invertible linear map and preserves its degree.
+\end{proof}
+
+\section{From small determinants to exact rank loss}
+
+Our probability estimate uses a simultaneous lower bound in one
+variable. The family in the lemma may be arbitrarily large. Write
+\(\|Q\|_1\) for the sum of absolute values of the coefficients.
+
+\begin{lemma}\label{lem:near}
+Given \(B,D>0\), choose \(A>2BD+1\). Let \(\mathcal Q\) be
+a finite family of integer polynomials of degree at most \(Dk\)
+and coefficient norm at most \(e^{Bk}\). If for some \(t\in\C\)
+\[
+                    |Q(t)|\le e^{-Ak^2}\qquad(Q\in\mathcal Q),
+\]
+then, for all sufficiently large \(k\), the family has a common
+zero \(\alpha\) with \(|\alpha-t|\le e^{-Ak/D}\).
+At any fixed algebraic \(t\) a bound \(e^{-A_t k}\) with
+\(A_t\) sufficiently large already implies \(Q(t)=0\) for all
+\(Q\in\mathcal Q\).
+\end{lemma}
+
+\begin{proof}
+We can take \(\alpha=t\) if every member vanishes identically.
+Otherwise nonzero constants are excluded. Choose the closest zero
+\(\alpha\) to \(t\) among all nonzero members, and let \(P\)
+be one having that zero. The leading coefficient has modulus at
+least one, so the product formula for \(P(t)\) gives the claimed
+distance. Write \(F\) for the primitive integral minimal
+polynomial of \(\alpha\). For the Mahler measure
+\(M(F)=|\operatorname{lc}(F)|\prod_{F(\xi)=0}\max(1,|\xi|)\),
+multiplicativity, Gauss's lemma and Jensen's formula give
+\[
+                 M(F)\le M(P)\le\|P\|_1\le e^{Bk}.
+\]
+If \(Q(\alpha)\ne0\), the resultant of \(F,Q\) is a nonzero
+integer. Bounding every factor other than \(Q(\alpha)\) in its
+product formula gives
+\[
+ 1\le |\operatorname{Res}(F,Q)|
+   \le M(F)^{\deg Q}\|Q\|_1^{\deg F-1}|Q(\alpha)| .
+\]
+Each zero \(\beta\) of \(Q\) satisfies
+\(|\alpha-\beta|\le2|t-\beta|\), by the nearest-zero choice.
+It follows that
+\[
+     |Q(t)|\ge 2^{-\deg Q}|Q(\alpha)|
+              \ge 2^{-Dk}e^{-2BDk^2},
+\]
+a contradiction. For the last assertion use the same resultant
+inequality with \(F\) the fixed minimal polynomial of \(t\).
+\end{proof}
+
+\subsection{A short random prefix}
+
+For a braid \(P\), flatten the matrix entries in the vector
+\[
+ F_t(P)=\bigl(1,B_t(P),\ldots,\bigwedge\nolimits^{d-1}B_t(P)\bigr)
+                \in\C^M,\qquad
+ M=\sum_{j=0}^{d-1}\binom dj^2 .
+\]
+We omit the last exterior power, since it is a scalar determined
+by \(e(P)\). For a fixed integer \(a\) and suffix \(S\), let
+\[
+ \ell_{a,S,t}(x)=\bigl(1+(-1)^d(-t)^{a+e(S)}\bigr)x_0
+     +\sum_{j=1}^{d-1}(-1)^j
+       \tr\bigl(x_j\bigwedge\nolimits^j B_t(S)\bigr).
+\]
+If \(e(P)=a\), this gives the identity
+\begin{equation}\label{eq:linear}
+      \det(I-B_t(PS))=\ell_{a,S,t}\bigl(F_t(P)\bigr).
+\end{equation}
+
+For \(z\in\mathcal R\), a proper linear subspace \(L\subset\C^M\)
+and any \(a\), Lemma~\ref{lem:escape} implies
+\begin{equation}\label{eq:span}
+ \Proj\{e(W_k)=a,\ F_z(W_k)\in L\}\le C e^{-ck}.
+\end{equation}
+Indeed, take \(u^d=-z\). As \(g\) ranges over \(\SL_d(\C)\) the
+vectors
+\[
+     \bigl(1,u^a g,\ldots,u^{a(d-1)}\bigwedge\nolimits^{d-1}g\bigr)
+\]
+span \(\C^M\). This follows by Schur orthogonality on
+\(\operatorname{SU}(d)\), since its exterior powers of orders
+\(0,\ldots,d-1\) are irreducible and pairwise inequivalent.
+Equivalently, a linear relation among these minors would give a
+polynomial of degree less than \(d\) vanishing on \(\det g=1\),
+hence a multiple of \(\det g-1\). The minors of any given order
+are linearly independent by their row and column sets. A nonzero
+linear functional annihilating \(L\) thus defines a proper
+algebraic test of uniformly bounded degree on the normalized
+group. Apply the test to \(G_z(W_k)\) without conditioning on
+the exponent. On the event \(e(W_k)=a\) it evaluates the
+desired row.
+
+Choose word representatives of the finitely many steps with at
+most \(l\) letters. For a prefix \(P\) of \(k\) steps,
+\(|e(P)|\le lk\). All entries of \(F_t(P)\) are integral Laurent
+polynomials with exponents in \([-Ck,Ck]\) and coefficient norm
+at most \(e^{Ck}\). This follows by multiplying the fixed
+exterior power matrices of the steps with the coefficient norm
+on each entry. The same bounds, with larger \(C\), hold for
+all determinants of \(M\) such rows.
+
+\begin{theorem}\label{th:det}
+For each compact \(T\subset\mathcal R\) there are constants
+\(A,C,c>0\) such that for \(1\le k\le N\) and each \(t\in T\),
+\begin{equation}\label{eq:dettail}
+ \Proj\{|D_N(t)|\le e^{-Ak^2}K(B_t(W_N))\}\le Ce^{-ck}.
+\end{equation}
+For each fixed algebraic \(t\in\mathcal R\), and also for
+\(t=-1\) when \(n\) is odd, the threshold can be replaced by
+\(e^{-A_t k}\) times the same norm. At the two valuations one has
+\begin{equation}\label{eq:valuetail}
+ \Proj\{|D_N|_v\le e^{-Ak}K_v(B_t(W_N))\}\le Ce^{-ck}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix \(k,N\), expose the suffix \(S=X_{k+1}\cdots X_N\) and
+retain \(P=W_k\) as an independent random prefix. Fix also a
+possible exponent \(a\). Constants below may depend on \(T\),
+\(n\) and \(\mu\), never on \(S\) or \(N\). We use the maximum
+coefficient norm for the linear functional. Uniformly on \(T\),
+\begin{equation}\label{eq:norm}
+ K(B_t(PS))\le e^{Ck}K(B_t(S)),\qquad
+ \|\ell_{a,S,t}\|\ge e^{-Ck}K(B_t(S)).
+\end{equation}
+The first estimate uses submultiplicativity. The trace terms see
+each interior exterior power up to a dimension constant. To
+check the two remaining terms set \(R=|t|^{e(S)}\) and
+\(U=|t|^a\in[e^{-Ck},e^{Ck}]\).
+If \(UR\le1/2\) or \(UR\ge2\), the scalar coefficient has modulus
+at least \(\max(1,UR)/2\). Otherwise \(R\) and its reciprocal
+are bounded by \(2e^{Ck}\), and
+\(\norm{B_t(S)}\ge R^{1/d}\). Order one is available since
+\(d\ge2\).
+
+\emph{Complex parameters.}
+Call a possible prefix of exponent \(a\) bad if it satisfies
+the inequality inside \eqref{eq:dettail}. By
+\eqref{eq:linear} and \eqref{eq:norm}, on all these rows
+\[
+      |\ell_{a,S,t}(F_t(P))|\le
+          e^{-Ak^2+C'k}\|\ell_{a,S,t}\| .
+\]
+Consider the full family of \(M\)-row determinants of bad
+prefixes as Laurent polynomials in a new parameter \(z\).
+At \(z=t\) replace the column of largest functional coefficient
+by the linear combination of columns given by \(\ell_{a,S,t}\).
+This multiplies the determinant by that coefficient. All the
+other columns are bounded by \(e^{Ck}\). Expanding along the
+new column and clearing negative powers by \(z^{O(k)}\) gives
+integer polynomials with
+\[
+    |Q(t)|\le e^{-Ak^2+O(k)},\qquad
+    \deg Q\le Dk,\qquad \|Q\|_1\le e^{Bk}.
+\]
+Choose \(A\) sufficiently large in Lemma~\ref{lem:near}. At a
+single \(\alpha\) exponentially close to \(t\), every determinant
+vanishes. If there are fewer than \(M\) rows take \(\alpha=t\).
+For large \(k\) we have \(\alpha\in\mathcal R\) uniformly on
+\(T\). Thus \(F_\alpha(P)\) for all the bad prefixes of exponent
+\(a\) lie in one proper linear subspace. Both the parameter and
+the subspace are fixed by the family of possible bad prefixes
+once \(t,a,S\) are fixed. They are chosen before sampling \(P\).
+Applying \eqref{eq:span} at \(\alpha\) bounds the probability by
+\(Ce^{-ck}\). Sum over the at most \(2lk+1\) exponents, decrease
+\(c\), and average over \(S\). Finitely many small \(k\) are
+absorbed into \(C\). The algebraic improvement follows by using
+the last assertion of Lemma~\ref{lem:near} in the same argument.
+
+\emph{The two valuations.}
+Over \(\Q(t)\), \eqref{eq:norm} holds with the corresponding
+norms. Indeed, now put \(U=|t|_v^a\) and \(R=|t|_v^{e(S)}\).
+For \(UR\ne1\) the scalar coefficient has norm \(\max(1,UR)\).
+When \(UR=1\), use \(\|B_t(S)\|_v\ge R^{1/d}\) as before.
+Use the threshold in \eqref{eq:valuetail}. The same column
+replacement bounds each bad determinant in \(v\)-norm by
+\(e^{-Ak+O(k)}\). Every nonzero one has norm at least \(e^{-Ck}\)
+by the bounds on the Laurent exponents. Thus for large enough
+\(A\) the rank drops over \(\Q(t)\). Specialize at a fixed
+transcendental complex parameter and apply \eqref{eq:span}. This
+uses only the complex case of the algebraic escape estimate.
+
+\emph{The symplectic parameter.}
+At \(-1\) with odd \(n\), the exponent in the scalar coefficient
+drops out. Let \(E\) be the span of
+\(F(g)=(1,g,\ldots,\bigwedge^{d-1}g)\) for \(g\in\Sp(\Omega,\C)\).
+Write \(T_0=B_{-1}(S)\). We claim that the restriction of \(\ell\)
+to \(E\) has norm at least \(c_d K(T_0)\). Use a fixed real change
+of basis giving the standard symplectic form \(J\), which changes
+the norms by bounded factors. In that basis write \(T_0=UP\)
+in polar form. The matrix \(T_0^{\mathsf T}T_0\) is positive
+symplectic, and conjugation by \(J\) carries it to its inverse.
+The same holds for its positive square root \(P\), so \(U\) is
+orthogonal symplectic. At the bounded choice \(g=-U^{-1}\),
+\[
+        |\ell(F(g))|=\det(I+P)
+          =\prod_i(1+s_i(T_0))\ge K(T_0)
+\]
+in this basis. Transforming back proves the claim.
+
+The bad integral rows at the threshold \(e^{-A k}K(B_{-1}(PS))\)
+have norm at most \(e^{Ck}\), and their components along a unit
+normal to the kernel in \(E\) are at most \(e^{-Ak+O(k)}\).
+Their exterior volume in dimension \(\dim E\) is at most
+\(e^{-Ak+O(k)}\), by expansion along that normal. If they span
+\(E\), some maximal coordinate minor in the original integral
+coordinates has absolute value at least one. This is impossible
+for large \(A\). A functional cutting out a proper subspace in
+\(E\) gives a proper bounded-degree test on \(\Sp(\Omega,\C)\)
+by definition of \(E\). Lemma~\ref{lem:escape} finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:det}
+For each fixed \(t\in\mathcal R\), almost surely for large \(N\),
+with \(T=B_t(W_N)\),
+\[
+ \log|D_N(t)|=\log K(T)+O_t((\log N)^2),\qquad
+ \log s_i(I-T)=\log\max(1,s_i(T))+O_t((\log N)^2)
+\]
+for all \(i\). For a fixed algebraic \(t\in\mathcal R\), and at
+the odd-strand value \(-1\), the errors are \(O_t(\log N)\).
+At every other \(t\in\Cstar\) the determinant vanishes infinitely
+often almost surely. At the two valuations, almost surely
+\[
+             \log|D_N|_v=\log K_v(B_t(W_N))+O(\log N).
+\]
+\end{corollary}
+
+\begin{proof}
+Take \(k=\lceil C_0\log N\rceil\) with \(C_0\) large in
+Theorem~\ref{th:det} and use Borel--Cantelli. The singular value
+bound \(s_i(I-T)\le1+s_i(T)\) gives the upper estimates. Multiply
+all except the \(i\)-th one and use the lower bound on the
+determinant for the reverse estimate. At the valuations the
+ultrametric inequality on the trace expansion gives
+\(|D_N|_v\le K_v(B_t(W_N))\). For a root of \(H_n\) the
+determinant vanishes identically by \eqref{eq:burau}. At the
+remaining exceptional points the image is finite by
+Proposition~\ref{pr:dense}, and the irreducible finite group walk
+returns to the identity infinitely often.
+\end{proof}
+
+The exceptional points here concern \(D_N\). Division by \(H_n\)
+removes its fixed factor. The probability-one statements for
+complex parameters are for each fixed \(t\) separately.
+
+\section{Degree growth and weak convergence}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The two valuation estimates first show that \(D_N\) is eventually
+a nonzero Laurent polynomial. Write \(m_N,M_N\) for its smallest
+and largest exponents. Almost surely,
+\[
+   -m_N/N\to\gamma_0,\qquad M_N/N\to\gamma_\infty,\qquad
+   r_N=M_N-m_N-d .
+\]
+By \eqref{eq:recip}, \(M_N+m_N=e_N\), so
+\(\gamma_\infty-\gamma_0=\delta\) by the strong law.
+
+\emph{The potential and positivity of the span.}
+Each \(f_N(t)=N^{-1}\E\log K(B_t(W_N))\) is nonnegative and
+subharmonic on \(\Cstar\), by the holomorphic matrix entries
+and the logarithmic norm formula. Indeed the logarithm of an
+operator norm is the supremum of the logarithms of the absolute
+values of its matrix coefficients on unit vectors, with the
+supremum attained. The \(f_N\) are locally uniformly bounded by
+submultiplicativity and finite support. The subadditive limit
+\(\chi=\inf_N f_N\) is upper semicontinuous, and passing to the
+limit in the submean inequality gives subharmonicity.
+
+If \(\kappa=0\), nonnegativity gives \(\gamma_0=\gamma_\infty=0\)
+and \(\delta=0\). Every minor of \(T=B_t(W_N)\) has coefficient
+norm at most \(e^{CN}\) and its exponents lie in
+\([-\log K_0(T),\log K_\infty(T)]\). Thus
+\[
+  \log K(T)\le CN+O_d(1)
+    +\max\{\log K_0(T),\log K_\infty(T)\}\,|\log|t|| .
+\]
+Averaging, dividing by \(N\) and taking limits gives
+\(0\le\chi(t)\le C\) throughout \(\Cstar\). The singularity
+at zero is removable for this subharmonic function, which must
+then be constant by Liouville's theorem. At \(t=1\) the matrices
+factor through the finite symmetric group since \(B_i^2=I\),
+so \(\chi(1)=0\).
+
+At \(t=-2\) choose \(u=2^{1/d}\). The normalized real group is
+unbounded, as it contains \(G_{-2}(\sigma_1)\) with an eigenvalue
+of modulus \(2^{1-1/d}>1\). It is strongly irreducible since
+a finite invariant union of nonzero proper real subspaces would
+give such a union after complexification, contrary to
+Proposition~\ref{pr:dense} and connectedness of \(\SL_d(\C)\).
+Furstenberg's positivity theorem \cite{Furstenberg} gives a
+positive top Lyapunov exponent for this unimodular product.
+Undoing the scalar normalization changes that exponent by
+\(\delta\log u=0\). Hence \(\chi(-2)>0\), a contradiction.
+
+\emph{Convergence of potentials.}
+For each fixed \(t\in\mathcal R\), Corollary~\ref{cor:det} gives
+\(N^{-1}\log|D_N(t)|\to\chi(t)\) almost surely. By Fubini, on a
+single event of full probability this holds at planar almost
+every \(t\in\Cstar\). Work on this event, also imposing the
+degree limits. The functions \(N^{-1}\log|D_N|\) are locally
+uniformly bounded above by the matrix estimates. Their negative
+parts are locally bounded in \(L^2\). Indeed, factor
+\(D_N=c_N t^{m_N}\prod_i(t-z_i)\), with \(|c_N|\ge1\) and
+\(M_N-m_N=O(N)\) factors. For \(\log^- r=\max(0,-\log r)\)
+one has on a compact annulus \(K_0\)
+\[
+     \frac1N\log^-|D_N(t)|
+       \le C_{K_0}+\frac1N\sum_i\log^-|t-z_i|,
+\]
+and each summand has \(L^2(\C)\)-norm \(\sqrt{\pi/2}\).
+Uniform integrability and almost everywhere convergence give
+convergence in \(L^1_{\mathrm{loc}}(\Cstar)\).
+Taking distributional Laplacians yields vague convergence in
+\eqref{eq:limit}, since the \(d\) fixed zeros of \(H_n\)
+have vanishing weight. Local boundedness of \(\chi\) excludes
+atoms by the local Riesz representation.
+
+\emph{Tightness.}
+The polynomial \(P_N=t^{-m_N}D_N\) has nonzero integer leading
+and constant coefficients. On the unit circle,
+\(\log|P_N|\le CN\) by finite support. Apply Jensen's formula
+to \(P_N\) and its reverse to obtain
+\[
+          \sum_{P_N(z)=0}|\log|z||\le 2CN ,
+\]
+with multiplicities. The number of roots outside
+\(R^{-1}\le |z|\le R\) is at most \(2CN/\log R\).
+Since \(r_N/N\to\kappa>0\), the probability measures are tight
+in \(\Cstar\), proving weak convergence and total mass one.
+Reciprocity passes to the limit. Inclusion of \(\Cstar\) into
+\(\C\) is continuous, so the asserted planar convergence follows.
+
+\emph{Positive steps.}
+Every generator occurs in the combined positive step words
+since otherwise their permutations preserve a proper initial
+segment. Almost surely the product eventually contains every
+generator. At \(t=0\) each generator replaces \(x_i\) by
+\(x_{i+1}\) with \(x_{d+1}=0\), hence is upper triangular.
+The full product then has zero diagonal, so \(D_N(0)=1\).
+Reciprocity gives degree \(e_N\), proving the exact span
+assertion. There is a fixed block of steps with positive
+probability whose Burau matrix vanishes at zero. Indeed a block
+containing every generator gives a strictly upper triangular
+matrix there, and one can repeat the block \(d\) times.
+Consequently for some fixed \(m\),
+\(\E\log\|B_t(W_m)\|\to-\infty\) as \(t\to0\), the other
+terms being bounded above. The top exponent is negative in a
+punctured neighborhood of zero, so \(\chi=0\) there.
+Reciprocity excludes the other tail as well.
+\end{proof}
+
+\section{A neighborhood of the unitary arc}
+
+We prove a first-order estimate for the product itself. The
+average exponent drift gives the same first-order change in
+every direction. This will rule out zeros near the arc that
+could approach it from either side.
+
+Fix \(\theta\) with \(|\theta|<2\pi/n\), and put
+\(t_s=e^{s+\ii\theta}\). For a braid \(g\) write
+\(M_g(s)=B_{t_s}(g)\) and \(U_g=M_g(0)\). Throughout this
+section the adjoint and the singular values for a given
+\(\theta\) use the fixed Hilbert structure \(V(t_0)\).
+Equivalently, conjugate all \(M_g(s)\) by \(V(t_0)^{1/2}\)
+and use the standard metric. This convention makes every
+\(U_g\) unitary. Define the Hermitian matrix
+\[
+ A_g=\tfrac12\bigl(U_g^*M_g'(0)+M_g'(0)^*U_g\bigr).
+\]
+Differentiation of a product and of its determinant gives
+\begin{equation}\label{eq:cocycle}
+         A_{gh}=U_h^* A_g U_h+A_h,\qquad \tr A_g=e(g).
+\end{equation}
+
+\begin{lemma}\label{lem:deriv}
+At each \(\theta\) in the open arc, including all parameters
+with finite Burau image,
+\[
+              \frac1m A_{W_m}\ \longrightarrow\
+                   \frac{\delta}{d}I\qquad\text{in }L^1 .
+\]
+\end{lemma}
+\begin{proof}
+The representation on \(\C^d\) is irreducible throughout the
+open arc. Indeed \(H_n(t_0)\ne0,\ t_0\ne-1\), and the argument
+with the \(P_i\) in Proposition~\ref{pr:dense} that they generate
+\(\mathfrak{gl}_d\) uses only these two conditions. It applies
+also at \(t_0=1\). On the real space of traceless Hermitian
+matrices define \(L(H)=\E(U_{X_1}^*H U_{X_1})\). A fixed
+point is an average of matrices with its own Hilbert--Schmidt
+norm. Equality forces it to commute with every step matrix,
+hence to be scalar by irreducibility and group generation.
+It is therefore zero. We can solve
+\[
+         (I-L)H=\E A_{X_1}-\frac{\delta}{d}I.
+\]
+Then \(C_g=A_g-(\delta/d)I+U_g^*H U_g-H\) has mean zero
+for a single step. Write \(S_i=X_{i+1}\cdots X_m\).
+The product rule \eqref{eq:cocycle} gives
+\[
+ A_{W_m}-\frac{m\delta}{d}I+U_{W_m}^*H U_{W_m}-H
+         =\sum_{i=1}^m U_{S_i}^* C_{X_i}U_{S_i}.
+\]
+The summands are martingale differences when the steps are
+revealed in reverse order. Their squared Hilbert--Schmidt norms
+have bounded expectations for finite support. Orthogonality
+therefore gives \(L^2\)-norm \(O(\sqrt m)\) for the sum, and
+the two remaining conjugation terms are bounded.
+\end{proof}
+
+\subsection{The radial asymptotic}
+
+For a fixed braid \(g\),
+\(M_g(s)^*M_g(s)=I+2sA_g+O_g(s^2)\). In particular the
+right derivatives of the log singular values at zero are
+the eigenvalues of \(A_g\), in decreasing order. The left
+derivatives give the same list in reverse order. For \(s\ne0\)
+define
+\[
+     F_g(s,\theta)=\min_{1\le i\le d}
+                          \frac{\log s_i(M_g(s))}{s}.
+\]
+It extends continuously to \(s=0\) with value
+\(\lambda_{\min}(A_g)\) by that expansion, which is locally
+uniform in \(\theta\) for a fixed \(g\).
+The largest log singular value of a product is subadditive and
+the smallest is superadditive. Consequently
+\begin{equation}\label{eq:super}
+                 F_{gh}(s,\theta)\ge F_g(s,\theta)+F_h(s,\theta)
+\end{equation}
+also at \(s=0\). On compact subarcs and a fixed small radial
+interval each \(|\log s_i(M_g(s))|\) is bounded by
+\(C|g|\,|s|\), using the single generators and their inverses,
+where \(|g|\) denotes signed word length.
+
+We claim at each point of the arc that
+\begin{equation}\label{eq:radial}
+       \chi(t_s)=\max(0,\delta s)+o(|s|).
+\end{equation}
+Indeed \(\chi(t_s)\ge\max(0,\delta s)\) by the endpoint
+exterior orders. For either sign \(\epsilon=\pm1\), the
+directional derivative of \(\log K(M_g(\epsilon r))\) at
+\(r=0^+\) is the sum of the positive eigenvalues of
+\(\epsilon A_g\). Subadditivity on blocks of \(m\) steps
+therefore gives
+\[
+ \limsup_{r\downarrow0}\frac{\chi(t_{\epsilon r})}{r}
+ \le \frac1m\E\tr\bigl((\epsilon A_{W_m})_+\bigr)
+        \ \longrightarrow\ \max(0,\epsilon\delta)
+        \quad(m\to\infty).
+\]
+Here \(H_+\) replaces each negative eigenvalue of a Hermitian
+matrix \(H\) by zero. The convergence follows from
+Lemma~\ref{lem:deriv} and continuity with a Lipschitz bound
+for the sum of positive eigenvalues. The single-letter bound
+also gives \(0\le\chi(t_s)\le C|s|\) on compact subarcs.
+
+In the conformal coordinate \(s+\ii\theta\), the Laplacian
+measure of \(\chi\) pulls back to that of \(f(s,\theta)=\chi(t_s)\).
+Test against \(\phi(\theta)\eta(s/\epsilon)\) for smooth
+compactly supported \(\phi\) on the angular interval and
+\(\eta\) on \(\R\) with \(\eta(0)=1\). On the measure side
+dominated convergence restricts to the arc. The contribution
+of \(\phi''\) tends to zero. With \(s=\epsilon u\), the
+remaining integral tends to
+\[
+ \lim_{\epsilon\downarrow0}\iint
+    \phi(\theta)\eta''(u)\frac{f(\epsilon u,\theta)}{\epsilon}
+       \,du\,d\theta
+     =|\delta|\int\phi(\theta)\,d\theta ,
+\]
+by \eqref{eq:radial} and the distributional second derivative
+of \(u\mapsto\max(0,\delta u)\). Division by \(2\pi\kappa\)
+gives the density in Theorem~\ref{th:arc}. If \(\delta=0\)
+this also gives convergence of the actual counts after division
+by \(r_N\) by the weak upper bound for the closed arc, since
+its endpoints have zero mass.
+
+\subsection{Exclusion of nearby zeros and phase counts}
+
+Suppose first that \(\delta>0\). Given an interior angle
+\(\theta_0\), choose \(m\) so large that
+\[
+         \E F_{W_m}(0,\theta_0)>m\delta/(2d)
+\]
+by Lemma~\ref{lem:deriv}. By continuity choose a compact
+rectangle \(Q\) with \((0,\theta_0)\) in its interior and
+\[
+         \E\inf_{(s,\theta)\in Q}F_{W_m}(s,\theta)>m\delta/(3d).
+\]
+Split the walk into successive independent blocks of \(m\)
+steps. Apply the strong law to their infima and use
+\eqref{eq:super}. The final incomplete block has a uniformly
+bounded cost. Almost surely for all sufficiently large \(N\),
+\[
+           \inf_{(s,\theta)\in Q}F_{W_N}(s,\theta)>
+                           N\delta/(4d).
+\]
+Finite covers of compact subarcs and a countable exhaustion
+give this estimate in a fixed neighborhood of each compact
+subarc. For \(s>0\) every singular value is greater than one.
+For \(s<0\) every singular value is less than one. In both
+cases the product has no eigenvalue one. At \(s=0\) we get
+\(A_{W_N}\ge N\delta I/(4d)\). For \(\delta<0\) apply the
+same proof to the minimum of \(-\log s_i(M_g(s))/s\), continuous
+at zero with value \(\lambda_{\min}(-A_g)\) and again
+superadditive. Both strict inequalities reverse, and
+\(A_{W_N}\) is negative definite.
+
+With finite support the block infima are bounded independent
+random variables, so the probability that their sum falls below
+its mean by a fixed positive multiple of \(N\) is at most
+\(Ce^{-cN}\), by the exponential Markov inequality. Indeed the
+log moment generating function of a centered bounded variable
+is \(O(t^2)\) at \(t=0\). The finite cover preserves the bound,
+as does requiring \(|e_N/N-\delta|<|\delta|/2\).
+
+We finish by counting the crossings at \(s=0\).
+At an angle \(\theta_*\) where the unitary product \(U\) has
+eigenvalue one of multiplicity \(r\), choose a basis orthonormal
+for the fixed metric at \(\theta_*\) so that \(U=I_r\oplus D\)
+and \(1\notin\operatorname{spec}D\). The angular derivative of
+the product is \(\ii M_{W_N}'(0)\), by holomorphic dependence.
+Write \(C\) for the leading \(r\times r\) block of
+\(M_{W_N}'(0)\). Differentiating the identity for unitarity
+with respect to the varying metric and compressing to this
+block cancels the metric derivatives and gives \(C=C^*\).
+Thus \(C\) is precisely the compression of \(A_{W_N}\) and is
+definite with sign \(\operatorname{sgn}\delta\).
+
+At angle \(\theta_*+h\), the Schur complement for the eigenvalues
+near one is
+\[
+             (1-\lambda)I_r+\ii h C+O(h^2),
+\]
+uniformly for \(\lambda\) near one, since the complementary block
+stays invertible and both off-diagonal blocks are \(O(h)\).
+At \(\lambda=1\) the determinant has order exactly \(r\).
+The nearby eigenvalues in the cluster have the form
+\(1+\ii h(c_j+o(1))\), with \(c_j\) the eigenvalues of \(C\).
+This follows by substituting \(\lambda=1+\ii h z\), dividing
+the reduced determinant by \((\ii h)^r\) and taking small
+disjoint circles about the distinct eigenvalues of \(C\).
+All \(r\) phases therefore cross in the same direction.
+
+Between crossings sum the arguments in \((0,2\pi)\) of all
+eigenvalues. This sum lies between zero and \(2\pi d\) and
+has derivative \(e_N\) by the determinant formula. At the
+crossing it jumps by \(-2\pi r\operatorname{sgn}\delta\).
+There are finitely many crossings since \(D_N\) is eventually
+a nonzero Laurent polynomial. As \(H_n\) has no zeros on
+\(A_n\), the sum of their multiplicities on any subarc \(I\)
+of angular length \(L\) in the compact subarc obeys
+\[
+                 \left|r_N\nu_N(I)-\frac{|e_N|L}{2\pi}\right|
+                          \le d .
+\]
+Here \(e_N\) has the sign of \(\delta\) eventually. One-sided
+limits before or after each endpoint allow any choice of endpoint
+inclusion. The argument first counts the roots without
+normalization. Applying it on a slightly larger nondegenerate
+compact subarc ensures \(r_N>0\) by the same bound for large
+\(N\), with the stated failure estimate. Dividing by \(r_N\)
+proves the count limit on compact
+subarcs. Exhaustion from within and the upper bound for the
+closure by weak convergence prove it for all subarcs, since
+the endpoints have no mass. This completes the proof of
+Theorem~\ref{th:arc}.
+
+\subsection{Local spacings and the special unitary law}
+
+Let \(\Theta_N\) be the multiset of angles in the open interval
+\((-2\pi/n,2\pi/n)\) at which \(\Delta_N(e^{\ii\theta})=0\).
+Take \(\Theta_N\) empty for an identically zero polynomial.
+Order its elements as \(\theta_{N,j}\), retaining multiplicities.
+For a fixed interior angle \(\theta\), set
+\[
+       \zeta_N=\exp(\ii(\theta+\pi)e_N/d).
+\]
+When \(e_N\ne0\), let \(\widehat\theta_N\) be a closest angle
+to \(\theta\) such that
+\(\exp(\ii(\widehat\theta_N+\pi)e_N/d)=1\), choosing the smaller
+angle in a tie. If \(e_N=0\), set \(\widehat\theta_N=\theta\).
+For \(\delta\ne0\) and \(Q\in\operatorname{U}(d)\), let
+\(\mathcal Z(Q)\) be the
+locally finite point measure counting the real zeros, with
+multiplicity, of
+\[
+                       \det(I-e^{\ii\delta z/d}Q).
+\]
+
+\begin{theorem}\label{th:micro}
+Suppose \(\delta\ne0\). On each compact interval of interior
+angles, almost surely, uniformly for starting angles there,
+\begin{equation}\label{eq:spacing}
+           N(\theta_{N,j+d}-\theta_{N,j})\longrightarrow
+                                     \frac{2\pi d}{|\delta|}.
+\end{equation}
+The indices on the left exist for all sufficiently large \(N\).
+If \(e^{\ii\theta}\in\mathcal R\), then in the vague topology
+of locally finite point measures on \(\R\),
+\[
+   \sum_{\phi\in\Theta_N}\delta_{N(\phi-\widehat\theta_N)}
+                    \ \Longrightarrow\ \mathcal Z(H),
+\]
+where \(H\) has Haar distribution on \(\operatorname{SU}(d)\)
+and the arrow denotes convergence in law. With fixed center
+\(\theta\), along any subsequence on which
+\(\zeta_N\) converges in law to \(\zeta\), the limit is
+\(\mathcal Z(\zeta H)\) with \(H\) independent of \(\zeta\).
+\end{theorem}
+
+\begin{proof}
+The same block argument as above yields, on each compact subarc,
+\begin{equation}\label{eq:unifA}
+           \frac1N A_{W_N}\longrightarrow\frac{\delta}{d}I
+                        \quad\text{uniformly almost surely}.
+\end{equation}
+Indeed, for either sign \(\epsilon\) apply the argument at
+\(s=0\) to the superadditive minimum eigenvalue of
+\(\epsilon A_g\). Use the lower threshold
+\(m(\epsilon\delta/d-\eta)\) in the expectation, for any
+\(\eta>0\), by Lemma~\ref{lem:deriv}. A finite cover, the
+strong law and then a countable sequence \(\eta\downarrow0\)
+give both bounds.
+
+Write \(L(\theta)=V(e^{\ii\theta})^{1/2}\) and
+\(U_N(\theta)=L(\theta)B_{e^{\ii\theta}}(W_N)L(\theta)^{-1}\).
+This is a differentiable unitary family. Its derivative is
+\(\ii M_{W_N}'(0)+[L' L^{-1},U_N]\), with the radial derivative
+taken in the fixed conjugated coordinates at that angle.
+The commutator is uniformly bounded on compact subarcs, since
+\(L,L^{-1},L'\) are bounded. As
+\(-\ii U_N^*\partial_\theta U_N\) is Hermitian, taking Hermitian
+parts gives
+\[
+          -\ii U_N^*\partial_\theta U_N=A_{W_N}+O(1).
+\]
+Integrating \eqref{eq:unifA}, for bounded real \(z\) we obtain
+\[
+    U_N(\theta+z/N)=e^{\ii\delta z/d}U_N(\theta)+o(1)
+\]
+uniformly in \(\theta\) on compact subarcs. One may replace
+\(L(\theta+z/N)\) by \(L(\theta)\) on the left with an error
+\(O(|z|/N)\). With this fixed conjugation the left side is
+holomorphic in complex \(z\) and has norm at most
+\(\exp(C|z|\sum_{i\le N}|X_i|/N)\) on each fixed disk for all
+large \(N\). This follows by comparing every signed generator
+with its unitary value at \(z=0\). Normal families therefore
+give local uniform convergence of the difference to zero in
+complex \(z\) as well, uniformly in the center. Otherwise one
+could take offending centers and a subsequential holomorphic
+limit vanishing on the real line.
+
+Consequently, along any sequence of centers in a compact subarc
+for which \(U_N\) at those centers tends to \(Q\), the rescaled
+determinants tend locally uniformly to
+\(\det(I-e^{\ii\delta z/d}Q)\). The latter is nonzero as a
+function, has only real zeros and has \(d\) of them counted
+with multiplicities in any half-open period of length
+\(2\pi d/|\delta|\). Rouché's theorem and the exclusion of
+nearby off-circle zeros give convergence of point measures,
+since \(H_n\) has no zeros on the open arc.
+
+To see \eqref{eq:spacing}, take any sequence of starting angles
+from \(\Theta_N\) in the compact interval, extract a convergent
+matrix subsequence, and let \(T=2\pi d/|\delta|\). The limit
+has a zero at zero. Choose a small \(a>0\) so that the only
+limiting zeros in the \(a\)-neighborhoods of \(0,T\) are the
+ones at their centers, each of multiplicity \(r\).
+For large \(N\) the first neighborhood contains \(r\) points,
+the gap to the second contains \(d-r\), and the second contains
+\(r\). Regardless of the chosen rank in the first cluster, the
+point \(d\) positions later is in the second. Let \(a\downarrow0\).
+The compactness argument works for every sequence of centers,
+proving uniformity.
+
+At the fixed regular angle, define the normalized product
+\(Q_N=\zeta_N^{-1}U_N(\theta)\in\operatorname{SU}(d)\).
+The subgroup generated by the normalized step matrices is
+topologically dense in \(\operatorname{SU}(d)\). Its compact
+closure is infinite by Proposition~\ref{pr:dense}. Its Lie
+algebra is nonzero, and the complexification is invariant
+under the Zariski-dense subgroup, hence under \(\SL_d(\C)\).
+Simplicity gives all of \(\mathfrak{sl}_d\), and the dimension
+and connectedness of \(\operatorname{SU}(d)\) give the claim.
+
+For a nontrivial irreducible unitary representation \(\pi\)
+of \(\operatorname{SU}(d)\) and any integer \(k\),
+\[
+       \E[\zeta_N^k\pi(Q_N)]
+              =\bigl(\E[\zeta_1^k\pi(Q_1)]\bigr)^N
+                        \longrightarrow 0.
+\]
+Indeed, if the average contraction on the right had an eigenvalue
+of modulus one, equality in the triangle inequality would give a
+common invariant line for every step. Density would extend it to
+the full group. The group has no nontrivial characters, contradicting
+irreducibility and nontriviality. By the Peter--Weyl theorem
+these identities show that along any indicated subsequence
+\((\zeta_N,Q_N)\) tends in law to \((\zeta,H)\) with independent
+components. In particular \(Q_N\) alone tends to Haar measure.
+
+Finally \(z_N=N(\widehat\theta_N-\theta)\) is almost surely
+bounded eventually, since \(|z_N|\le\pi d N/|e_N|\) and
+\(e_N/N\to\delta\ne0\). The centering choice gives
+\[
+      \zeta_N e^{\ii\delta z_N/d}
+       =\exp\bigl(\ii(\delta-e_N/N)z_N/d\bigr)\longrightarrow1.
+\]
+Thus \(U_N(\widehat\theta_N)=Q_N+o(1)\) almost surely. The
+map \(Q\mapsto\mathcal Z(Q)\) is continuous in the vague
+topology by the same zero-counting argument. For any continuous
+compactly supported test function the discrepancy between the
+rescaled zeros at a chosen center and \(\mathcal Z\) of its
+matrix tends to zero almost surely, by compactness and the
+subsequence argument above. This proves both distributional
+limits.
+\end{proof}
+
+\subsection{The scale for spatial averaging}
+
+A single sample also has a limiting local law if we average
+the center over an angular interval. We determine the smallest
+scale for this convergence in probability. Fix a nondegenerate
+compact interval \(J\subset(0,2\pi/n)\) such that
+\(e^{\ii\theta}\in\mathcal R\) on \(J\). Conjugation gives
+the same result on the negative side. For an interval
+\(I\subset J\) of positive length let \(\mathcal P_{N,I}\)
+be the probability distribution, for the given braid, of
+\[
+       \Xi_N(\theta)=\sum_{\phi\in\Theta_N}\delta_{N(\phi-\theta)}
+                 \qquad(\theta\text{ uniform on }I).
+\]
+Thus \(\mathcal P_{N,I}\) itself is random through the choice
+of the braid. We use weak convergence of laws on the space of
+locally finite point measures with its vague topology.
+
+\begin{theorem}\label{th:spatial}
+Suppose \(\delta\ne0\) and let \(\mathcal P\) be the law of
+\(\mathcal Z(Q)\) for Haar \(Q\in\operatorname U(d)\).
+For every deterministic sequence of intervals \(I_N\subset J\),
+\begin{equation}\label{eq:threshold}
+ \mathcal P_{N,I_N}\ \longrightarrow\ \mathcal P
+       \quad\text{in probability}
+ \quad\Longleftrightarrow\quad
+              \sqrt N\,|I_N|\longrightarrow\infty .
+\end{equation}
+For each \(\eta>0\) the convergence is almost sure, uniformly
+over all intervals \(I\subset J\) with
+\(|I|\ge N^{-1/2+\eta}\). In particular one may average over
+any fixed interval of positive length in the open unitary arc.
+\end{theorem}
+
+The matrix estimate behind this theorem separates the spectral
+radius of a joint average from one in terms of coincidences
+among its parameters. It is important here that the exponent
+in the bound is two independently of the number of factors.
+
+\begin{lemma}\label{lem:joint}
+Let \(l\ge2\). For \(1\le i\le l\) let \(\pi_i\) be irreducible
+unitary representations of \(\operatorname U(d)\) whose
+restrictions to \(\operatorname{SU}(d)\) are nontrivial. For
+\(\vartheta=(\theta_1,\ldots,\theta_l)\in J^l\), let \(D(\vartheta)\)
+be the Euclidean distance in \(\R^l\) to the union of the
+linear subspaces on which coordinates agree within each block
+of a partition of \(\{1,\ldots,l\}\) having no singleton
+blocks. Put
+\[
+       T(\vartheta)=\E\bigotimes_{i=1}^l
+                           \pi_i(U_{X_1}(\theta_i)).
+\]
+There are \(c,C>0\), depending on these representations,
+\(J\) and the step law, such that
+\[
+  1-\rho_{\rm sp}(T(\vartheta))\ge cD(\vartheta)^2,
+  \qquad
+  \norm{T(\vartheta)^N}\le C e^{-cN D(\vartheta)^2},
+\]
+where \(\rho_{\rm sp}\) denotes the spectral radius.
+\end{lemma}
+
+\begin{proof}
+First the normalized braid image at any finite list of distinct
+angles in \(J\) is jointly dense in the corresponding product
+of special unitary groups. Each projection is dense by the
+argument for Theorem~\ref{th:micro}. The Lie algebra of the
+compact closure projects onto each simple factor. If it is
+proper, its projection onto some pair is the graph of an
+isomorphism. To see this, decompose the compact Lie algebra
+into its center and simple ideals. The center projects to zero
+in every simple factor. In each projection precisely one simple
+ideal maps onto the factor, isomorphically, since the projected
+ideals commute. A proper subalgebra therefore has two projections
+using the same ideal. The whole closure normalizes this graph,
+so the two adjoint actions have identical traces at every group
+element. For the first braid generator these traces are
+\[
+                      |d-1-e^{\ii\theta}|^2-1 ,
+\]
+which separate distinct angles of \(J\). This proves joint
+density by connectedness.
+
+Suppose the spectral radius bound fails. Take a sequence with
+\(D>0\) and \(1-\rho_{\rm sp}(T)=o(D^2)\), with angles tending
+to \(\vartheta^0\) and unit eigenvectors \(v\) for
+eigenvalues \(\lambda\) of maximum modulus tending to \(v_0\).
+Use the same continuous choice of unitary bases at each angle
+in \(J\) to diagonalize the first generator as
+\(\operatorname{diag}(-e^{\ii\theta},1,\ldots,1)\). Such a
+choice exists since the eigenspaces form bundles over an
+interval. For a braid \(g\) denote the tensor unitary in the
+average by \(T_g\). Then
+\[
+        \E\norm{T_{X_1}v-\lambda v}^2=1-|\lambda|^2=o(D^2).
+\]
+Each fixed support element thus preserves the line of \(v\)
+up to \(o(D)\) in norm, meaning that \(T_g v\) differs from
+a unit multiple of \(v\) by \(o(D)\). This propagates to any
+fixed word in these elements and their inverses.
+
+At the limiting tuple, the line of \(v_0\) is invariant under
+all braids. Removing scalar phases preserves this property
+because the center acts by scalars on each irreducible
+representation. Group the indices into blocks of equal limiting
+angle. Joint density and absence of nontrivial characters give
+invariance of \(v_0\) itself under the diagonal
+\(\operatorname{SU}(d)\) in each block, independently.
+Each \(\pi_i\) remains irreducible on the special unitary group
+since the center acts by scalars. Hence no block is a singleton,
+and \(D\to0\).
+
+Use a weight basis for the one-parameter subgroup
+\(\operatorname{diag}(e^{\ii u},1,\ldots,1)\) on each factor,
+so the first generator acts by
+\(\exp(\ii m\cdot(\vartheta+\pi\mathbf 1))\) on a
+tensor coordinate of weight \(m\in\Z^l\). For any two weights
+\(m,m'\) occurring with nonzero coordinates in \(v_0\), the
+corresponding phases on the sequence differ by \(o(D)\).
+Indeed the two coordinates of \(v\) are bounded away from zero,
+and the same unit scalar approximates the action on both to
+this accuracy. Their limiting phases agree. Subtraction gives
+\[
+          (m-m')\cdot(\vartheta-\vartheta^0)
+                         =o(D).
+\]
+Put \(H=\ii\operatorname{diag}(1,0,\ldots,0)-(\ii/d)I\).
+Write \(d\pi_i(H)\) for the differential acting on tensor factor
+\(i\). The subspace of solutions to all the corresponding
+homogeneous linear equations is
+\[
+ \mathcal L_0=\left\{u\in\R^l:
+       \sum_i u_i\,d\pi_i(H)v_0\in\C v_0\right\}.
+\]
+Subtracting the scalar part in \(H\) does not change the
+equations. Since their coefficient matrix is fixed,
+\(\operatorname{dist}(\vartheta-\vartheta^0,
+\mathcal L_0)=o(D)\).
+
+We identify this real subspace. For \(u\in\mathcal L_0\)
+average the defining relation over the independent diagonal
+groups of the blocks. Each conjugate of \(H\) has mean zero
+under this averaging, and \(v_0\) is fixed. The scalar on the
+right must be zero. Averaging over all blocks but one then
+gives zero separately for that block. Conjugating there and
+using simplicity, the span of the conjugates of \(H\) is
+\(\mathfrak{su}_d\). Consequently the relation with zero on
+the right holds for every Lie algebra element in place of \(H\).
+Taking brackets for two vectors \(u,w\in\mathcal L_0\) shows
+that their coordinatewise product also lies in \(\mathcal L_0\),
+since different tensor factors commute and the Lie algebra is
+perfect.
+
+This subalgebra contains each equal-angle block indicator and
+thus the constant vector. It consists precisely of the vectors
+constant on the blocks of a partition refining those blocks.
+Indeed group coordinates that agree on the whole algebra,
+take one element with distinct values on the resulting blocks
+by avoiding finitely many hyperplanes, and interpolate their
+indicators by polynomials. A singleton would force the full Lie
+algebra of that factor to kill \(v_0\), contradicting the
+absence of invariant vectors in its irreducible representation.
+Thus \(\mathcal L_0\) is one of the subspaces in the definition
+of \(D\), and \(\vartheta^0\in\mathcal L_0\).
+This contradicts
+\(D\le\operatorname{dist}(\vartheta,\mathcal L_0)=o(D)\).
+
+For the norm estimate let \(a=1-\rho_{\rm sp}(T)>0\) and
+\(m=\lceil1/a\rceil\). The contraction \(T^m\) has spectral
+radius at most \(e^{-1}\). In fixed dimension the \(k\)-th
+power of any such contraction has norm at most \(Ce^{-k/2}\)
+by triangularizing unitarily and summing the terms with at
+most dimension minus one strictly upper triangular factors.
+Apply this to \(k=\lfloor N/m\rfloor\), using \(m\le2/a\).
+The case \(a=0\) follows directly from contractivity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:spatial}]
+The local approximation in the proof of Theorem~\ref{th:micro}
+identifies \(\Xi_N(\theta)\) with
+\(\mathcal Z(U_N(\theta))\) up to an error tending to zero
+uniformly over \(\theta\in J\) in the vague topology. More
+precisely their evaluations under any fixed bounded continuous
+functional differ by \(o(1)\) uniformly almost surely, by
+subsequences and compactness of the unitary group. Thus for
+sufficiency we prove spatial equidistribution of \(U_N(\theta)\).
+
+Let \(f\) be a matrix coefficient of an irreducible
+representation \(\pi\) nontrivial on \(\operatorname{SU}(d)\).
+For \(I\subset J\) of length \(r>0\) write
+\[
+                Y_{N,I}=\frac1r\int_I f(U_N(\theta))\,d\theta .
+\]
+For any positive integer \(s\), apply Lemma~\ref{lem:joint}
+with \(s\) copies each of \(\pi\) and its conjugate. Independence
+of steps expresses the integrand of the moment as a matrix
+coefficient of \(T^N\), hence
+\begin{equation}\label{eq:spatialmoment}
+ \E|Y_{N,I}|^{2s}
+ \le C_s r^{-2s}\int_{I^{2s}}e^{-c_s N D(\vartheta)^2}
+                    \,d\vartheta
+ \le C_s(r\sqrt N)^{-s}\qquad (r\sqrt N\ge1).
+\end{equation}
+Indeed sum over the finitely many partitions without singleton
+blocks. For a partition with \(k\le s\) blocks, leave one
+anchor coordinate in each block free in \(I\). The squared
+distance to the subspace controls the sum of squared differences
+from the anchors up to a fixed dimension factor. Integrating
+the other coordinates on the whole line costs \(O(N^{-1/2})\)
+each, giving \(O(r^k N^{-(2s-k)/2})\) before normalization.
+
+The second moment gives convergence in probability for
+\(r\sqrt N\to\infty\). For the almost sure assertion take a grid
+of mesh \(1/N\) in \(J\) including its endpoints. There are
+\(O(N^2)\) grid intervals. For lengths at least
+\(N^{-1/2+\eta}/2\) take \(s\eta>3\) in
+\eqref{eq:spatialmoment}, and use Markov's inequality and
+Borel--Cantelli. This gives uniform almost sure convergence to
+zero on the grid. Moving endpoints to the grid changes these
+averages by \(O((Nr)^{-1})\).
+
+The remaining nonconstant irreducible coefficients are
+determinant powers, since the quotient by the special unitary
+group is the circle. Their averages have modulus
+\(O((r|e_N|)^{-1})\) by direct integration, hence vanish in
+both regimes. The Peter--Weyl theorem and separability give
+the desired Haar convergence, using a countable dense family
+for the almost sure assertion. A fixed interval crossing the
+origin in angle or containing any exceptional parameters is
+handled by deleting neighborhoods of arbitrarily small total
+length around the finitely many excluded points and using
+conjugation on the negative intervals.
+
+For necessity let \(\pi\) be the adjoint representation on
+the real space of traceless skew-Hermitian matrices. Its
+complexification is irreducible by simplicity, and its character
+is \(f(Q)=|\tr Q|^2-1\). Its Haar average is zero. The second
+moment of the spatial average of \(f\) is
+\[
+ \E Y_{N,I}^2=\frac1{r^2}\int_{I^2}
+     \tr\bigl(T(\theta,\phi)^N\bigr)\,d\theta\,d\phi ,
+\]
+using two copies of this real representation. On the diagonal
+\(T(\theta,\theta)\) has a simple eigenvalue one and no other
+eigenvalue of modulus one. Indeed every peripheral eigenvector
+gives a common invariant line by equality in the norm estimate.
+The diagonal special unitary group fixes this vector, and its
+invariant space has dimension one by self-duality and Schur's
+lemma. Contractivity excludes a nontrivial Jordan block at one.
+
+The matrix \(T\) is twice continuously differentiable. By
+compactness of \(J\), near the diagonal its simple real
+eigenvalue \(\lambda(\theta,\phi)\) issuing from one satisfies
+\[
+        1-C(\theta-\phi)^2\le\lambda(\theta,\phi)\le1,
+\]
+by Taylor's theorem at the maximum. The other eigenvalues are
+uniformly inside the unit disk. If \(r\sqrt N\) is bounded
+along a subsequence, then \(\lambda^N\) is uniformly bounded
+below by a positive constant on \(I^2\) for large \(N\) there.
+The contribution of the remaining eigenvalues to the trace
+is exponentially small. Thus \(\E Y_{N,I}^2\) stays positive
+and bounded away from zero on this subsequence.
+
+This obstruction is visible to the roots themselves. Put
+\(P=2\pi d/|\delta|\) and
+\(\psi(y)=(1-|y|/P)_+ e^{-\ii\delta y/d}\). The bounded
+continuous functional
+\[
+       \xi\longmapsto
+       \min\left\{d^2+1,\left|\int\psi\,d\xi\right|^2\right\}-1
+\]
+on point measures takes value \(f(Q)\) at \(\mathcal Z(Q)\).
+Indeed the triangular weights sum to one along each period
+class and the phases recover the eigenvalues. Convergence in
+probability to \(\mathcal P\) would therefore imply convergence
+of the bounded \(Y_{N,I}\) to zero in probability and in
+second moment. This contradicts the lower bound and proves
+necessity.
+\end{proof}
+
+\section{Compact support and critical tails on three strands}
+
+In the modular quotient the order-three syllables determine
+both the degree growth and the first derivative of a harmonic
+function at the origin. We use a two-letter form of the classical
+three-braid reduction. For a related deterministic calculation
+of Alexander polynomials see Morton \cite{Morton}.
+
+\subsection{Laurent orders and changes of letter}
+
+After removing an optional initial \(a\) and an optional terminal
+\(y^{\pm1}\), the reduced word of \(W_N\) consists of
+\(m=R_N+O(1)\) blocks \(y^{\pm1}a\). In the quotient
+\(y^{-1}a=\sigma_1\) and \(ya=\sigma_2^{-1}\).
+Write \(x=-t=u^2\) and use \(G_i=B_i/u\). The normalized
+central element is \(-I\). Up to a sign and the two end factors,
+the normalized product therefore has the form
+\(u^{-m}M(x)\), where \(M\) is a product of \(m\) matrices from
+\[
+ A(x)=uG_1=\begin{pmatrix}x&1\\0&1\end{pmatrix},\qquad
+ B(x)=uG_2^{-1}=\begin{pmatrix}x&0\\x&1\end{pmatrix}.
+\]
+The end factors and their inverses come from fixed finite sets.
+Each of \(A(0),B(0)\) has bottom row \((0,1)\), so \(M_{22}(0)=1\).
+The two linear coefficient matrices have top row \((1,0)\), so
+\(M_{11}\) is monic of degree \(m\). At either valuation extended
+by \(|u|_0=e^{-1/2}, |u|_\infty=e^{1/2}\), the normalized
+matrix has log norm \(m/2+O(1)\). Restoring the scalar
+\(u^{e_N}\) and taking all three exterior orders gives
+\begin{equation}\label{eq:drifts}
+ \gamma_0=\max\{0,(\rho-\delta)/2,-\delta\},\qquad
+ \gamma_\infty=\max\{0,(\rho+\delta)/2,\delta\}.
+\end{equation}
+In particular \(\kappa=\max\{\rho,|\delta|\}\).
+
+Let \(b_N\) count consecutive pairs \(BA\) in this product.
+There is an \(\epsilon>0\) for which almost surely
+\begin{equation}\label{eq:changes}
+                            b_N\ge\epsilon N
+                       \quad\text{eventually}.
+\end{equation}
+Indeed \(m\le C_0N\). If \(b_N<\epsilon N\) then the binary
+word changes letter at most \(2\epsilon N+1\) times. The number
+of possible reduced words, including end choices, is at most
+\[
+    C(1+C_0N)\sum_{j\le 2\epsilon N+1}\binom{\lceil C_0N\rceil}j .
+\]
+Its upper exponential growth rate tends to zero as
+\(\epsilon\downarrow0\), by \(\binom Lj\le(eL/j)^j\).
+At the fixed parameter \(t=-2\) each quotient word corresponds
+to at most two normalized matrices because \(Z\) maps to \(-I\).
+Lemma~\ref{lem:escape} bounds the probability of each by
+\(Ce^{-cN}\). For small \(\epsilon\) the union is summable, which
+proves \eqref{eq:changes} and in particular \(\rho>0\).
+
+\subsection{A harmonic function at zero}
+
+Let \(\lambda_*(t)=\lambda_1(t)-(\delta/2)\log|t|\) be the
+normalized top exponent. On \(0<|x|<1/8\) put
+\[
+                     h(x)=\lambda_*(-x)+\frac{\rho}{2}\log|x|.
+\]
+
+\begin{lemma}\label{lem:harmonic}
+The function \(h\) extends harmonically to zero and
+\(h(x)=b\Real x+O(|x|^2)\), where
+\(b=\lim b_N/N>0\) almost surely.
+\end{lemma}
+
+\begin{proof}
+In the affine coordinate \((z,1)^{\mathsf T}\), the projective
+actions and their lower-coordinate multipliers are
+\[
+  A:\ z\mapsto 1+xz,\quad c_A=1,\qquad
+  B:\ z\mapsto\frac{xz}{1+xz},\quad c_B=1+xz.
+\]
+For \(|x|\le1/8\) both maps preserve \(|z|\le2\) and have
+Lipschitz constant at most \(2/9\). All multipliers have modulus
+at least \(3/4\). Starting at \(z=0\) and processing letters
+from right to left, their product is \(M_{22}(x)\), hence
+nonzero. The principal logarithms of the multipliers sum to a
+holomorphic logarithm \(L_M(x)\) of \(M_{22}(x)\), with
+\(L_M(0)=0\) and \(|L_M|\le Cm\). Using starting points \(0,1\)
+instead, the logarithms of the multipliers at the next step after
+\(j\) processed letters differ by at most \((2/9)^j/6\).
+Summation shows that the final lower coordinates are comparable
+in modulus. Both final projective coordinates have modulus at
+most two. Since \((0,1)^{\mathsf T},(1,1)^{\mathsf T}\) form
+a fixed basis, this proves
+\begin{equation}\label{eq:bottom}
+              |M_{22}|\le\|M\|\le C'|M_{22}|.
+\end{equation}
+At \(x=0\), the coordinate entering a letter \(B\) is one
+precisely when its immediate right neighbor is \(A\), and is
+zero otherwise. Differentiating the sum of logarithms gives
+\(L_M'(0)=b_N\).
+
+The sequence \(L_M/N\) is a bounded normal family. At each fixed
+nonzero \(x\) of the disk,
+\[
+ \frac1N\Real L_M(x)=\frac1N\log\|G_{-x}(W_N)\|
+              +\frac m{2N}\log|x|+O_x(N^{-1}),
+\]
+by \eqref{eq:bottom} and the bounded end factors. Kingman's
+theorem gives convergence to \(h(x)\) almost surely. Impose this
+on one countable dense subset of the punctured disk. All
+subsequential holomorphic limits have the same real part on this
+set and vanish at zero, so they coincide. Their common limit is
+deterministic, and its real part agrees with \(h\) at each other
+fixed \(x\) by the same almost sure limit there. Local uniform
+convergence gives convergence of the first derivatives at zero.
+These are \(b_N/N\), bounded below eventually by
+\eqref{eq:changes}. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:tails}]
+In the punctured disk,
+\begin{equation}\label{eq:critical}
+ \chi(-x)=\max\{0,\delta\log|x|,
+             h(x)+\tfrac12(\delta-\rho)\log|x|\}.
+\end{equation}
+For \(|\delta|<\rho\) the third term dominates near zero. For
+\(\delta>\rho\) or \(\delta<-\rho\) the first or second term
+dominates, respectively. Thus \(\chi\) is harmonic near that end
+and the support lies in a compact annulus by reciprocity.
+
+For \(\delta=\rho\) the maximum near zero is \(\max(0,h(x))\).
+For \(\delta=-\rho\) one adds the harmonic function
+\(\delta\log|x|\) to this maximum. By
+Lemma~\ref{lem:harmonic} the zero set of \(h\) is a nonsingular
+real-analytic arc through zero, with \(|\nabla h(0)|=b\).
+Integration by parts on the two sides gives
+\(\Lap\max(0,h)=|\nabla h|\,ds\) on the arc, with \(ds\)
+arclength. Its intersection with a disk of radius \(r\) has
+length \(2r+O(r^2)\). Hence
+\[
+                \nu\{0<|t|<r\}=\frac{b}{\pi\kappa}r+O(r^2).
+\]
+Inversion gives the asserted large-radius tail.
+\end{proof}
+
+\subsection{Two explicit families}
+
+Choose \(\sigma_i\) with probability \(p/2\) for each \(i=1,2\)
+and \(\sigma_i^{-1}\) with probability \((1-p)/2\) for each
+\(i\), where \(0<p<1\). Then \(\delta=2p-1\).
+Mairesse and Mathéus \cite[Proposition 4.5]{MM} calculated the
+quotient drift
+\[
+           \rho=\frac{\sqrt{4+\delta^2}-1}{4}.
+\]
+Their parameter is \(p/2\), and their quotient generating set
+\(\Sigma\) consists of the eight \(a^i y^{\pm1}a^j\),
+\(i,j\in\{0,1\}\). Its length agrees with \(R_N\) except for
+the single syllable \(a\), so their \(\gamma_\Sigma\) equals
+\(\rho\). We give the calculation with the additional transition
+frequency needed for the tail.
+
+Record the \(y^{-1}\) and \(y\) syllables as \(A\) and \(B\).
+The four possible steps are \(y^{\pm1}a,ay^{\pm1}\). The new
+letter is \(A\) with probability \(p\), independently of the
+position of \(a\). At a positive length a fresh letter appends
+with probability \(1/2\). Otherwise it meets the last letter.
+Equal letters merge and flip, and unequal ones cancel. At zero
+a fresh letter always appends. These rules follow by first
+canceling two adjacent \(a\)'s if present.
+
+Let \(s\) be the chance after appending a fresh letter of never
+returning to the parent level. It is independent of the previous
+word and positive because \(R_N\to\infty\) and there is a last
+departure from level zero. On the new level, the substochastic
+transition matrix between successive visits, in the two
+last-letter states, is
+\[
+              T=\frac12\begin{pmatrix}1-s&p\\1-p&1-s\end{pmatrix}.
+\]
+A finite upward excursion returns with the old letter unchanged.
+An equal incoming letter at the same level flips the state.
+Escape upward forever has probability \(s/2\) at either state.
+If \(r\) is the probability of final letter \(A\) at this level
+conditional on escaping without hitting the parent, then
+\[
+       s(r,1-r)=(p,1-p)(I-T)^{-1}\frac{s}{2}.
+\]
+Summing and subtracting components gives
+\(s^2+s-1+p(1-p)=0\) and \(2r-1=\delta/(3+2s)\).
+The number of steps before time \(N\) that append a letter and
+never return to the old level is \(\min_{m\ge N} R_m\), by
+counting permanently crossed levels. Dividing by \(N\) gives
+limit \(\rho\). Its expectation has the same limit, while the
+conditional probability of such a step is \(s/2\) at positive
+levels and \(s\) at zero. Thus \(s=2\rho\), recovering the
+displayed drift.
+
+For a fixed finite letter word \(w\), sum over all possible
+times of the last departure from \(w\) to the next level with no
+return. These events are disjoint and their union means that the
+limiting infinite word begins with \(w\). For each such departure
+the next permanent letter has conditional probability \(r\)
+of being \(A\), by the preceding calculation and the Markov
+property. The limiting letters are therefore independent with
+that law. All but \(o(N)\) of the first \(R_N\) letters at time
+\(N\) agree with the permanent ones, since the first
+\(\min_{m\ge N}R_m-1\) have stabilized. The strong law for
+successive pairs, applied separately at even and odd positions,
+gives
+\[
+          b=\rho r(1-r),\qquad 2r-1=\frac{\delta}{3+4\rho}.
+\]
+Thus the two critical signed-generator laws have
+\(|\delta|=(\sqrt{61}-4)/15\). Their tail constant is
+\(\bigl(1-\delta^2/(3+4\rho)^2\bigr)/(4\pi)\).
+
+For the centrally twisted family in the introduction the
+projected word has exactly the law at \(p=1/2\) in this
+calculation. Thus \(\rho=1/4,\ r=1/2,\ b=1/16\). The central
+factor contributes six times its Bernoulli parameter to the
+exponent drift and leaves the projected letters unchanged.
+This proves the example from the introduction.
+
+\subsection{The negative real crossing}
+
+\begin{proposition}\label{pr:crossing}
+For any three-strand law as in Theorem~\ref{th:tails}, the
+support in \((-1,0)\) is empty if \(|\delta|\le\rho\) and
+consists of a single point \(-r_*\) if \(|\delta|>\rho\).
+In the latter case a smooth real-analytic arc of the support
+crosses the real axis there. For the uniform positive walk,
+\[
+                     0.78138<r_*<0.78139 .
+\]
+\end{proposition}
+
+\begin{proof}
+The function \(h\) in Lemma~\ref{lem:harmonic} extends harmonically
+across each point \(x_0\) of \(0<x_0<1\), using the same formula
+with \(\lambda_*\) on the punctured parameter plane. At \(x_0\)
+the two projective maps preserve the interval
+\([0,1/(1-x_0)]\) and have derivative bounded there by \(x_0<1\).
+They therefore contract a sufficiently thin closed complex
+neighborhood of this interval into its interior. Indeed the
+derivatives on such a convex neighborhood have modulus at most
+\(q<1\), so points at distance at most \(\eta\) from the
+interval map to distance at most \(q\eta\). The strict inclusion
+and contraction persist for \(x\) near \(x_0\), and the lower
+multipliers have positive real part. The logarithmic comparison
+of \eqref{eq:bottom} and the normal family proof apply on this
+neighborhood. For the real parts of the subsequential limits,
+agreement on a countable dense set suffices.
+
+For real \(x\in(0,1)\), the polynomials \(M_{22}(x)\) have
+nonnegative coefficients and constant term one. Thus \(h(x)\)
+is nondecreasing, and \(h'(0)=b>0\) gives \(h(x)>0\).
+The difference between the middle exterior order \(\lambda_1(-x)\)
+and the larger of the endpoint orders is
+\[
+                     F(x)=h(x)+\frac{|\delta|-\rho}{2}\log x .
+\]
+When \(|\delta|\le\rho\) it is positive throughout the interval.
+Otherwise \(F'(x)>0\), \(F\) is negative near zero and positive
+near one. In both cases the two competing functions in the
+maximum are harmonic in a neighborhood of each point. A strict
+inequality excludes support, and at the unique zero in the
+second case the interface is real analytic, with nonzero
+normal derivative. This proves the geometric statements.
+
+For the uniform positive walk the last-departure calculation
+above applies also at \(p=1\), since the projected drift is
+positive by \eqref{eq:changes}. Put
+\(\alpha=(\sqrt5-1)/2\). Then \(\rho=\alpha/2,\ \delta=1\)
+and the permanent letters are independent with
+\(\Proj(A)=\alpha\). Let \(Z_x\) have the stationary distribution
+of the projective maps on \([0,1/(1-x)]\) at these probabilities.
+Its existence and uniqueness follow by contraction. We have
+\[
+ h(x)=\rho(1-\alpha)\E\log(1+xZ_x).
+\]
+To verify this formula, replacing the \(o(N)\) terminal letters
+of \(M\) by the permanent ones costs \(o(N)\) in log norm, by
+the bounded letter norms and inverse norms at fixed \(x\).
+For a permanent word, replace each coordinate entering a letter
+by that determined by the entire infinite tail to its right.
+The error in the sum of log multipliers is \(O_x(1)\) by
+geometric contraction. Apply the ergodic theorem to these
+functions of independent letters. A multiplier contributes only
+at \(B\), independently of the coordinate from its right.
+
+Both maps are increasing on the interval. Iterating a common
+sequence of 16 maps from \(0\) and \(1/(1-x)\) brackets the
+stationary expectation in the formula, by averaging over all
+\(2^{16}\) choices. For reproducibility the following rational
+bounds suffice. Use
+\[
+   \frac{618033988749894}{10^{15}}<\alpha<
+   \frac{618033988749895}{10^{15}} .
+\]
+For \(w=1+xz\) or \(1/x\) and \(v=(w-1)/(w+1)\), the two
+test values give \(0\le v\le 2/3\). Bound \(\log w\) below
+by \(2\sum_{j=0}^{23}v^{2j+1}/(2j+1)\), and above by adding
+\(18(2/3)^{49}/(5\cdot49)\). The finite sums give
+\[
+   F(78138/10^5)<-9\cdot10^{-7},\qquad
+   F(78139/10^5)>  14\cdot10^{-7}.
+\]
+The accompanying \texttt{crossing.py} implements these bounds
+with outward rounding of each power and term to multiples of
+\(10^{-15}\), using integer arithmetic. This proves the stated
+interval.
+\end{proof}
+
+\section{The discrete faithful locus on three strands}
+
+For \(n=3\) let \(V=\Cstar\setminus\overline{A_3}\), and let
+\(\DF\subset V\) be the locus on which the projective Burau
+representation of \(\PSL_2(\Z)\) is discrete and faithful.
+The central element acts by a scalar, so the representation is
+well defined. Use the following subsets and function on \(V\),
+with boundary and interior taken relative to \(V\),
+\[
+       \Bif=V\setminus\Int_V\DF,\qquad
+       h_0(t)=\max\{0,\delta\log|t|\},\qquad
+       U=\{t\in V:\lambda_1(t)>h_0(t)\}.
+\]
+
+\begin{theorem}\label{th:support}
+Suppose the projected step support generates \(\PSL_2(\Z)\) as
+a semigroup. In \(\Cstar\) one has
+\[
+    \supp\nu=\overline{A_3}\ \cup\ \partial_V U\
+                      \cup\ (U\cap\Bif).
+\]
+Every point of the open left arc
+\(A_L=\{t:|t|=1,\ \Real t<-1/2\}\) other than \(-1\)
+is an interior point of the support. The closed right arc is
+in the support even when \(\delta=0\), in which case it has
+zero mass.
+\end{theorem}
+
+\begin{proof}
+On \(V\) the projective representations form a holomorphic
+family of non-elementary representations, by
+\cite[Proposition 2.12]{DT}. Nontriviality follows from the
+varying squared trace of the normalized first generator, and
+general faithfulness from faithfulness at \(t=-1\), where the
+two matrices are the usual elementary generators of the modular
+group. Indeed for each nonidentity element the equation that its
+image is the identity is a proper analytic condition. The group
+is countable. The projected walk generates as a semigroup and
+has finite support, so in particular it satisfies the exponential
+moment assumption of Deroin and Dujardin \cite{DD}.
+
+By the positivity theorem for non-elementary products and
+\cite[Proposition 3.1]{DD}, the normalized exponent
+\(\lambda_*=\lambda_1-(\delta/2)\log|t|\) is positive and
+continuous on \(V\). Theorem 2.6 of \cite{DD} and the closedness
+statement immediately following it identify the bifurcation
+locus with \(\Bif\) and give closedness of \(\DF\) in \(V\).
+Their Theorem 3.9 says that the support of \(\Lap\lambda_*\)
+on \(V\) is precisely \(\Bif\). On the open set \(U\) we have
+\(\chi=\lambda_1\), which differs from \(\lambda_*\) by a
+harmonic function. This proves the formula there.
+
+Since \(A_L\subset U\), every point of \(V\setminus U\)
+is off the unit circle. Thus \(h_0\) is harmonic near each
+such point. Outside the relative closure of \(U\), the potential
+equals \(h_0\) locally. At any relative boundary point of \(U\),
+the nonnegative function \(\chi-h_0\) vanishes and has positive
+values arbitrarily nearby. The minimum principle prevents it
+from being harmonic on a neighborhood, proving the boundary
+claim. On \(A_3\), use Theorem~\ref{th:arc} if \(\delta\ne0\).
+If \(\delta=0\), then \(\chi\) vanishes on the arc and is
+strictly positive on \(V\). Again the minimum principle puts
+the arc in the support. Closedness gives the endpoints.
+
+Finally, on \(A_L\setminus\{-1\}\) the first generator is
+elliptic. A finite order image contradicts faithfulness since
+the generator has infinite order in the modular group. An
+infinite order elliptic precludes discreteness. These points
+therefore belong to the open subset \(U\setminus\DF\) of the
+support.
+\end{proof}
+
+For the two positive generators the projected semigroup is
+the full group, since \((\sigma_1\sigma_2)^3\) projects to
+the identity and its cyclic permutations supply positive
+inverses. Elzenaar, Gong, Martin and Schillewaert
+\cite[Remark 6.2]{EGMS} describe a visual resemblance between
+Alexander zeros of closed three-braids and parameters with
+indiscrete image. Theorem~\ref{th:support} specifies which
+part of the bifurcation locus enters the limiting measure and
+where the boundary of the maximum contributes separately.
+
+\begin{corollary}\label{cor:real}
+For the original uniform positive walk,
+\[
+           \supp\nu\cap\R=\{-1/r_*,-1,-r_*,1\},
+         \qquad 0.78138<r_*<0.78139 .
+\]
+For any continuous map \(\gamma:[0,1]\to\Cstar\) whose image
+\(C\), together with its reciprocal \(C^{-1}\) and the unit
+circle, contains the support, we have
+\(\overline{A_L}\subset C\cup C^{-1}\). In particular \(C\)
+must meet the real axis at \(-1\) and at least one further point.
+Moreover \(\nu(U\setminus S^1)>0\).
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{th:support}, Proposition~\ref{pr:crossing} and
+reciprocity give the negative points and \(1\).
+For real \(0<t<1\) the row-stochastic operation replacing
+\((x_i,x_{i+1})\) by \(((1-t)x_i+t x_{i+1},x_i)\) induces
+\(B_i^{\mathsf T}\) on the successive differences
+\(x_j-x_{j+1}\). It is nonexpanding in the diameter norm
+\(\max_{j,k}|x_j-x_k|\) on the quotient by constant vectors.
+The six-step full twist, of positive probability, acts as
+\(t^3 I\), a strict contraction. Thus the expected log norm
+of the transposed six-step product in this norm is negative.
+It remains negative in a complex neighborhood by continuity.
+By subadditivity and equivalence of fixed norms,
+\(\lambda_1<0\) there, so \(\chi=0\) locally after shrinking
+the neighborhood. Reciprocity excludes \(t>1\) as well.
+
+By Theorem~\ref{th:support} there are support points off the
+unit circle in \(U\) arbitrarily close to every point of
+\(\overline{A_L}\). The set \(C\cup C^{-1}\) is compact, so
+it contains that entire closed arc. In particular \(C\) contains
+\(-1\). Since \(-r_*\) is also in the support, \(C\) contains
+\(-r_*\) or \(-1/r_*\). This rules out the single real
+intersection in the limiting support interpretation of
+observation (P1) of \cite{DT}, while locating the crossing
+proposed in (C1). Finally \(U\setminus S^1\) is open and meets
+the support, so its measure is positive.
+\end{proof}
+
+In the discussion preceding Theorem 1.19 in \cite{DT}, the two
+curves of (C1) are proposed to form the Lyapunov equality locus
+and meet the unit circle only at the two cubic roots different
+from one. Corollary~\ref{cor:real} contradicts each of these
+additional requirements. In fact a small open disk in
+\(U\setminus S^1\) meeting the support has positive limiting
+mass and avoids the equality locus. By weak convergence a
+positive proportion of the zeros enter that disk almost surely
+in the sense of a positive lower limit.
+
+\subsection{A walk with a gap near the left arc}
+
+Generation as a group alone allows different behavior. Set
+\(A=\sigma_1,\ B=\sigma_2^{-1}\) and give both \(X=AB\)
+and \(Y=AB^2\) positive probability. Since \(X^{-1}Y=B\)
+and \(XB^{-1}=A\), the two steps generate \(\mathcal B_3\)
+as a group. At \(t=-1\) the matrices are
+\[
+ B_{-1}(X)=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+ B_{-1}(Y)=\begin{pmatrix}3&1\\2&1\end{pmatrix}.
+\]
+Their projective maps send the disk \(|z-3/2|\le3/5\)
+strictly inside itself. Indeed after subtracting \(3/2\) the
+two maps are \((z-1)/(2z+2)\) and \(-1/(4z+2)\).
+The lower-coordinate multipliers have moduli at least \(1.9\)
+and \(2.8\). In a complex neighborhood of \(-1\) the strict
+inclusions persist, the multipliers have modulus at least
+\(1.7\) and the two determinants have modulus less than \(1.3\).
+Every product has a projective fixed point in the disk by the
+fixed point theorem for a closed disk. One eigenvalue therefore
+has modulus at least \(1.7^N\) and the other at most
+\((1.3/1.7)^N\). This whole neighborhood is free of Alexander
+zeros for every such product. In particular the conclusion
+about interior points of the left arc would fail without the
+semigroup hypothesis.
+
+\section{Excess mass on the left arc}\label{sec:excess}
+
+The root condition for a closed positive three-braid on
+the left arc is a real trace equation. We will count its
+crossings with signs. The net count comes from the two
+endpoints. For the excess we will find a positive density
+of simple crossings of each sign in every interior interval.
+
+\subsection{A real trace equation}
+
+Throughout this section the original generators have equal
+probabilities. Write
+\[
+       p=\frac{\sqrt5-1}{2},\qquad \rho=\frac p2 .
+\]
+
+For \(0\le r\le1\) put
+\[
+ c=\frac{\sqrt{3+r^2}}2,\quad a=\frac{1+r}2,\quad b=\frac{1-r}2,
+ \qquad
+ X(r)=\begin{pmatrix}c&a\\-b&c\end{pmatrix},
+ \quad Y(r)=\begin{pmatrix}c&-b\\a&c\end{pmatrix}.
+\]
+These matrices have determinant one and are holomorphic in
+a complex neighborhood of \([0,1]\). Let
+\(\psi=\arccos c\) and \(t=-\exp(2\ii\psi)\). For \(0<r<1\)
+this change of variables is locally conformal and traces one
+half of \(A_L\). The pair \((X,Y)\) is simultaneously conjugate
+over \(\C\) to \((G_1,G_2^{-1})\) with \(u=e^{\ii\psi}\).
+Indeed the two traces are \(2c\) and the trace of the first
+matrix times the inverse of the second is one for each pair.
+The pair \(X,Y\) has no common complex eigenline. Both are
+elliptic and a common line would give its conjugate as well,
+forcing their product to have eigenvalues on the unit circle,
+whereas \(\tr(XY)=4c^2-1>2\). In an eigenbasis of the first
+matrix its two distinct eigenvalues and the three traces fix
+the diagonal entries of the second matrix, and its determinant
+fixes the product of the off-diagonal entries. This product
+is nonzero, so a diagonal change of basis gives the desired
+conjugacy. The argument also works in a complex neighborhood
+of each interior \(r\).
+
+Represent the two \emph{positive} generators by \(X,Y^{-1}\),
+and denote their independent successive matrices by \(M_j\).
+Use the transfer order
+\[
+           T_N=M_N\cdots M_1,\qquad
+           F_N=\tr T_N-2\cos(N\psi).
+\]
+Reversal preserves the trace. Indeed each letter is conjugate
+to its transpose by the same matrix interchanging the two
+coordinates. By \eqref{eq:burau}, on \(0<r<1\) the Alexander
+zeros correspond exactly, with multiplicity, to the zeros of
+\(F_N\). The determinant on the left of \eqref{eq:burau}
+is \(-e^{\ii N\psi} F_N\) and \(H_3(t)\) is nonzero there.
+
+\subsection{An index for signed crossings}
+
+For a real determinant-one matrix \(T\) set
+\[
+ R(T)e^{\ii\phi(T)}=\frac{\tr T+\ii(T_{21}-T_{12})}{2},
+ \qquad R(T)\ge1 .
+\]
+This is the rotation angle in the polar decomposition, with
+\(R=(s+1/s)/2\) for the top singular value \(s\). Along the
+interval take a continuous lift \(\phi=\phi(T_N)\). Define
+\[
+ \alpha=\arccos\!\left(\frac{\cos(N\psi)}{R(T_N)}\right),
+ \qquad
+ J=\left\lfloor\frac{\phi-\alpha}{2\pi}\right\rfloor+
+   \left\lfloor\frac{\phi+\alpha}{2\pi}\right\rfloor.
+\]
+Then \(J=\phi/\pi+O(1)\), and it changes only at zeros of
+\(F_N\). We use jumps between one-sided limits. We may assume
+\(F_N\) is not identically zero, as holds almost surely for
+all large \(N\). Its zeros are isolated even at the endpoints,
+since \(\cos(N\psi)\) is a polynomial in \(c\). Each jump has
+absolute value bounded by the multiplicity. Indeed, at a
+simultaneous crossing of both floors we have
+\(R=1\), \(T_N=\pm I\), and \(\cos(N\psi)=\pm1\).
+Both terms of \(F_N\) then have derivative zero at an interior
+point, using the determinant condition for the first term.
+
+At a simple zero in the open interval put
+\(b_T=T_{21}-T_{12}\) for \(T=T_N\). We have \(b_T\ne0\),
+since otherwise \(T\) is symmetric with determinant one and
+\(|\tr T|\le2\), forcing \(T=\pm I\). By differentiating
+\(F_N=2R(\cos\phi-\cos\alpha)\), the jump is
+\begin{equation}\label{eq:orientation}
+               -\operatorname{sgn}(F_N' b_T).
+\end{equation}
+This rule is invariant under cyclic permutation. The trace
+is unchanged, and the sign of \(b_T\) is unchanged under
+conjugation by a real determinant-one matrix. Indeed the
+group is connected and \(b_T\) never vanishes on the conjugacy
+class in question.
+
+We calculate the displacement \(\phi(1)-\phi(0)\) using the
+reduced word of Section 6. Up to a constant sign and two
+factors from fixed finite sets, the matrix of the original
+word is a product of \(X,Y\) with letter counts \(n_X,n_Y\).
+The lift for the reversed word has the same displacement
+because conjugating the transpose by the coordinate interchange
+preserves both terms defining the angle. Removing the two
+end factors changes the displacement by \(O(1)\). To see this,
+for a continuous matrix path the angle of its action on any
+fixed vector differs from its polar angle by less than
+\(\pi/2\) after alignment of lifts, since the positive part
+has positive quadratic form. Thus displacements of polar angles
+add up to bounded error for a product of two paths, by applying
+this observation also to the moving vector from the second path.
+
+At \(r=0\) the letters \(X,Y\) are rotations through
+\(-\pi/6,\pi/6\). At \(r=1\) they preserve the first quadrant.
+For each letter the angular displacement of any vector has a
+continuous lift in \((-\pi,\pi)\), because no real vector maps
+to a negative multiple of itself. Composing these lifts on a
+positive vector therefore gives
+\[
+     \phi(1)-\phi(0)=\frac{\pi}{6}(n_X-n_Y)+O(1).
+\]
+The last-departure calculation in Section 6 and the strong law
+give \(n_X/N\to\rho p\) and \(n_Y/N\to\rho(1-p)\) almost
+surely. In particular, if \(Z_N^-\) counts simple negative
+jumps on \((0,1)\), then almost surely
+\begin{equation}\label{eq:net}
+ \#\{r\in(0,1):F_N(r)=0\}
+ \ \ge\ \frac{\rho(2p-1)}6\,N+2 Z_N^-+o(N),
+\end{equation}
+counting multiplicities. The use of one-sided values of \(J\)
+at the endpoints costs only bounded error.
+
+For a concrete negative jump, use the positive word
+\(112211221122112221\), with \(i\) standing for \(\sigma_i\).
+In the original factor order its normalized matrix is
+\(P Y^6P\) for \(P=XY\). Direct multiplication, using
+\(v=r^2=4c^2-3\), gives
+\[
+  F_{18}=-4v-19v^2+6v^3+61v^4+37v^5
+                   -21v^6-27v^7-9v^8-v^9 .
+\]
+Its values at \(0.57,0.58\) lie below \(-0.03\) and above
+\(0.27\), respectively. Its derivative in \(v\) is greater
+than \(27\) between them, by evaluating the positive terms
+at the lower endpoint and the negative ones at the upper.
+Since \(P\) is symmetric of determinant one, the skew part
+of \(P Y^6P\) is the same as that of \(Y^6\), giving
+\(b_T=\sin(6\psi)/\sin\psi>0\). Thus the simple root in
+this interval contributes \(-1\) to the index. A single
+word gives no density bound. The next argument makes
+such reversed crossings survive at a positive density of
+locations in long random words.
+
+\subsection{A criterion for crossings of either sign}
+
+Here is the local result that supplies the extra crossings.
+We state it for real-analytic families of real determinant-one
+matrices. A word acts on column vectors with its first letter
+on the right. Angles of real lines are taken modulo \(\pi\),
+with the counterclockwise orientation.
+
+\begin{proposition}\label{prop:local}
+Take independent letters of a common law on a finite alphabet,
+each with positive probability. Let the letter matrices and a
+real phase \(\psi\) be real analytic near \(r_0\). Suppose that
+at \(r_0\) the generated group preserves no nonempty finite set
+of real lines. Let \(P,C\) be finite words such that \(P(r_0)\)
+is hyperbolic. Denote the attracting and repelling lines of
+\(P(r)\) by \(u(r),s(r)\). Assume that
+\[
+ C(r_0)u(r_0)=s(r_0),\qquad
+    \left.\frac{d}{dr}\big(\arg(Cu)-\arg s\big)\right|_{r_0}
+                        \ne0 ,
+\]
+and write \(\epsilon\) for the sign of this derivative.
+In every open interval about \(r_0\) there is a constant
+\(c_*>0\) such that almost surely, for all sufficiently large
+\(N\), the equation
+\[
+            \tr T_N(r)=2\cos(\ell\psi(r)+\beta)
+\]
+has at least \(c_*N\) distinct simple solutions in the interval
+with sign \(\epsilon\) in \eqref{eq:orientation}, using the
+difference of the two sides as \(F_N\). The result holds
+simultaneously for all \(\beta\in\R\) and
+\(|\ell|\le B N\), for any fixed \(B>0\).
+\end{proposition}
+
+The alignment of the attracting and repelling lines is a
+heteroclinic tangency in the terminology of Bezerra and Duarte
+\cite[Section 7.5]{BD}. They use matchings and tangencies to
+study regularity of the Lyapunov exponent. Here the family
+is given and we need signed crossings of a closed product.
+We begin with \(P^j\) on each side of \(C\). A crossing between
+the two propagated directions will persist as we extend both
+sides in independent blocks. The last block connects the two
+ends. It converts the crossing into an actual solution of the
+trace equation. Throughout we track the size of a vector
+along the word, to distinguish the solutions produced by
+different occurrences of \(C\).
+
+\begin{proof}
+\emph{Estimates for a random block.}
+Let \(\lambda\) be the top exponent at \(r_0\). It is positive
+by Furstenberg's theorem \cite{Furstenberg} since \(P\) is
+hyperbolic and there is no finite invariant set of lines.
+Let \(\gamma>0\) be the logarithm of the spectral radius of
+\(P(r_0)\) divided by its word length. Choose \(K\ge1\) such
+that the letters and their inverses have norm at most \(e^K\)
+on a fixed complex disk of analyticity about \(r_0\). Put
+\[
+    a_*=\min(\lambda,\gamma),\qquad
+    0<\eta,\tau<a_*/(10^5 K).
+\]
+Shrink to a closed disk \(D\) about \(r_0\) inside this disk,
+with real diameter contained in the prescribed interval.
+
+For a product \(H\) of \(m\) independent letters, and also
+for its inverse, we have, on choosing \(D\) small enough,
+\begin{equation}\label{eq:block}
+ \sup_D\|H\|\le e^{(\lambda+\eta)m},\qquad
+ \|H(r)v\|\ge e^{(\lambda-\eta)m},\qquad
+ \|H(r)^{\mathsf T}w\|\ge e^{(\lambda-\eta)m}
+\end{equation}
+with failure probability at most \(C_0e^{-c_0m}\).
+Here \(r\) is any one prescribed real point of \(D\) and
+\(v,w\) are any prescribed real unit vectors. The constants
+are uniform in these choices. Transposition, inversion and
+reversal of the independent letters give the same exponent
+at \(r_0\), since a two-dimensional determinant-one matrix
+and its inverse have the same norm.
+
+For the upper estimate, choose a fixed block length for
+which the expected log norm per letter at \(r_0\) is below
+\(\lambda+\eta/4\). After shrinking \(D\) the expected log
+supremum norm per letter is below \(\lambda+\eta/2\).
+Split into independent blocks and use the exponential bound
+for deviations of bounded sums, absorbing a bounded remainder.
+
+For the lower estimates, for each of the laws in question
+the expected log growth per letter on any starting line is
+at least \(\lambda-\eta/4\) at \(r_0\) for all sufficiently
+large block lengths. Indeed, otherwise a weak limit of
+Cesàro averages of the successive line distributions, with
+possibly varying initial lines, would be stationary with
+mean one-step log growth at most \(\lambda-\eta/4\).
+Every stationary law is atomless, since the atoms of largest
+mass would give a finite invariant set. To see directly
+that its mean log growth is \(\lambda\), average a product
+of \(m\) steps over an independent stationary initial line.
+Outside a projective ball of radius \(h\) about the most
+contracted line, log growth is at least log norm plus
+\(\log\sin h\). On that ball the loss is at most \(2Km\).
+Divide by \(m\), let \(m\) tend to infinity, then let \(h\)
+decrease to zero. The largest mass of such a ball tends to
+zero by compactness and absence of atoms. This proves the
+claim, as stationarity makes the mean growth additive.
+Choose one fixed sufficiently large block, then shrink \(D\)
+so its expected log growth per letter is at least
+\(\lambda-\eta/2\) uniformly for real \(r\in D\) and all
+initial lines. Iterating, the log increments minus their
+conditional expectations are bounded martingale differences.
+The exponential deviation bound gives \eqref{eq:block}.
+
+One consequence needed for the last block is
+\begin{equation}\label{eq:entry}
+          |w^{\mathsf T}H(r)v|\ge
+                         \tfrac12 e^{(\lambda-3\eta)m}
+\end{equation}
+on the same event for large \(m\). Take oriented orthonormal
+bases with first vectors \(v,w\). The first column and first
+row have lengths at least \(L=e^{(\lambda-\eta)m}\), while
+all entries are at most \(U=e^{(\lambda+\eta)m}\) in modulus.
+If the first entry were smaller than \(L^2/(2U)\) in modulus,
+the product of the off-diagonal entries would have modulus
+at least \(3L^2/4\), contradicting determinant one for \(L>2\).
+
+\emph{The two directions at the central word.}
+Fix a large integer \(j\) and \(n_0=j|P|\), where \(|P|\)
+is the word length. Start with \(P^j,C,P^j\) in that order.
+At a later stage the word on each side of \(C\) has length
+\(n\). Let \(L_1\) be the transfer from the initial end to
+just before \(C\), and \(L_2\) the \emph{inverse} transfer
+from the final end to just after \(C\). The full transfer
+between the ends is \(L_2^{-1} C L_1\). At each stage we
+choose fixed real unit vectors \(v_1,v_2\) and a real root
+\(r_*\) of the matching condition
+\[
+       f(r)=\arg(C L_1v_1)-\arg(L_2v_2)=0\pmod\pi .
+\]
+Initially use unit representatives of \(u(r_0),s(r_0)\).
+The root is \(r_0\). The two directions of
+\(P^j v_1,P^{-j}v_2\) converge in \(C^1\) near \(r_0\)
+to \(u,s\), by analytic diagonalization and the strict
+eigenvalue gap. Thus the initial slope \(f'(r_0)\) has
+sign \(\epsilon\) and modulus bounded away from zero for
+large \(j\).
+
+Write \(G=G(n)=\gamma n_0+\lambda(n-n_0)\ge a_*n\).
+We maintain for \(i=1,2\)
+\begin{equation}\label{eq:arms}
+   \sup_D\|L_i\|\le e^{G+\eta n},\qquad
+          \|L_i(r_*)v_i\|\ge e^{G-2\eta n}.
+\end{equation}
+For the initial powers this follows by the same diagonalization,
+shrinking \(D\) and taking \(j\) large. In fact any partial
+segment of the initial repeated word of length \(l\), or
+its inverse, has norm at most \(C_1 e^{(\gamma+\eta)l}\)
+on \(D\), since only a bounded number of letters at the ends
+need be removed.
+
+Extend both sides to \(n'=\lceil(1+\tau)n\rceil\), so the new
+blocks have length \(m=n'-n\) between \(\tau n\) and \(2\tau n\).
+This replaces \(L_i\) by \(L_i H_i\), where, conditional on
+the current word, the two new products are independent, with
+the second taken in inverse order and inverted. Require the
+upper bounds in \eqref{eq:block} and the transpose bounds at
+\(r_*\) against a top right singular vector of \(L_i(r_*)\).
+It follows by testing the transpose of \(L_i H_i\) that
+\[
+     \|(L_i H_i)(r_*)\|\ge
+             \|L_i(r_*)\|e^{(\lambda-\eta)m}.
+\]
+Choose \(v_i'\) maximizing this new norm at \(r_*\).
+All choices can be fixed for each finite word separately.
+The upper bound in \eqref{eq:arms} is immediate at length
+\(n'\). At \(r_*\) the new lower bound has an extra factor
+\(e^{\eta m}\) available to allow for a change of root.
+
+\emph{Persistence of the matching condition.}
+We give the estimates on a shrinking complex disk to control
+the sign as well as the location of the root. Assume \(r_*\)
+is in the concentric half of \(D\), as will follow by
+summation. Put \(p_i=L_i v_i,\ p_i'=L_i H_i v_i'\) in this
+paragraph, where the prime denotes a new vector. Normalize
+each by its own length at \(r_*\). By \eqref{eq:arms} and the
+preceding bounds the normalized vectors have supremum on \(D\)
+at most \(e^{6\eta n}\), also if both vectors on the first
+side are multiplied by \(C\) before normalization. Fixed
+factors are absorbed by taking \(n_0\) large. Cauchy's estimate
+on \(D\) shows that on
+\[
+                    |z-r_*|\le e^{-40\eta n}
+\]
+each normalized vector differs from its value at \(r_*\)
+by \(O(e^{-34\eta n})\). On the other hand,
+\[
+           \det(p_i,p_i')=\det(v_i,H_i v_i')
+\]
+also after the common left multiplication by \(C\). Dividing
+by the two lengths at \(r_*\) gives a determinant of modulus
+at most \(e^{-2G+15\eta n}\) on this disk, by \eqref{eq:block}
+and \eqref{eq:arms}. At the center we can choose the signs
+to align the unit vectors. In the real orthonormal frame
+starting with the old unit direction, the first coordinates
+then stay near one. The difference of the two slopes is
+the determinant divided by the product of these coordinates.
+Taking the analytic arctangent near zero gives angle lifts
+on the disk, with the new matching function \(\widetilde f\)
+satisfying
+\[
+ |\widetilde f-f|\le e^{-2G+20\eta n},\qquad
+ |\widetilde f'-f'|\le e^{-2G+65\eta n},\qquad
+ |f''|\le e^{90\eta n}.
+\]
+The derivative estimates hold on the half disk by Cauchy's
+inequality and boundedness of the angle lifts there.
+
+As long as the slope at the old root stays bounded away
+from zero, the intermediate value theorem and these estimates
+give a unique real matching root \(r_*'\) within
+\(e^{-2G+30\eta n}\) of \(r_*\). Indeed the old function
+has opposite signs at the two ends of that interval and
+dominates its perturbation there, and the new derivative
+keeps one sign. The change of slope between the two roots
+is at most \(e^{-2G+130\eta n}\). The new lengths retain
+at least half of their values at \(r_*\), which proves
+\eqref{eq:arms} using \(e^{\eta m}\ge2\). The bounds for
+the displacements and changes of slope are summable along
+the geometric sequence of lengths, with sums arbitrarily
+small as \(n_0\) increases. This proves the induction,
+including the bound on the slope and the restriction on
+the location of \(r_*\).
+
+\emph{Localization along the word.}
+At each matching root take the real vector trajectory along
+the word with length one just before \(C\), there pointing
+along \(L_1v_1\). A site is a position between successive
+letters, including the two endpoints. The endpoint lengths
+are at most \(C_2 e^{-G+2\eta n}\), by \eqref{eq:arms}
+and the matching condition on the second side. At the next
+stage all newly added sites thus have lengths bounded by
+\[
+       C_2 e^{Km-G(n')+2\eta n'}\le e^{-a_*n/2},
+\]
+using the crude transfer bound from the new endpoints.
+
+We also control changes at every old site. The central unit
+vectors just before \(C\) can be signed to differ by at most
+\(e^{-2G+60\eta n}\), by the determinant estimate without
+\(C\) and the change of root applied to the normalized
+vectors above. The transfer from the center to any old site
+and its derivative have norms on the half of \(D\) at most
+\begin{equation}\label{eq:partial}
+                    e^{G+(3\eta+3\tau K)n}.
+\end{equation}
+Indeed the transfer consists of complete blocks and at most
+one partial block, possibly with \(C\). Use \eqref{eq:block}
+on the complete random blocks, the partial-power estimate
+on the original repeated word, and the crude bound
+\(e^{2K\tau n}\) for a partial random block. The same
+bounds hold in the inverse direction, as the norms of a
+determinant-one matrix and its inverse agree. Cauchy's
+estimate gives the derivative bound with a fixed factor
+absorbed in the exponent. By \eqref{eq:partial} the change
+of vector at each old site has norm at most \(e^{-a_*n/2}\).
+Choose \(n_0\) large so that the sum of these errors over
+all stages is less than \(1/4\). Every site outside the
+initial \(P^j,C,P^j\) then has length less than \(1/4\).
+
+\emph{Closing the product.}
+Suppose a final independent word \(H\) of length
+\(\tau n\le q\le5\tau n\) connects the two ends, so
+\(N=2n+|C|+q\). Starting just before \(C\), the cyclically
+reordered matrix is
+\[
+                       M=L_1 H L_2^{-1} C.
+\]
+We give the calculation that makes the trace equation a
+small perturbation of the matching condition.
+
+For each \(i\) take \(R_i\in\mathrm{SO}(2)\) with first
+column \(v_i\), and write
+\[
+  L_i R_i=Q_i
+   \begin{pmatrix} d_i&d_i u_i\\0&d_i^{-1}\end{pmatrix}
+     =Q_i U_i,\qquad
+  Q_i\in\mathrm{SO}(2),\quad d_i>0
+\]
+on the real interval. These factors extend analytically to
+\(|z-r_*|\le e^{-40\eta n}\). Indeed \(d_i^2=p_i^{\mathsf T}p_i\)
+for \(p_i=L_i v_i\). Relative to its value at \(r_*\) this is
+\(1+O(e^{-34\eta n})\) by the same normalized vector estimate.
+Use its local square root and the column \(p_i/d_i\) followed
+by its quarter-turn to form \(Q_i\). Then
+\(\|Q_i\|\le2\), \(|d_i/d_i(r_*)-1|=O(e^{-34\eta n})\) and
+\(|u_i|\le4e^{3\eta n}\) by the upper bound on \(L_i\).
+Put
+\[
+   h=R_1^{\mathsf T} H R_2,\qquad
+   A=U_1 h U_2^{-1},\qquad D_0=Q_2^{\mathsf T} C Q_1 ,
+   \qquad Q_1^{\mathsf T} M Q_1=A D_0 .
+\]
+In particular
+\[
+     A_{12}=d_1d_2 W,\qquad
+     W=(1,u_1)h(-u_2,1)^{\mathsf T}.
+\]
+Use \eqref{eq:block} and \eqref{eq:entry} on the final word
+at \(r_*\), with the two directions in \(W\) normalized
+and rotated by the \(R_i\). They are determined by the
+interior. Thus except with probability \(C_0e^{-c_0q}\)
+we have
+\[
+         |W(r_*)|\ge\tfrac12 e^{(\lambda-3\eta)q},\qquad
+         \sup_{|z-r_*|\le e^{-40\eta n}}|W(z)|
+                         \le e^{\lambda q+9\eta n}.
+\]
+On \(|z-r_*|\le e^{-60\eta n}\), Cauchy's estimate preserves
+at least half the lower bound. On this smaller disk,
+\[
+ |A_{12}|\ge e^{2G+\lambda q-6\eta n},\qquad
+ \max\{|A_{11}|,|A_{21}|,|A_{22}|\}\le e^{\lambda q+8\eta n}.
+\]
+For example \(A_{11}=(d_1/d_2)(1,u_1)h(1,0)^{\mathsf T}\),
+and \(A_{22}=(d_2/d_1)(0,1)h(-u_2,1)^{\mathsf T}\).
+The ratios of the \(d_i\) are at most \(4e^{3\eta n}\)
+in modulus. Also \(\cos(\ell\psi+\beta)\) is bounded there
+uniformly in both phase parameters, since \(N=O(n)\) and \(\psi\)
+is real on the real interval. We obtain
+\begin{equation}\label{eq:close}
+ \frac{\tr M-2\cos(\ell\psi+\beta)}{A_{12}}
+         =(D_0)_{21}+E,\qquad
+ |E|\le e^{-2G+20\eta n},\qquad
+ |E'|\le e^{-2G+81\eta n},
+\end{equation}
+with the derivative bound on the half disk.
+
+At \(r_*\), \((D_0)_{21}=0\), \(b=(D_0)_{11}\) is bounded
+away from zero, and \((D_0)_{21}'=b f'(r_*)\) by the definition
+of the matching angle. The second derivative of \((D_0)_{21}\)
+is bounded by \(e^{82\eta n}\) on the smaller disk by Cauchy's
+estimate from the disk of radius \(e^{-40\eta n}\).
+The same perturbation argument as before now gives a simple
+real root \(\widehat r\) of the trace equation within
+\(e^{-2G+25\eta n}\) of \(r_*\). At this root we have
+\[
+ \frac{F_N'}{A_{12}}=b f'(r_*)+o(1),\qquad
+ \frac{(AD_0)_{12}}{A_{12}}=1/b+o(1),\qquad
+ \frac{|(AD_0)_{11}|+|(AD_0)_{21}|}{|A_{12}|}
+                             \le e^{-2G+21\eta n},
+\]
+where \(F_N\) includes the phase \(\beta\).
+Indeed \((D_0)_{21}=-E\) at the new root, and the lower
+right entry of \(D_0\) at the old root is \(1/b\).
+By \eqref{eq:orientation} the new crossing has sign
+\(\epsilon\).
+
+\emph{Localization after closing.}
+For the eigenvalue \(\exp(\ii(\ell\psi(\widehat r)+\beta))\),
+the matrix \(AD_0\) has an eigenvector \((1,z)^{\mathsf T}\)
+with \(|z|\le e^{-2G+23\eta n}\) by its first row.
+This eigenline is unique even for a repeated eigenvalue,
+since the upper right entry is nonzero. Transport
+\(Q_1(\widehat r)(1,z)^{\mathsf T}\) from the central site.
+After one circuit the trajectory is multiplied by a scalar
+of modulus one, so lengths are well defined on the cyclic
+word. The new central vector differs from the previous one,
+with sign chosen appropriately, by at most
+\(e^{-2G+68\eta n}\) by Cauchy's estimate on \(Q_1\) and the
+root displacement. Use \eqref{eq:partial} to compare all old
+sites, propagating backward to the left and forward to the
+right. Their vectors differ by at most
+\(e^{-G+(72\eta+3\tau K)n}\). Thus both old endpoints still
+have exponentially small lengths. Even after multiplication
+by \(e^{Kq}\) these lengths are less than \(e^{-a_*n/2}\).
+Every site of the connecting word therefore has small length.
+The maximum of the final trajectory lies in the original
+\(P^j,C,P^j\), since outside it the lengths are less than
+\(1/2\), whereas the central length is at least one.
+
+\emph{A positive density of distinct roots.}
+Embed the sample in a two-sided independent sequence.
+At each site ask for the prescribed initial word centered
+there, with the site directly before \(C\), and for successful
+extension at every stage \(n\mapsto\lceil(1+\tau)n\rceil\),
+without a connecting word. This event has probability
+\(p_*>0\). The initial word has fixed positive probability,
+and conditional on it the failure probabilities at successive
+stages before the first failure sum to at most
+\(\sum_n 2 C_0 e^{-c_0\tau n}<1/2\), where \(n\) ranges over
+the prescribed lengths starting at sufficiently large \(n_0\).
+By the ergodic theorem the sites with this property have
+asymptotic frequency \(p_*\).
+
+For a word of length \(N\), take the largest prescribed \(n\)
+with \(2n+|C|+\tau n\le N\). Then
+\(\tau n\le q=N-2n-|C|\le5\tau n\) for large \(N\), and
+\(n\) is comparable to \(N\). Consider all sites
+\(n\le i\le N-|C|-n\), indexing the first site by zero.
+By subtracting two prefix counts, \(p_*q+o(N)\) of these
+sites have the infinite extension property almost surely.
+For each site the remaining \(q\) letters in cyclic order are
+independent of the interior of length \(2n+|C|\). The event
+of success \emph{up to length \(n\)} followed by failure of
+the connecting estimates has probability at most
+\(C_0e^{-c_0q}\). This step uses conditioning only on the
+finite interior. Summing over sites and \(N\), almost surely
+no such failure occurs for large \(N\). The estimates apply
+simultaneously to all the allowed phase parameters.
+
+For fixed \(\ell,\beta\), the same root coming from different
+sites specifies the same eigenvalue and hence the same
+cyclic trajectory up to scalar. Choose one site of maximal
+length along it. Every construction of this root must have
+that site within the initial \(P^j,C,P^j\). At most
+\(2n_0+|C|+1\) centers are possible. Thus a positive
+multiple of \(N\) distinct roots have the required sign,
+proving the proposition.
+\end{proof}
+
+\subsection{Opposite crossings in every interval}
+
+\begin{proof}[Proof of Theorem~\ref{th:excess}]
+For \(0<r<1\) the product \(P=XY=XX^{\mathsf T}\) is
+positive definite and hyperbolic. It is realized up to sign
+by a positive word in the available letters \(X,Y^{-1}\).
+Indeed \(\tr(XY^{-1})=1\) gives
+\((XY^{-1})^3=-I\), so \((XY^{-1})^2 X=-Y\).
+This also realizes all powers of \(Y\) up to sign. A finite
+invariant set of real lines would be contained in the two
+eigenlines of \(P\). The elliptic \(X\) fixes neither of them
+and cannot exchange them, since \(X^2\) is still elliptic.
+
+Write the attracting and repelling directions of \(P\) as
+\[
+       u=(\cos\xi,\sin\xi)^{\mathsf T},\quad
+       s=(-\sin\xi,\cos\xi)^{\mathsf T},\qquad
+       0<\xi<\pi/4,\qquad \tan(2\xi)=2c.
+\]
+The formula follows from \(P_{11}-P_{22}=r\) and
+\(P_{12}=cr\). In any open subinterval of \(0<r<1\), choose
+\(m\) large enough and an integer \(k\) so that the corresponding
+range of \(\psi\) contains
+\([ (k+1/2)\pi/m,(k+1)\pi/m ]\).
+By the power formula for a matrix of trace \(2\cos\psi\),
+\begin{align*}
+  u^{\mathsf T}Y^m u
+    &=\sin(m\psi)\left(\cot(m\psi)+
+                        \frac{r\sin(2\xi)}{2\sin\psi}\right),\\
+  s^{\mathsf T}Y^m u
+    &=(a\cos^2\xi+b\sin^2\xi)\frac{\sin(m\psi)}{\sin\psi}.
+\end{align*}
+On the interior of this half-period the parenthesis has
+strictly positive derivative in \(r\), since \(\psi\) decreases
+and \(\xi\) increases. It goes from \(-\infty\) to a positive
+value. At its zero the derivative of the angle from \(s\)
+to \(Y^m u\) is
+\[
+        -\frac{(u^{\mathsf T}Y^m u)'}{s^{\mathsf T}Y^m u}<0.
+\]
+For \(X^m=(Y^m)^{\mathsf T}\) the first expression is the
+same, and the second has coefficient
+\(-(b\cos^2\xi+a\sin^2\xi)\) in place of the positive one.
+This gives the positive crossing at the same parameter.
+Signs multiplying whole words do not affect the directions.
+
+Apply Proposition~\ref{prop:local} with \(\ell=N,\ \beta=0\) for
+both choices of \(C\), on a countable base of intervals.
+Almost surely each nondegenerate subinterval of \((0,1)\)
+therefore contains linearly many distinct simple roots
+of each sign. By conjugation this gives the subarc conclusion.
+In particular \(\liminf Z_N^-/N>0\). Doubling \eqref{eq:net}
+to include the conjugate half and using \(r_N/N\to1\) gives
+\[
+     \liminf_N\nu_N(A_L)>
+     \frac{\rho(2p-1)}{3}=\frac{7-3\sqrt5}{12}.
+\]
+Add the right-arc limit \(2/3\) from Theorem~\ref{th:arc}
+for the circle. Finally apply the closed-set upper bound of
+weak convergence to the closed arc and circle. The arc
+endpoints have zero limiting mass by Theorem~\ref{th:main}.
+\end{proof}
+
+\section{The first zero near the midpoint of the left arc}
+\label{sec:nearest}
+
+We prove Theorem~\ref{th:nearest}. Use the local complex
+coordinate \(z\) given by \(t=-e^{2\ii z}\), with \(z=0\)
+at \(t=-1\). The matrices \(X,Y\) of Section~\ref{sec:excess}
+are now holomorphic in \(z\), with
+\[
+    c=\cos z,\quad r=\sqrt{4\cos^2 z-3},\quad
+    a=(1+r)/2,\quad b=(1-r)/2 .
+\]
+Use the branch \(r(0)=1\). At zero they are the two positive
+shears, with \(X(0)\) upper triangular. The traces of all
+normalized words agree with those in the Burau representation
+also at zero by continuation. We write \(p=(\sqrt5-1)/2\)
+as in the theorem.
+
+\subsection{Products with short runs}
+
+A run is a maximal string of identical letters in a word
+in \(X,Y\). Let \(J_0\) interchange the two coordinates.
+As \(Y=J_0 X J_0\), a product with successive run lengths
+\(m_1,\ldots,m_l\) is the product of the following matrices,
+up to coordinate interchanges at its ends:
+\begin{equation}\label{eq:run}
+ H_m=X^m J_0=
+ \begin{pmatrix}
+    a\sin(mz)/\sin z&\cos(mz)\\
+    \cos(mz)&-(\sin z/a)\sin(mz)
+ \end{pmatrix}.
+\end{equation}
+If the first and last letters differ, there is an even number of
+runs and the product is conjugate to \(H_{m_1}\cdots H_{m_l}\).
+Call the lengths \(1\le m\le M\) short. Work on
+\(|z|\le R=\pi/(M+C_0)\), for a sufficiently large
+absolute constant \(C_0\).
+
+For \(R\) sufficiently small, all short-run matrices send
+the closed projective disk
+\[
+                \mathcal D=\{w:|w-5/8|\le7/8\},
+                \qquad w=v_2/v_1 ,
+\]
+into one fixed compact subset of its interior. For bounded
+\(m\) this follows by continuity from the maps
+\(w\mapsto1/(m+w)\) at zero. They send the disk of real
+diameter \([-1/4,3/2]\) to the disk of diameter
+\([1/(m+3/2),1/(m-1/4)]\). For large \(m\), use
+\[
+    \left|\frac{\sin(mz)}{\sin z}\right|
+                        \ge c_0\min(m,M+C_0-m).
+\]
+Indeed \(|\sin w|/|w|\) on \(|w|\le\pi\) is bounded below
+by a positive constant times \(\pi-|w|\), by the simple
+zeros at \(\pm\pi\). The other entries in \eqref{eq:run}
+are bounded, so the images are uniformly close to zero for
+\(m\) and \(C_0\) sufficiently large.
+
+Two consequences will be useful. First, the projective maps
+are strict contractions by a common factor \(0<\theta<1\)
+in the hyperbolic metric of the open disk, by Schwarz--Pick
+and the compact inclusion. A product \(G\) of \(l\) such
+matrices has a fixed line in this disk, with derivative at
+most \(\theta^l\) in modulus. Since \(|\det G|=1\), the
+eigenvalue along this line has modulus at least
+\(\theta^{-l/2}\). Hence
+\begin{equation}\label{eq:tracerun}
+                 |\tr G|\ge\theta^{-l/2}-\theta^{l/2}.
+\end{equation}
+Second, for a vector whose slope is real and in
+\([4/5,5/4]\), the first coordinate after any sequence of
+short runs is nonzero, with the final slope in \(\mathcal D\).
+The same is true from the other end for row vectors, by
+symmetry of \(H_m\). The scalar pairing of a product with
+two such boundary vectors is nonzero, since a zero would
+require a final slope in \([-5/4,-4/5]\). Coordinate
+interchanges at the outer ends do not affect the assertion.
+
+\subsection{The reduced walk and a finite-product estimate}
+
+Let \(\Lambda(z)\) be the top exponent of independent
+\(X,Y\) with respective probabilities \(p,1-p\).
+On a fixed neighborhood of zero,
+\begin{equation}\label{eq:potentialnear}
+             \chi(-e^{2\ii z})=\rho\Lambda(z)
+                                +\tfrac12\log|e^{2\ii z}|.
+\end{equation}
+Indeed, the reduced blocks in Section 6 agree, apart from
+\(o(N)\) terminal blocks, with the start of one independent
+sequence of these letters. Their number divided by \(N\)
+tends to \(\rho=p/2\). At each fixed parameter the end
+factors and changes in the terminal blocks cost \(o(N)\)
+in log norm. Apply the almost sure limit for the independent
+sequence along the random lengths. This gives
+\(\lambda_*=\rho\Lambda\), using the simultaneous conjugacy
+of Section~\ref{sec:excess} off zero and the shear matrices
+themselves at zero. The normalized exponent is continuous
+and positive at \(t=-1\) by Section 7. Thus it gives the
+active term in the maximum near that point, proving
+\eqref{eq:potentialnear}.
+
+Consider also the walk on \(\sigma_1,\sigma_2^{-1}\) with
+these two probabilities, called the reduced walk in this
+section. It generates the braid group. Its quotient word
+has one order-three syllable per step, hence its own span
+rate is one by Theorem~\ref{th:tails}. Denote its limiting
+zero law by \(\nu^{\rm red}\). In the local coordinate \(z\)
+let
+\[
+               \omega=(2\pi)^{-1}\Lap\Lambda .
+\]
+On a fixed neighborhood of zero the pullbacks of \(\nu\)
+and \(\nu^{\rm red}\) are \(\rho\omega\) and \(\omega\),
+respectively. For the latter statement the normalized
+exponent is \(\Lambda\), positive near zero by
+\eqref{eq:potentialnear} and the positivity for the original
+walk, so the endpoint exponents again do not intervene.
+
+For this two-letter law let \(T_j\) be a product of length
+\(j\), and let \(v,w\) be independent real unit vectors,
+independent of the letters, with uniform slopes in
+\([4/5,5/4]\) and positive first coordinates. Set
+\[
+          A_j(z)=\E\log|w^{\mathsf T}T_j(z)v|.
+\]
+On a fixed small complex disk we claim that
+\begin{equation}\label{eq:rapid}
+        A_{2j}(z)-A_j(z)=j\Lambda(z)+O(e^{-c_1 j}).
+\end{equation}
+We give details because an error merely bounded in \(j\)
+would overwhelm the small masses considered here.
+
+At zero the two positive shears generate a group with no
+finite invariant set of lines and with a hyperbolic element.
+The fixed-block proof of \eqref{eq:block} gives, uniformly
+for prescribed complex unit vectors \(v_0\) and complex \(z\)
+near zero,
+\[
+          \Pr\{\|T_j(z)v_0\|< e^{c_2j}\}\le C e^{-c_2j}
+\]
+for some \(c_2>0\). Indeed at zero either the real or the
+imaginary part of \(v_0\) has norm at least \(1/\sqrt2\),
+giving the required lower bound for the expected log growth
+on one fixed block. Extend by continuity and iterate.
+For the distance \(d([x],[y])=|\det(x,y)|/(\|x\|\|y\|)\)
+on complex lines this implies, for small fixed \(\alpha>0\),
+\[
+      \E d(T_j x,T_j y)^\alpha
+                     \le C e^{-c_3j} d(x,y)^\alpha .
+\]
+Indeed outside the two exceptional events the distance ratio
+is at most \(e^{-2c_2j}\), and always at most \(e^{Cj}\).
+Averaging against a stationary law, which exists by compactness,
+shows that the expectation of any uniformly \(\alpha\)-Hölder
+test on the image line approaches its stationary mean
+exponentially fast, uniformly in the starting line and \(z\).
+
+The two tests we need, for unit \(x\), are the mean one-step
+log growth and the function \(\E_w\log|w^{\mathsf T}x|\).
+The former is uniformly Lipschitz. For the latter,
+\(\Pr_w\{|w^{\mathsf T}x|<h\}\le C h\), by using the larger
+real or imaginary part and the bounded angular density.
+Truncating the logarithm at \(\log h\) costs \(O(h)\),
+and the truncated test is \(O(1/h)\)-Lipschitz in projective
+distance, by aligning unit representatives. This gives
+exponent \(1/2\). Summing the expected log increments gives
+\(A_j=j\Lambda+D(z)+O(e^{-c_4 j})\). To identify the linear
+coefficient, the expected log length of \(T_j v\) differs
+from the expected log norm by \(O(1)\), by projecting onto
+a top left singular vector and applying the same small-value
+bound to \(v\). This proves \eqref{eq:rapid}.
+
+The measure \(\omega_j=(2\pi)^{-1}\Lap A_j\) counts the
+expected zeros of the scalar pairing, with multiplicity.
+Indeed its log modulus has a locally bounded positive part
+for each fixed \(j\) and an integrable negative part by the
+estimates just given, so Fubini applies. On a fixed smaller
+disk every sample has at most \(Cj\) zeros by Jensen's formula.
+The modulus is at most \(e^{Cj}\) on the larger disk and is
+bounded below by a positive constant at zero by positivity
+of both boundary vectors and the shears.
+
+\subsection{The contribution of a long run}
+
+Define a random variable
+\[
+  V=\cfrac1{L_1+\cfrac1{L_2+\cfrac1{L_3+\cdots}}}
+\]
+with independent positive integer run lengths. Odd \(L_i\)
+have probabilities \(\Pr(L_i=l)=p(1-p)^{l-1}\), and even
+\(L_i\) have probabilities \((1-p)p^{l-1}\). Let \(S=V+V'\)
+for an independent copy \(V'\). These laws have no atoms.
+Indeed the infinite continued fraction determines its digits,
+and any prescribed digit sequence has probability zero.
+Put
+\begin{equation}\label{eq:profile}
+ \mathcal P(x)=2\rho(1-p)^2 p^{-x}
+               \sum_{k\in\Z}p^k\,\Pr\{k+S>x\}.
+\end{equation}
+The sum is locally uniformly convergent since \(0<S<2\).
+Thus \(\mathcal P\) is continuous, positive and of period one.
+
+Fix a bounded real \(x\), let \(M\) tend to infinity through
+integers, and put \(D_x=\{|z|<\pi/(M+x)\}\). We claim
+\begin{equation}\label{eq:disk}
+        \lim_{M\to\infty}p^{-M}\omega(D_x)
+           =2(1-p)^2\sum_{k\in\Z}p^k\Pr\{k+S>x\}.
+\end{equation}
+Choose \(j=\lceil C_5 M\rceil\) with \(C_5>2\) sufficiently
+large. For \(l=j,2j\) consider \(\omega_l(D_x)\).
+By the short-run disk criterion, there are no such zeros
+unless a run has length at least \(M-C_6\) for a fixed
+integer \(C_6\), taken larger than \(|x|+C_0+4\).
+Apart from an event of probability \(o(p^M)\), any such
+word has exactly one long run \(X^m\), where
+\[
+        M-C_6\le m\le M+\sqrt M,
+\]
+and all other runs have length at most \(\sqrt M\).
+Indeed a long \(Y\)-run, an even longer \(X\)-run, and two
+disjoint runs of lengths at least \(M-C_6,\sqrt M\) have
+total probability at most
+\[
+  C l(1-p)^{M-C_6}+C l p^{M+\sqrt M}
+                              +C l^2 p^{M-C_6+\lfloor\sqrt M\rfloor}.
+\]
+The \(O(l)\) bound on the number of zeros makes their
+total contribution \(o(l p^M)\).
+
+For the remaining words write the matrix coefficient with
+the single long factor \(H_m\) in the middle. Divide out
+the nonvanishing first coordinates of the two surrounding
+vectors. The resulting function is
+\begin{equation}\label{eq:single}
+ a\frac{\sin(mz)}{\sin z}
+       +(\alpha(z)+\beta(z))\cos(mz)
+       -\alpha(z)\beta(z)\frac{\sin z}{a}\sin(mz),
+\end{equation}
+where the incoming column and outgoing row have slopes
+\(\beta(z),\alpha(z)\). They are bounded and holomorphic
+on a disk of radius at least \(c/\sqrt M\) by the short-run
+criterion. On \(|mz|\le3\pi/2\) their values differ from
+those at zero by \(O(M^{-1/2})\). In the variable \(w=mz\),
+\eqref{eq:single} divided by \(m\) is
+\(\sin(w)/w+O(1/m)\) there. Rouché's theorem gives exactly
+two zeros, one near each of \(\pm\pi\). Both are real by
+conjugation symmetry, opposite by evenness, and simple.
+Substituting \(z=\pi/(m+\zeta)\) for bounded \(\zeta\)
+in \eqref{eq:single} gives
+\[
+                 \zeta-\alpha(0)-\beta(0)+o(1),
+\]
+locally uniformly also for complex \(\zeta\), so the positive
+zero is \(\pi/(m+\alpha(0)+\beta(0)+o(1))\).
+
+For \(m=M+k\) with \(k\) fixed, a specified interior run
+has probability \((1-p)^2p^m\), since its neighbors are
+both \(Y\). Conditional on this event the two surrounding
+words are independent. At zero the successive projective
+maps from \eqref{eq:run} are \(w\mapsto1/(l+w)\).
+Reading outwards from the long run on each side gives
+alternating \(Y,X\) runs, with the geometric laws in the
+definition of \(V\). Hence whenever both surrounding
+lengths tend to infinity, \(\alpha(0),\beta(0)\) tend
+jointly in law to independent copies of \(V\). For example,
+couple each side to an infinite word. The innermost complete
+digits stabilize and the effect of the outer boundary
+condition tends to zero by continued fraction convergence.
+The probability of another run longer than \(\sqrt M\)
+tends to zero under this conditioning.
+
+For each fixed \(k\) there are \(l-m-1\) possible interior
+locations, apart from which the two end locations contribute
+\(O(p^m)\) on the good event. Locations within \(\sqrt M\)
+of the ends cost \(O(\sqrt M\, p^m)\). At all remaining
+locations the conditional probability of the two zeros lying
+in \(D_x\) tends uniformly to \(\Pr\{k+S>x\}\), by the
+joint limit and absence of atoms. Thus the contribution for
+this \(k\) equals
+\[
+       2(l-m-1)(1-p)^2 p^m \Pr\{k+S>x\}+o(l p^M).
+\]
+The sum for \(k>K\) is \(O(l p^{M+K})\) on the good event
+because there are at most two zeros. Subtract the formulas
+for \(2j\) and \(j\) and divide by \(j p^M\). The difference
+of the location counts is exactly \(j\). This gives the
+right side of \eqref{eq:disk} for
+\((\omega_{2j}(D_x)-\omega_j(D_x))/(j p^M)\).
+
+For clarity, the passage to \(\omega\) uses smooth tests.
+For fixed \(h>0\) choose a radial function between zero and
+one equal to one on \(D_{x+h}\) and zero outside \(D_x\).
+Its Laplacian has \(L^1\) norm \(O_h(M^2)\) by rescaling
+a fixed cutoff across the annulus of width comparable to
+\(M^{-2}\). Thus \eqref{eq:rapid} gives error \(o(p^M)\)
+on this test for \(\omega-(\omega_{2j}-\omega_j)/j\),
+on taking \(C_5\) large enough. Bound the two positive
+measures \(\omega_{2j},\omega_j\) separately between the
+two disks, using opposite endpoints for subtraction.
+The resulting error after scaling is bounded by a constant
+times the difference of the series at \(x+h,x\), up to
+\(o(1)\). The same argument with \(x,x-h\) bounds the
+other side. Letting \(h\) tend to zero proves \eqref{eq:disk}.
+Monotonicity and continuity give uniform convergence for
+\(x\) in a compact interval.
+
+The profile is nonconstant. Write \(b_0=-\log p\).
+Periodizing \(e^{b_0 y}\Pr\{S>y\}\) gives \(\mathcal P\)
+up to the positive prefactor. Its Fourier coefficient at
+integer \(n\) is, up to that factor,
+\[
+       \frac{\E e^{(b_0-2\pi\ii n)S}}{b_0-2\pi\ii n}
+       =\frac{(\E e^{(b_0-2\pi\ii n)V})^2}{b_0-2\pi\ii n}.
+\]
+If all nonconstant coefficients vanished, the law of \(V\)
+weighted by \(e^{b_0 V}\) would be a constant multiple of
+Lebesgue measure on \([0,1]\). This contradicts
+\(\Pr\{V<1/m\}=(1-p)^{m-1}\). Finally
+\(|t+1|=2|\sin z|=2|z|(1+O(|z|^2))\), which changes the
+argument \(M+x\) by \(o(1)\). Equation~\eqref{eq:disk}
+gives the full disk formula of the theorem.
+
+\subsection{The mass lying exactly on the arc}
+
+We next realize the same leading term by actual roots on
+the circle for the reduced walk. This step matters since
+the plane support also approaches the arc from both sides.
+Fix a finite list of offsets \(k\), put \(m=M+k\), and
+mark a maximal cyclic run \(X^m\) in the reduced walk of
+length \(N\). At each specified location this event has
+probability \((1-p)^2p^m\) for large \(N\). Work conditionally
+on this event, so the two neighboring letters are \(Y\).
+Take \(n_0=\lceil\sqrt m\rceil\) letters on each side and
+use the matching construction of Proposition~\ref{prop:local},
+now with these random initial words in place of \(P^j\).
+
+We justify this change. Denote the forward transfers on
+the two sides by \(U,V_0\) in chronological order, so the
+two arms are \(L_1=U,\ L_2=V_0^{-1}\), and put
+\(v=(1,1)^{\mathsf T}/\sqrt2\). Take \(v_1=v\) and \(v_2\)
+its counterclockwise quarter-turn. Then \(L_2v_2\) is the
+quarter-turn of \(V_0^{\mathsf T}v\). Thus the matching
+equation is exactly
+\[
+                      v^{\mathsf T}V_0 X^m U v=0.
+\]
+Use the coordinate \(\zeta=\pi/z-m\) on a bounded disk in
+the \(\zeta\)-plane, say \(|\zeta|\le10\). Since the adjacent
+letters are \(Y\), write \(Uv\) in the direction
+\((\beta,1)^{\mathsf T}\) and \(v^{\mathsf T}V_0\) in the
+direction \((1,\alpha)\). The normalized equation is
+\eqref{eq:single}, hence equals
+\(\zeta-\alpha(0)-\beta(0)+o(1)=0\), where the arguments
+zero in the slopes refer to \(z=0\). The convergence is
+uniform with one derivative on \(|\zeta|\le5\), by Cauchy's
+estimate. The core matrix and its inverse are uniformly
+bounded in this coordinate. Consequently the real matching
+root has angular slope bounded away from zero. This follows
+also by dividing the scalar pairing by the two vector
+lengths to obtain the sine of the matching angle, up to
+sign. The additional normalization factors at the root
+are bounded above and away from zero.
+
+For the growth bounds take \(\lambda\) at \(z=0\) for the
+reduced walk and \(G(n)=\lambda n\). With conditional
+probability \(1-o(1)\) both initial arms satisfy
+\eqref{eq:arms} and the needed bounds for partial products.
+Here are details ensuring uniformity in \(m\). The full arms
+at zero satisfy \eqref{eq:block}, with prescribed directions,
+and the upper bound on a fixed disk about zero, with the
+tolerance there reduced to \(\eta/2\). Conditioning on the
+two specified adjacent letters costs a bounded factor in
+failure probability. At \(|z|=O(1/m)\), each letter differs
+entrywise from its value at zero by \(O(m^{-2})\).
+At zero the two positive coordinates along any product of
+at most \(n_0\) shears starting at \(v\) have ratio and
+reciprocal at most \(n_0+1\). Positivity therefore bounds
+the relative error in each coordinate throughout by
+\[
+                (1+C(n_0+1)/m^2)^{n_0}-1=O(1/m).
+\]
+Indeed the old relative error does not increase under a
+positive shear, and the entrywise perturbation adds at most
+\(C(n_0+1)/m^2\) times one plus that error. This applies
+also to transposes and hence to the second direction.
+Similarly the absolute values of the entries of each
+partial product are at most a constant times the norm of
+the full product at zero, by replacing the letters by their entrywise absolute values
+before testing on \(v\). The resulting nonnegative product
+obeys the same perturbation bound and dominates the
+absolute values of the original entries. At zero the full
+product dominates any partial one entrywise. Inversion
+preserves the norm. These estimates give the initial lower
+bound at the matching root and the partial-product estimate
+on the fixed \(\zeta\)-disk.
+
+All subsequent steps of Proposition~\ref{prop:local} apply
+with the same constants. The upper block estimates hold on
+this disk by inclusion in a fixed \(z\)-disk. The phase
+\(\ell\pi/(m+\zeta)\), with \(\ell\) the exponent sum of the
+reduced walk, has derivative \(O(N)\) there. The closing
+calculation therefore applies uniformly. The construction
+succeeds with conditional probability \(1-o(1)\) as \(m\)
+increases, uniformly for sufficiently large \(N\) depending
+on \(m\), by summing the exponential failure probabilities
+from \(n_0\) on. Its change in \(\zeta\) is \(o(1)\).
+For each cyclic location we use two equal arms and put the
+connecting word opposite that location. Only the expected
+number of successes is needed, so we can use all \(N\)
+locations.
+
+Discard marks within cyclic distance \(3M\) of any other
+mark in the fixed list. The conditional probability of this
+loss is \(O(Mp^{M-O(1)})\), by maximality of the marked
+runs and independence of their disjoint interiors. All
+surviving windows of length \(m+2n_0\) are disjoint. Thus
+the eigenvector maximum argument gives distinct roots.
+For any fixed \(h>0\), keep the marks satisfying
+\(k+\alpha(0)+\beta(0)>x+h\). Each successful such mark
+gives a root in \(D_x\) on the positive real \(z\)-axis
+and a conjugate partner on the negative side.
+The conditional limiting law of the sum of slopes is \(S\),
+as before.
+
+Take expectations and then let \(N\to\infty\) for each \(M\).
+The expected number of roots in a fixed closed arc divided
+by \(N\) has limit superior at most its \(\nu^{\rm red}\)-mass,
+by weak convergence, the span rate one and bounded convergence
+for the upper bound. Indeed the spans divided by \(N\) are
+uniformly bounded. No endpoint has positive limiting mass.
+Since the local pullback of \(\nu^{\rm red}\) is \(\omega\),
+we obtain
+\[
+ \liminf_{M\to\infty}p^{-M}\omega(D_x\cap\R)
+          \ge 2(1-p)^2\sum_{k\ {\rm in\ the\ list}}
+                              p^k\Pr\{k+S>x+h\}.
+\]
+Enlarge the list and let \(h\downarrow0\). The full disk
+upper bound \eqref{eq:disk} agrees with this expression
+in the limit. As before the convergence is uniform for
+bounded \(x\) by monotonicity. Returning to \(t\) proves
+the asserted arc formula.
+
+\subsection{The longest run before and after cyclic reduction}
+
+For the original positive walk put \(b_0=|\log p|\).
+Write the order-three syllables of its reduced word as \(X\)
+for \(y^{-1}\) and \(Y\) for \(y\). Let \(L_N\) be the
+length of a longest run of such signs before cyclic reduction.
+Almost surely
+\begin{equation}\label{eq:long}
+             L_N\le(\log N)/b_0+O(\log\log N).
+\end{equation}
+To see this, at the first time a specified run length \(m\)
+is reached before time \(J\), the chance that all current
+signs survive forever is bounded below by a fixed positive
+number. Indeed the next step may append a sign and the walk
+then never return to the old level, as in Section 6. In that
+event the run occurs among the first \(J\) signs of the
+permanent independent word. A union bound gives
+\[
+             \Pr\{\max_{N\le J}L_N\ge m\}\le C Jp^m .
+\]
+Take dyadic \(J\), \(m=\lceil(\log J+3\log\log J)/b_0\rceil\)
+and apply Borel--Cantelli. The same union bound for the
+permanent word shows that its first \(O(\log N)\) signs have
+longest run \(O(\log\log N)\) almost surely.
+
+Cyclic reduction cancels only \(O(\log N)\) pairs of syllables
+almost surely. Indeed if \(l\) pairs of order-three syllables
+cancel, the first \(l\) signs must match, in reverse and
+with opposite signs, the last \(l\). The same positive
+conditional probability of preserving all current signs
+bounds the probability of this event by
+\(CN[2p(1-p)]^l\), after summing over the at most \(N\)
+possible lengths. The matched sets of indices are disjoint.
+Take \(l=\lceil C'\log N\rceil\) with \(C'\) large. There
+can then be at most one additional fusion of like syllables.
+The exposed initial signs belong to the permanent prefix
+for large \(N\), since \(\min_{j\ge N}R_j\sim\rho N\).
+In a run straddling the join, the contribution from this
+initial side is \(O(\log\log N)\), by the permanent word
+bound, allowing a further run of length \(O(\log N)\) in
+the prefix under consideration by \eqref{eq:long}. The final
+side contributes at most \(L_N\). Hence \eqref{eq:long}
+also holds for the cyclic longest run.
+
+By \eqref{eq:changes} there are at least \(cN\) changes of
+letter for some \(c>0\) eventually, even after these deletions.
+Rotate the cyclically reduced word to start at a change,
+so it consists of blocks \(y^{\pm1}a\) and its first and
+last signs differ. The normalized matrix is conjugate up
+to sign to a product as in \eqref{eq:run}. For large \(N\) choose an integer
+\(M=(\log N)/b_0+O(\log\log N)\) bounding all cyclic run
+lengths from above. On \(|z|\le\pi/(M+C_0)\) the modulus
+of the trace grows at least exponentially in \(N\) by
+\eqref{eq:tracerun}, while
+\(2|\cos(Nz)|\le2e^{N|z|}=e^{o(N)}\). Thus there is no
+Alexander zero in this disk of parameters. Since
+\(|t+1|=2|z|(1+O(|z|^2))\), this proves
+\begin{equation}\label{eq:lowerdistance}
+            \frac{2\pi}{d_N}\le\frac{\log N}{b_0}
+                                +O(\log\log N)
+               \qquad\text{almost surely}.
+\end{equation}
+
+\subsection{Creating a zero by one long run}
+
+We now construct a core of length \(O(m)\) with probability
+\(p^m e^{-o(m)}\) or greater, giving a zero at a real parameter
+\(z=(\pi+o(1))/m\). We need uniformity as \(m\) grows with the sample size.
+
+\emph{A positive word realizing \(X^m\).}
+There are constants \(c_2,C_2>0\) and lengths \(h_m\le C_2 m\)
+such that a random positive word of length \(h_m\) projects to
+\(\sigma_1^m\) in the modular group with probability at least
+\(c_2 p^m/m\). In fact the permanent word begins with \(m\)
+letters \(X\) with probability \(p^m\). Just before the last
+departure from level \(m\) all these signs are present.
+By the exponential point bound used in \eqref{eq:changes},
+\[
+        \Pr\{\exists k\ge C_3m:R_k\le m\}
+                   \le C_4\,2^m e^{-c_3 C_3m}.
+\]
+Here there are \(O(2^m)\) reduced projections under consideration.
+Choose \(C_3\) so that this is \(o(p^m)\). For some fixed
+time at most \(C_3m\) and some choice of the two end factors
+the required word thus occurs with probability at least a
+constant times \(p^m/m\). Prepend and append bounded positive
+words to remove those factors. This costs a fixed probability,
+as the end factors are powers of the order-two element.
+This proves the assertion. The same probability holds in
+transfer order, by reversing independent letters. The matrix
+of every such core is \(\pm X^m\).
+
+\emph{A uniformly transverse crossing.}
+Use \(P=XY\) as in the proof of Theorem~\ref{th:excess},
+represented up to sign by a fixed positive word. For small
+positive \(z\) put
+\(h(z)=r\sin(2\xi)/(2\sin z)\). It is asymptotic to
+\(c_5/z\) with \(c_5>0\). The function
+\[
+          u^{\mathsf T}X^m u=\cos(mz)+h(z)\sin(mz)
+\]
+has a zero \(z_m\) with \(\pi/2<mz_m<\pi\) and
+\(\pi-mz_m\asymp1/m\), by the cotangent equation.
+At this zero its derivative is
+\[
+          -m/\sin(mz_m)+h'(z_m)\sin(mz_m),
+\]
+negative and of order \(m^2\) in magnitude. Moreover
+\(s^{\mathsf T}X^m u\to-\tan\xi(0)\ne0\) by the formulas
+in Section~\ref{sec:excess}. Thus the crossing is simple
+with angular slope of magnitude comparable to \(m^2\).
+
+Use \(\zeta=\pi/z-m\) once more. At \(z_m\) this variable
+is bounded, and \(dz/d\zeta\) has magnitude comparable to
+\(m^{-2}\). On a disk of fixed radius centered at this
+value of \(\zeta\), both \(X^m\) and its inverse have uniformly
+bounded norm, by \eqref{eq:run}. The angular crossing slope
+in \(\zeta\) is uniformly bounded away from zero. We may
+therefore take an initial buffer length \(n_0\) large and
+\emph{fixed independently of \(m\)}. Indeed choose the
+block estimates \eqref{eq:block} at \(z=0\) for the original
+walk, where its generators are unipotents with distinct
+fixed lines and the buffer is hyperbolic. The disks in
+\(\zeta\) map into this fixed neighborhood for all large
+\(m\). The powers of the buffer have uniform spectral gap
+and log spectral radius per letter tending to the value
+at zero. Their directions converge with one derivative
+uniformly on the chosen disks. Use the attracting and
+repelling lines at \(z_m\) as initial boundary conditions.
+All estimates of Proposition~\ref{prop:local} then hold
+with uniform constants. As before, the positions inside
+the core need not be controlled, since they are already
+allowed locations of the maximum. All transfers to sites
+outside it use either the entire core or none of it.
+The phase \(N\pi/(m+\zeta)\) has derivative \(O(N)\), and
+at closure we take \(n\) comparable to \(N\). We only
+need the resulting zero location
+\[
+                         z=\frac{\pi}{m+O(1)} .
+\]
+
+\emph{Upper bound for the nearest distance.}
+Take \(m=\lfloor(\log N-5\log\log N)/b_0\rfloor\).
+Use the final arm length \(n\) prescribed in the proof of
+Proposition~\ref{prop:local}, with \(|C|=h_m\).
+First test centers only up to the first prescribed length
+\(n'\ge C_7\log N\), with \(C_7\) fixed and large.
+In the interval \(n\le i\le N-h_m-n\) we can choose at
+least \(c_7 N/\log N\) centers whose tested interiors are
+disjoint, by spacing them more than \(2n'+h_m\) apart.
+Each test succeeds independently with probability at least
+\(c_8 p^m/m\), using the fixed buffer probability and the
+summable extension failure bounds. The probability that
+all fail is at most \(\exp(-c_9(\log N)^3)\), summable
+in \(N\). For any of these centers, the probability of a
+first extension failure after success through \(n'\) is at
+most \(C_8 e^{-c_{10}\tau n'}\), by summing the conditional
+block bounds. The connecting estimate fails after a successful
+interior with exponentially small probability in \(N\).
+Taking \(C_7\) large, these bounds remain summable after
+a union bound over the centers. Thus almost surely for all
+large \(N\) there is a unit-circle zero at distance
+\(2\pi/(m+O(1))\) from \(-1\). Combining this with
+\eqref{eq:lowerdistance} completes the proof of
+Theorem~\ref{th:nearest}.
+
+\subsection{The extreme point process}
+
+The same function \(\mathcal P\) describes the fluctuations
+of the first zero. Put \(M=\lfloor(\log N)/b_0\rfloor\).
+For every zero \(t\) near \(-1\), use the coordinate
+\[
+                  x_N(t)=2\pi/|t+1|-M .
+\]
+Take any convention in the exceptional cases where
+\(\Delta_N\) vanishes identically or at \(-1\), almost
+surely absent eventually by the preceding proof.
+
+\begin{theorem}\label{th:poisson}
+Along any subsequence with \(N p^M\to A\), the points
+\(x_N(t)\) from the lower half of the unit circle converge
+in distribution to a Poisson process on \(\R\) of intensity
+\[
+          A\rho(1-p)^2\sum_{k\in\Z}p^k\,\operatorname{Law}(k+S).
+\]
+For every fixed \(x\), with probability tending to one
+all roots with \(x_N(t)>x\) are simple and on the circle.
+Those on the upper half are the reflected copies. In particular
+\[
+  \Pr\{2\pi/d_N-M\le x\}
+      \ \longrightarrow\
+             \exp\!\left(-\tfrac12 A p^x\mathcal P(x)\right).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Rare runs in the permanent word.}
+Fix a large integer \(J\) and mark runs \(X^{M+k}\) with
+\(k\ge-J\). First work in a deterministic prefix of length
+\(\lfloor\rho N\rfloor\) of the permanent independent word.
+For bounded \(k\) the counts of maximal marked runs converge
+jointly to independent Poisson variables of means
+\(A\rho(1-p)^2p^k\). The same holds after subdividing
+each type by a fixed number of neighboring letters, with
+the means multiplied by the respective conditional
+probabilities. Indeed consider any joint factorial moment
+of fixed order \(h\). Disjoint pattern windows give the
+product of the limiting means by independence. At most
+\(O_h(N^{h-1}M)\) tuples have overlapping windows. In a
+compatible tuple distinct maximal runs use disjoint sets
+of \(X\) positions, so its probability is at most
+\(p^{h(M-J)}\). Thus overlapping windows contribute \(o(1)\),
+which proves the claims by factorial moments. End runs have
+vanishing probability. A similar pair bound, replacing \(M\)
+by \(N^{1/3}\) in the count of close pairs, gives separation
+of marked runs by more than \(N^{1/3}\) letters with
+probability tending to one. Runs \(X^{M+k}\) with \(k>B\)
+occur with probability \(O(p^B)\), and runs of \(Y\) of
+length at least \(M-J\) with probability \(o(1)\).
+
+Attach to each marked run the two continued fractions from
+its neighboring runs. They give independent limiting marks
+with the law of \(V\) on each side. Indeed first retain a
+fixed number of adjacent runs with a fixed upper cutoff on
+their lengths. These are finite-letter types as above.
+The cutoff may then be removed by the geometric tails and
+the bounded expected number of marks. Increasing the number
+of digits gives the claimed law by uniform contraction
+of the continued fractions.
+
+\emph{Changing to the cyclic word.}
+For any fixed small \(\varepsilon>0\), with probability
+tending to one both \(R_N\) and \(\min_{j\ge N}R_j\)
+lie in \(\rho N\pm\varepsilon N\).
+The first \(\lfloor(\rho-2\varepsilon)N\rfloor\) signs
+thus agree with the permanent word. A marked run in the
+remaining band up to \((\rho+\varepsilon)N\) has probability
+\(O_J(\varepsilon)+o(1)\) for either word. For the actual
+word use the positive conditional probability of keeping
+all present signs, then sum over possible starting positions
+in the deterministic band enlarged by \(O(M)\).
+This argument covers fixed neighboring letters as well.
+
+Cyclic reduction discards only \(O(\log N)\) inverse pairs
+with high probability. Reversal of the positive generator
+word preserves its law and reverses the sign list, since
+the reversal anti-automorphism fixes \(a\) and sends \(y\)
+to \(aya\) in the quotient. Hence the two end regions of
+length \(C\log N\) have longest runs below \((M-J)/3\)
+with probability tending to one, by the permanent word
+comparison and \(O((\log N)p^{(M-J)/3})=o(1)\). Take \(C\)
+large enough to cover the deletions and an additional
+\(2M\) signs on either side. No new marked run can be made
+at the join, including the possible one fusion. A marked
+run within \(N^{1/3}\) letters of the first end has vanishing
+probability. At the final end use the band estimate and
+let \(\varepsilon\) decrease to zero. This transfers the
+marked limits and separation to the cyclic sign list.
+
+\emph{From marks to roots.}
+Choose \(J\) with \(J>C_0+3+|x|\).
+The unmarked runs satisfy the disk criterion on
+\(|z|\le\pi/(M-J+C_0)\). First restrict to a bounded number
+of marked runs with \(k\le B\), at arbitrarily small
+probability cost by the preceding bounds. In their absence
+there are no zeros in the disk by \eqref{eq:tracerun} and
+the linear number of runs. Otherwise the cyclic product
+is, up to conjugacy and sign,
+\[
+              H_{m_1}G_1\cdots H_{m_h}G_h,
+        \qquad m_i=M+k_i ,
+\]
+where each gap \(G_i\) contains \(l_i\ge c N^{1/3}/M\)
+short runs and \(\sum l_i\ge c'N\) with probability tending
+to one. For a gap \(G\), write \(u=G_{21}/G_{11}\),
+\(v=G_{12}/G_{11}\). The projective contraction at input
+zero and boundedness of its image in \(\mathcal D\) give
+\[
+ \frac{G}{G_{11}}
+  =\binom1u(1,v)+\frac{\det G}{G_{11}^2}E_{22},
+              \qquad |G_{11}|^{-2}\le C\theta^{l}.
+\]
+Here \(E_{22}\) has only its lower right entry nonzero,
+equal to one. Both \(u,v\) are bounded, using transposition
+for \(v\).
+
+Divide the trace equation by the product of the \(G_{i,11}\).
+Its left side minus its right side, up to a sign, becomes
+\[
+              \prod_{i=1}^h (1,v_{i-1})H_{m_i}
+                                      \binom1{u_i}+o(1)
+\]
+with cyclic indices, uniformly on the stated disk.
+Indeed the marked factors have norms \(O_B(M)\), each
+rank-one error is exponentially small in \(N^{1/3}/M\),
+and the divided cosine is \(O(\exp(CN/M-c''N))\).
+
+In the slightly smaller region
+\(|z|\le\pi/(M+x+o(1))\), every factor has modulus at
+least one outside fixed multiples of \(M^{-2}\) around
+\(\pm\pi/M\). This follows from \eqref{eq:run}, since
+\(|\sin w|\ge c\operatorname{dist}(w,\{0,\pi,-\pi\})\)
+for \(|w|\le3\pi/2\) and the two ratios are bounded.
+Near \(+\pi/M\) use \(\zeta=\pi/z-M\). Uniformly on
+bounded sets with \(\Real\zeta\ge x-1\) each scalar factor
+is
+\[
+                \zeta-k_i-v_{i-1}(0)-u_i(0)+o_{\Pr}(1).
+\]
+Here \(o_{\Pr}(1)\) tends to zero in probability.
+Indeed keep finitely many neighboring runs of bounded
+length on each side, use continuity at zero there and
+bound the effect of the rest by the uniform contraction.
+Then remove these cutoffs as in the marking argument.
+The two values at zero are precisely the neighboring
+continued fractions. Evenness gives the negative
+neighborhood.
+
+The limiting marks are atomless and independent. With
+arbitrarily high probability the finitely many marked
+values are separated from each other and from \(x\) by
+a small fixed tolerance. Rouché's theorem on disjoint
+disks about the real marked values gives one simple root
+per mark above threshold and no others there, using the
+uniform product estimate on the complement of the disks.
+The roots are real in \(z\) by conjugation symmetry.
+In these neighborhoods \(x_N(t)=\Real\zeta+o(1)\) on
+the positive side, and similarly on the negative side.
+Let the tolerance decrease to zero and remove the bounds
+on the number and sizes of the marked runs. This proves
+the convergence above every fixed threshold and the
+absence of extra roots there. The last formula is the
+probability of no point above \(x\), by \eqref{eq:profile}.
+\end{proof}
+
+\section{Walks with finite first moment}
+
+Let \(|g|\) be the shortest word length in the signed standard
+generators. The degree, limit, arc and critical-tail theorems
+require only integrability of this length.
+
+\begin{corollary}\label{cor:integrable}
+Theorems~\ref{th:main}, \ref{th:arc}, \ref{th:tails} and
+\ref{th:micro} hold if finite support is replaced by
+\(\E|X_1|<\infty\) and the support still generates the braid
+group, apart from the exponential failure bound in
+Theorem~\ref{th:arc}. The sufficiency and almost sure results
+of Theorem~\ref{th:spatial} hold under this first moment
+assumption. Its necessity result holds if \(\E|X_1|^2<\infty\).
+\end{corollary}
+
+\begin{proof}
+Choose a finite subset of the support generating the group by
+expressing the standard generators in terms of support elements
+and their inverses. The proof of Lemma~\ref{lem:escape} uses
+this subset and its minimum positive probability. The algebraic
+estimate \cite[Theorem 1.3]{BB} allows infinitely supported
+laws. In Theorem~\ref{th:det} intersect each exceptional event
+with
+\[
+              \sum_{i=1}^k|X_i|\le Lk,\qquad L>\E|X_1|.
+\]
+There are only finitely many possible prefix braids satisfying
+this bound. All coefficient and exponent estimates hold for
+these rows with constants depending on \(L\). Apply the
+algebraic bound without conditioning on the length event.
+The same exponential estimate holds for the intersection.
+With \(k=\lceil C_0\log N\rceil\) the length bound holds
+eventually almost surely by the strong law. Thus
+Corollary~\ref{cor:det} still holds, including at the valuations.
+
+For the full product replace a deterministic coefficient bound
+\(e^{CN}\) by \(\exp(C\sum_{i\le N}|X_i|)\), which suffices
+both in expectation and pathwise for Jensen's formula.
+The logarithms of the step norms and inverse norms on every
+compact subset of \(\Cstar\) are bounded by \(C|X_i|\). This
+also gives the integrability in the subadditive and positivity
+theorems. For positive braids choose positive representatives,
+which have length \(e(X_i)=|X_i|\). The fixed block vanishing
+at zero still has positive probability, and the positive part
+of the log norm near zero has an integrable majorant.
+
+In Lemma~\ref{lem:deriv} we have \(\|C_g\|\le C(1+|g|)\).
+Truncate the centered step matrix at a fixed norm and subtract
+its new mean. The bounded part gives \(O(\sqrt m)\) in
+\(L^2\) for each fixed truncation, and the remaining terms
+after division by \(m\) have \(L^1\)-norm at most twice the
+expected norm above the cutoff. This tends to zero. In the arc
+argument the single-letter bounds give an integrable majorant
+\(C\sum_{i\le m}|X_i|\) for each fixed block after division by
+\(s\), justifying the limits and shrinking rectangles by
+dominated convergence. A final block of bounded step count costs
+\(o(N)\) almost surely by the strong law for word lengths. The
+same bounds give the microscopic conclusions.
+
+The joint spectral estimate only uses continuity of the averaged
+unitaries and a finite generating subset of positive-mass steps.
+For the necessity argument in Theorem~\ref{th:spatial}, the first
+and second derivatives of a unitary step product of length \(l\)
+are \(O(l)\) and \(O(l^2)\) on the compact interval by the
+product rule. A finite second moment thus justifies twice
+continuous differentiability of the averaged tensor product.
+In the three-strand proof
+\(R_N\le C\sum_{i\le N}|X_i|\), so \(m\le C_0N\) eventually
+almost surely for a deterministic \(C_0\). Impose this bound
+in the word count for \eqref{eq:changes} and in the normal
+family argument. These are all the changes required.
+\end{proof}
+
+\subsection{Signed walks on the left arc}
+
+For a word \(g\in\mathcal B_3\) write \(d_0(g)\) for the
+number of syllables \(y^{-1}\) minus the number of syllables
+\(y\) in its reduced modular projection. In multiplying two
+words, cancellation of inverse pairs does not change the sum,
+and at most one fusion of equal syllables changes it by three.
+Thus \(|d_0(gh)-d_0(g)-d_0(h)|\le3\). By subadditivity of
+\(d_0+3\) there is a deterministic almost sure limit
+\(d_*=\lim_N d_0(W_N)/N\) under the first moment assumption.
+
+\begin{corollary}\label{cor:signedleft}
+Suppose the steps generate \(\mathcal B_3\) as a group,
+their projections generate \(\PSL_2(\Z)\) as a semigroup,
+and \(\E|X_1|<\infty\). Almost surely
+\[
+  \nu(A_L)\ge\liminf_N\nu_N(A_L)>
+               \frac{|d_*|}{3\kappa}.
+\]
+Every nondegenerate subarc of \(A_L\) contains at least a
+positive multiple of \(N\) distinct simple Alexander zeros for
+all large \(N\). In particular the conclusion holds for the
+symmetric walk on the four signed generators, for which \(d_*=0\).
+\end{corollary}
+
+\begin{proof}
+Use the reversed order of letters inside each step, equivalently
+the transpose conjugated by coordinate interchange. The resulting
+step matrices are independent, and their transfer product
+has the same trace and polar angle as the original product.
+Reversal is a bijective anti-automorphism preserving the
+center, so the new projected semigroup is still the whole
+modular group. Thus the words \(P\) and \(C\) used in
+Section~\ref{sec:excess} for either sign can be realized
+up to sign by finite products of steps. The eigenline and
+irreducibility conditions of Proposition~\ref{prop:local}
+are unchanged. The phase uses \(\ell=e_N\) and \(\beta=0\),
+which satisfy the uniform bounds eventually by the strong
+law. The displacement calculation gives
+\(\pi d_0(W_N)/6+O(1)\), since deleting end syllables costs
+a bounded error. Count against the sign of \(d_*\), taking
+either sign when it vanishes. Doubling the half-arc count
+as before gives the strict inequality after division by
+\(r_N\sim\kappa N\). For the symmetric law inversion negates
+\(d_0\) and preserves the law of \(W_N\), so \(d_*=0\).
+
+We justify the use of the local proposition for unbounded
+steps. On an initial fixed disk, both the matrix and its
+inverse have log norm bounded by \(K_1 |g|\) on a step \(g\).
+In the proof of the proposition choose
+\(K\ge1+K_1(\E|X_1|+1)\), enlarged to bound \(\gamma\),
+before choosing \(\eta,\tau\). For a block of \(m\) steps
+write \(L_i=|X_i|\) in this paragraph. Impose
+\begin{equation}\label{eq:budget}
+ \sum_{i=1}^m L_i\le m(\E L_1+1),\qquad
+ \sum_{i=1}^m L_i{\bf1}_{L_i>H}\le \zeta m
+\end{equation}
+for a sufficiently small fixed \(\zeta>0\) and then a
+sufficiently large \(H\). The first estimate supplies the
+crude bound \(e^{Km}\) even on a partial block. With the
+second estimate imposed, the probability of failure of
+\eqref{eq:block} \emph{and} satisfaction of
+\eqref{eq:budget} is exponentially small, uniformly for
+each prescribed point and vectors.
+
+Here are the details. The fixed block lengths for the expected
+upper and lower bounds in the proof of \eqref{eq:block}
+still exist. For the stationary law argument replace \(Km\)
+in the bound on the loss by \(K_1\sum_{i\le m}L_i\) and take
+expectations. Continuity of all fixed-block expectations
+follows by domination by this integrable sum. Let \(B_0\)
+bound the chosen block lengths. Set a fixed-block log
+increment to zero whenever the block contains \(L_i>H\).
+The discarded absolute increment is at most
+\(K_1 B_0\sum L_i{\bf1}_{L_i>H}\) over that block.
+Choose \(\zeta\) so that \(K_1(B_0+1)\zeta<\eta/10\),
+then \(H\) so that \(\E[L_1{\bf1}_{L_1>H}]<\zeta/2\).
+This controls both the change of conditional means per
+letter and the total discarded increments on
+\eqref{eq:budget}. A final partial block costs at most
+\(K_1 B_0H+K_1\zeta m\). The retained increments are bounded,
+so the same exponential deviation estimates apply without
+conditioning on \eqref{eq:budget}.
+
+Finally, conditional on the fixed initial word, the two
+infinite sequences outside it are independent copies of the
+step law. With probability tending to one as \(n_0\) grows,
+every subsequent geometric extension block on both sides
+satisfies \eqref{eq:budget}. Indeed the block length is at
+least \(\tau n\) and its endpoints, measured from the outer
+edge of the initial word, are at most \(2n\). Subtract
+prefix sums and use the strong law, whose maximum centered
+prefix discrepancy through \(2n\) is \(o(n)\). This proves
+the positive probability of a successful infinite extension.
+For the final connecting words the same prefix estimate on
+the original sample holds almost surely, uniformly over the
+sites, since the connecting word has length comparable to
+\(N\) and consists of two subintervals. We need sum only
+the exponential failure bounds intersected with
+\eqref{eq:budget}. This proves the asserted extension.
+\end{proof}
+
+\subsection{The two-strand exception}
+
+For \(n=2\) the determinant is \(1-(-t)^{e_N}\). If
+\(\delta\ne0\), the span is eventually \(|e_N|-1\), and the
+zeros converge in distribution to uniform arclength probability
+on the unit circle, since the equally spaced determinant roots
+lose just the single root \(-1\). The same conclusion holds
+along any subsequence with \(|e_N|\to\infty\).
+
+For \(\delta=0\) and finite first moment, almost surely \(e_N=0\)
+infinitely often, giving identically zero Alexander polynomials.
+Indeed the strong law gives
+\(\max_{j\le N}|e_j|/N\to0\) almost surely and in mean.
+For the latter, this ratio is bounded by the sample mean of
+\(|e(X_i)|\), whose uniform integrability follows by truncation.
+The expected number of distinct sites through time \(N\) is thus
+\(o(N)\), since the sites are integers. If the probability of
+never returning to the origin were \(p>0\), then each time
+\(0\le j\le N\) would be the last visit ever to its current
+site with probability \(p\). The expected number of distinct
+sites would be at least \((N+1)p\). Recurrence and the strong
+Markov property give the assertion. On one strand the closure
+is always the unknot and there are no zeros to count.
+
+\section*{Acknowledgment}
+I asked for research on problems of established interest, with
+the strongest previous results checked early and the scope
+extended wherever a method allowed it. I also asked for parallel
+work on independent problems and checks.
+Astra, an AI assistant from OpenAI, selected the braid questions,
+developed the determinant comparison, the crossing construction
+and the extreme-value analysis, checked the arguments,
+prepared the computational checks and drafted the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BB}
+O. Becker and E. Breuillard,
+Uniform spectral gaps, non-abelian Littlewood--Offord and
+anti-concentration for random walks, \arxiv{2512.15364v1}, 2025.
+
+\bibitem{BD}
+J. Bezerra and P. Duarte,
+\href{https://doi.org/10.1007/s00220-023-04815-5}{Upper bound on the regularity of the Lyapunov exponent for random products of matrices},
+\emph{Comm. Math. Phys.} \textbf{403} (2023), 829--875.
+
+\bibitem{DD}
+B. Deroin and R. Dujardin,
+Random walks, Kleinian groups, and bifurcation currents,
+\emph{Invent. Math.} \textbf{190} (2012), 57--118,
+\arxiv{1011.1365}.
+
+\bibitem{DG}
+S. Doty and A. Giaquinto,
+Schur--Weyl duality for tensor powers of the Burau representation,
+\arxiv{2012.10439v3}, 2021.
+
+\bibitem{ICERM}
+N. M. Dunfield,
+\href{https://app.icerm.brown.edu/assets/532/8961/8961_5139_Dunfield_051220250900_Slides.pdf}{Roots of Alexander polynomials of random positive 3-braids},
+lecture at \emph{Links in Dimensions 3 and 4}, ICERM,
+12 May 2025, slides 8, 13 and 14.
+
+\bibitem{DT}
+N. M. Dunfield and G. Tiozzo,
+\href{https://doi.org/10.1016/j.aim.2025.110254}{Roots of Alexander polynomials of random positive 3-braids},
+\emph{Adv. Math.} \textbf{471} (2025), 110254,
+\arxiv{2402.06771}.
+
+\bibitem{EGMS}
+A. Elzenaar, J. Gong, G. J. Martin and J. Schillewaert,
+Bounding deformation spaces of Kleinian groups with two generators,
+\arxiv{2405.15970v3}, 2026.
+
+\bibitem{Furstenberg}
+H. Furstenberg, Noncommuting random products,
+\emph{Trans. Amer. Math. Soc.} \textbf{108} (1963), 377--428.
+
+\bibitem{KT}
+C. Kassel and V. Turaev, \emph{Braid Groups}, Graduate Texts
+in Mathematics 247, Springer, 2008.
+
+\bibitem{Kingman}
+J. F. C. Kingman, The ergodic theory of subadditive stochastic
+processes, \emph{J. Roy. Statist. Soc. Ser. B} \textbf{30}
+(1968), 499--510.
+
+\bibitem{MM}
+J. Mairesse and F. Mathéus,
+\href{https://doi.org/10.1214/105051606000000754}{Randomly growing braid on three strands and the manta ray},
+\emph{Ann. Appl. Probab.} \textbf{17} (2007), 502--536,
+\arxiv{math/0703913}.
+
+\bibitem{Morton}
+H. R. Morton,
+\href{https://doi.org/10.1017/S0305004100062186}{Alexander polynomials of closed 3-braids},
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{96} (1984),
+295--299.
+
+\bibitem{Squier}
+C. C. Squier, The Burau representation is unitary,
+\emph{Proc. Amer. Math. Soc.} \textbf{90} (1984), 199--202.
+
+\bibitem{Ven}
+T. N. Venkataramana,
+\href{https://doi.org/10.4007/annals.2014.179.3.4}{Image of the Burau representation at \(d\)-th roots of unity},
+\emph{Ann. of Math.} (2) \textbf{179} (2014), 1041--1083.
+\end{thebibliography}
+\end{document}

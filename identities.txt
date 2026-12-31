@@ -1,0 +1,7 @@
+{
+  signedWords: 21845,
+  distinctReducedWords: 762,
+  zeroDeterminant: 6753
+}
+{ generatorCases: 220 }
+{ negativeCrossing: 112211221122112221 }

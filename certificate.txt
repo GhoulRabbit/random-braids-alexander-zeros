@@ -1,0 +1,2 @@
+x=78138/100000 m=16 F at most -975439 times 10^(-12) (rounded toward zero)
+x=78139/100000 m=16 F at least 1448307 times 10^(-12) (rounded toward zero)
